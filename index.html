@@ -4,433 +4,161 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Nuestra Galaxia Infinita ✨🐧</title>
+  <!-- Librería oficial de Supabase -->
+  <script src="https://jsdelivr.net"></script>
   <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      user-select: none;
-      -webkit-tap-highlight-color: transparent;
-    }
-
+    * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; -webkit-tap-highlight-color: transparent; }
     html, body {
-      width: 100%;
-      height: 100%;
-      overflow: hidden;
+      width: 100%; height: 100%; overflow: hidden;
       background: radial-gradient(circle at 50% 45%, #17082e 0%, #090214 55%, #030008 100%);
-      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-      color: #fff;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; color: #fff;
     }
+    #galaxyCanvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; z-index: 1; touch-action: none; }
 
-    #galaxyCanvas {
-      position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      display: block;
-      z-index: 1;
-      touch-action: none;
-    }
-
-    /* Tarjeta superior del contador */
     .top-banner {
-      position: fixed;
-      top: 14px;
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 10;
-      width: min(92%, 440px);
-      background: rgba(22, 8, 42, 0.72);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border: 1px solid rgba(255, 110, 180, 0.42);
-      box-shadow: 0 0 24px rgba(255, 70, 160, 0.22);
-      border-radius: 18px;
-      padding: 10px 14px;
-      text-align: center;
+      position: fixed; top: 14px; left: 50%; transform: translateX(-50%); z-index: 10;
+      width: min(92%, 440px); background: rgba(22, 8, 42, 0.72); backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 110, 180, 0.42); box-shadow: 0 0 24px rgba(255, 70, 160, 0.22);
+      border-radius: 18px; padding: 10px 14px; text-align: center;
     }
+    .top-banner .subtitle { font-size: 0.78rem; color: #ffb6d9; }
+    .top-banner .days-count { font-size: 1.12rem; font-weight: 700; margin: 2px 0; text-shadow: 0 0 10px rgba(255, 130, 200, 0.7); }
+    .top-banner .exact-time { font-size: 0.73rem; color: #d8c2f0; }
+    .sync-status { font-size: 0.66rem; color: #69f0ae; margin-top: 3px; }
 
-    .top-banner .subtitle {
-      font-size: 0.78rem;
-      color: #ffb6d9;
-      letter-spacing: 0.3px;
-    }
-
-    .top-banner .days-count {
-      font-size: 1.12rem;
-      font-weight: 700;
-      color: #ffffff;
-      margin: 2px 0;
-      text-shadow: 0 0 10px rgba(255, 130, 200, 0.7);
-    }
-
-    .top-banner .exact-time {
-      font-size: 0.73rem;
-      color: #d8c2f0;
-    }
-
-    /* Controles flotantes laterales */
-    .side-controls {
-      position: fixed;
-      top: 102px;
-      left: 12px;
-      z-index: 10;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
+    .side-controls { position: fixed; top: 112px; left: 12px; z-index: 10; display: flex; flex-direction: column; gap: 8px; }
     .circle-btn {
-      width: 38px;
-      height: 38px;
-      border-radius: 50%;
-      border: 1px solid rgba(255, 130, 195, 0.45);
-      background: rgba(24, 9, 46, 0.78);
-      color: #fff;
-      font-size: 1.05rem;
-      font-weight: bold;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      backdrop-filter: blur(8px);
-      box-shadow: 0 0 14px rgba(255, 80, 170, 0.25);
-      transition: transform 0.15s ease, background 0.2s ease;
+      width: 38px; height: 38px; border-radius: 50%; border: 1px solid rgba(255, 130, 195, 0.45);
+      background: rgba(24, 9, 46, 0.78); color: #fff; font-size: 1.05rem; font-weight: bold;
+      display: flex; align-items: center; justify-content: center; cursor: pointer; backdrop-filter: blur(8px);
     }
+    .circle-btn.playing { border-color: #69f0ae; color: #69f0ae; box-shadow: 0 0 16px rgba(105, 240, 174, 0.55); }
 
-    .circle-btn:active {
-      transform: scale(0.92);
-    }
-
-    .circle-btn.playing {
-      border-color: #69f0ae;
-      box-shadow: 0 0 16px rgba(105, 240, 174, 0.55);
-      color: #69f0ae;
-    }
-
-    /* Botón discreto para abrir Nuestro Espacio Infinito */
     .open-space-btn {
-      position: fixed;
-      top: 102px;
-      right: 12px;
-      z-index: 10;
-      padding: 8px 13px;
-      border-radius: 999px;
+      position: fixed; top: 112px; right: 12px; z-index: 10; padding: 8px 13px; border-radius: 999px;
       border: 1px solid rgba(255, 120, 190, 0.55);
       background: linear-gradient(135deg, rgba(65, 18, 105, 0.85), rgba(140, 28, 95, 0.85));
-      color: #fff;
-      font-size: 0.78rem;
-      font-weight: 600;
-      cursor: pointer;
-      backdrop-filter: blur(10px);
-      box-shadow: 0 0 18px rgba(255, 85, 170, 0.35);
+      color: #fff; font-size: 0.78rem; font-weight: 600; cursor: pointer; backdrop-filter: blur(10px);
     }
 
-    /* Tarjeta inferior de Frase del Día */
     .bottom-quote {
-      position: fixed;
-      bottom: 14px;
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 10;
-      width: min(94%, 460px);
-      background: rgba(20, 7, 38, 0.76);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border: 1px solid rgba(255, 110, 180, 0.42);
-      box-shadow: 0 0 24px rgba(255, 70, 160, 0.22);
-      border-radius: 18px;
-      padding: 12px 16px;
-      text-align: center;
-      cursor: pointer;
+      position: fixed; bottom: 14px; left: 50%; transform: translateX(-50%); z-index: 10;
+      width: min(94%, 460px); background: rgba(20, 7, 38, 0.76); backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 110, 180, 0.42); border-radius: 18px; padding: 12px 16px; text-align: center; cursor: pointer;
     }
+    .bottom-quote .quote-header { font-size: 0.72rem; font-weight: 700; color: #ff9ecd; text-transform: uppercase; margin-bottom: 5px; }
+    .bottom-quote .quote-text { font-size: 0.88rem; line-height: 1.4; color: #f8eaff; margin-bottom: 6px; }
+    .bottom-quote .quote-hint { font-size: 0.68rem; color: #bfa6d9; }
 
-    .bottom-quote .quote-header {
-      font-size: 0.72rem;
-      font-weight: 700;
-      letter-spacing: 0.5px;
-      color: #ff9ecd;
-      text-transform: uppercase;
-      margin-bottom: 5px;
-    }
-
-    .bottom-quote .quote-text {
-      font-size: 0.88rem;
-      line-height: 1.4;
-      color: #f8eaff;
-      margin-bottom: 6px;
-    }
-
-    .bottom-quote .quote-hint {
-      font-size: 0.68rem;
-      color: #bfa6d9;
-    }
-
-    /* Modal de Nuestro Espacio Infinito */
     .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      z-index: 50;
-      background: rgba(5, 1, 14, 0.82);
-      backdrop-filter: blur(10px);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 14px;
+      position: fixed; inset: 0; z-index: 50; background: rgba(5, 1, 14, 0.85); backdrop-filter: blur(10px);
+      display: none; align-items: center; justify-content: center; padding: 14px;
     }
-
-    .modal-backdrop.active {
-      display: flex;
-    }
-
+    .modal-backdrop.active { display: flex; }
     .modal-card {
-      width: 100%;
-      max-width: 480px;
-      max-height: 88vh;
+      width: 100%; max-width: 480px; max-height: 88vh;
       background: linear-gradient(180deg, #1b0933 0%, #100421 100%);
-      border: 1px solid rgba(255, 115, 185, 0.45);
-      border-radius: 22px;
-      box-shadow: 0 0 35px rgba(255, 75, 165, 0.3);
-      display: flex;
-      flex-direction: column;
-      overflow: hidden;
+      border: 1px solid rgba(255, 115, 185, 0.45); border-radius: 22px; display: flex; flex-direction: column; overflow: hidden;
     }
+    .modal-header { padding: 14px 18px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid rgba(255, 255, 255, 0.1); }
+    .modal-header h2 { font-size: 1.05rem; color: #ffb8dc; }
+    .close-btn { background: rgba(255, 255, 255, 0.1); border: none; color: #fff; width: 30px; height: 30px; border-radius: 50%; cursor: pointer; }
 
-    .modal-header {
-      padding: 14px 18px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    .tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; padding: 8px 12px; background: rgba(0, 0, 0, 0.25); }
+    .tab-btn { padding: 8px 4px; border: none; border-radius: 10px; background: transparent; color: #cbb2e6; font-size: 0.78rem; font-weight: 600; cursor: pointer; }
+    .tab-btn.active { background: linear-gradient(135deg, #d81b60, #8e24aa); color: #fff; }
+
+    .tab-content { padding: 16px; overflow-y: auto; display: none; flex-direction: column; gap: 11px; }
+    .tab-content.active { display: flex; }
+    .desc-text { font-size: 0.82rem; color: #dec9f2; line-height: 1.4; }
+
+    textarea, input {
+      width: 100%; background: rgba(255, 255, 255, 0.07); border: 1px solid rgba(255, 130, 195, 0.35);
+      border-radius: 12px; padding: 10px 12px; color: #fff; font-size: 0.86rem; font-family: inherit; outline: none;
     }
-
-    .modal-header h2 {
-      font-size: 1.05rem;
-      color: #ffb8dc;
-    }
-
-    .close-btn {
-      background: rgba(255, 255, 255, 0.1);
-      border: none;
-      color: #fff;
-      width: 30px;
-      height: 30px;
-      border-radius: 50%;
-      font-size: 1rem;
-      cursor: pointer;
-    }
-
-    .tabs {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 4px;
-      padding: 8px 12px;
-      background: rgba(0, 0, 0, 0.25);
-    }
-
-    .tab-btn {
-      padding: 8px 4px;
-      border: none;
-      border-radius: 10px;
-      background: transparent;
-      color: #cbb2e6;
-      font-size: 0.78rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .tab-btn.active {
-      background: linear-gradient(135deg, #d81b60, #8e24aa);
-      color: #fff;
-      box-shadow: 0 0 12px rgba(216, 27, 96, 0.5);
-    }
-
-    .tab-content {
-      padding: 16px;
-      overflow-y: auto;
-      display: none;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .tab-content.active {
-      display: flex;
-    }
-
-    .desc-text {
-      font-size: 0.82rem;
-      color: #dec9f2;
-      line-height: 1.4;
-    }
-
-    textarea, input[type="text"], input[type="datetime-local"], input[type="date"], input[type="email"] {
-      width: 100%;
-      background: rgba(255, 255, 255, 0.07);
-      border: 1px solid rgba(255, 130, 195, 0.35);
-      border-radius: 12px;
-      padding: 10px 12px;
-      color: #fff;
-      font-size: 0.86rem;
-      font-family: inherit;
-      outline: none;
-    }
-
-    textarea {
-      min-height: 85px;
-      resize: vertical;
-    }
-
-    .btn-row {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
+    textarea { min-height: 80px; resize: vertical; }
+    .btn-row { display: flex; gap: 8px; }
     .action-btn {
-      flex: 1;
-      padding: 10px 12px;
-      border-radius: 12px;
-      border: 1px solid rgba(255, 135, 200, 0.4);
-      background: rgba(255, 255, 255, 0.08);
-      color: #fff;
-      font-size: 0.8rem;
-      font-weight: 600;
-      cursor: pointer;
-      text-align: center;
+      flex: 1; padding: 10px 12px; border-radius: 12px; border: 1px solid rgba(255, 135, 200, 0.4);
+      background: rgba(255, 255, 255, 0.08); color: #fff; font-size: 0.8rem; font-weight: 600; cursor: pointer; text-align: center;
     }
+    .action-btn.primary { background: linear-gradient(135deg, #ec407a, #ab47bc); border: none; }
 
-    .action-btn.primary {
-      background: linear-gradient(135deg, #ec407a, #ab47bc);
-      border: none;
-      box-shadow: 0 4px 16px rgba(236, 64, 122, 0.4);
-    }
+    .preview-box { position: relative; display: none; border-radius: 12px; overflow: hidden; border: 1px solid rgba(255, 135, 200, 0.5); }
+    .preview-box img { width: 100%; max-height: 160px; object-fit: cover; display: block; }
+    .preview-box .remove-img { position: absolute; top: 6px; right: 6px; background: rgba(0, 0, 0, 0.7); color: #fff; border: none; border-radius: 50%; width: 26px; height: 26px; cursor: pointer; }
 
-    .preview-box {
-      position: relative;
-      display: none;
-      border-radius: 12px;
-      overflow: hidden;
-      border: 1px solid rgba(255, 135, 200, 0.5);
-    }
+    .list-item { background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 130, 195, 0.25); border-radius: 12px; padding: 10px 12px; font-size: 0.82rem; }
+    .list-item .meta { font-size: 0.7rem; color: #ff9ecd; margin-bottom: 4px; display: flex; justify-content: space-between; }
 
-    .preview-box img {
-      width: 100%;
-      max-height: 180px;
-      object-fit: cover;
-      display: block;
-    }
+    .album-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .album-card { background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 130, 195, 0.35); border-radius: 12px; overflow: hidden; cursor: pointer; }
+    .album-card img { width: 100%; height: 120px; object-fit: cover; display: block; }
+    .album-card p { padding: 6px 8px; font-size: 0.74rem; color: #f3e0ff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
-    .preview-box .remove-img {
-      position: absolute;
-      top: 6px;
-      right: 6px;
-      background: rgba(0, 0, 0, 0.7);
-      color: #fff;
-      border: none;
-      border-radius: 50%;
-      width: 26px;
-      height: 26px;
-      cursor: pointer;
-    }
-
-    .list-item {
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 130, 195, 0.25);
-      border-radius: 12px;
-      padding: 10px 12px;
-      font-size: 0.82rem;
-    }
-
-    .list-item .meta {
-      font-size: 0.7rem;
-      color: #ff9ecd;
-      margin-bottom: 4px;
-      display: flex;
-      justify-content: space-between;
-    }
-
-    .album-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-    }
-
-    .album-card {
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 130, 195, 0.35);
-      border-radius: 12px;
-      overflow: hidden;
-      cursor: pointer;
-    }
-
-    .album-card img {
-      width: 100%;
-      height: 120px;
-      object-fit: cover;
-      display: block;
-    }
-
-    .album-card p {
-      padding: 6px 8px;
-      font-size: 0.74rem;
-      color: #f3e0ff;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    /* Visor de foto HD */
     .hd-viewer {
-      position: fixed;
-      inset: 0;
-      z-index: 80;
-      background: rgba(3, 0, 10, 0.94);
-      display: none;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      text-align: center;
+      position: fixed; inset: 0; z-index: 80; background: rgba(3, 0, 10, 0.94);
+      display: none; flex-direction: column; align-items: center; justify-content: center; padding: 20px; text-align: center;
     }
-
-    .hd-viewer.active {
-      display: flex;
-    }
-
-    .hd-viewer img {
-      max-width: 95%;
-      max-height: 70vh;
-      border-radius: 16px;
-      border: 2px solid rgba(255, 130, 195, 0.6);
-      box-shadow: 0 0 30px rgba(255, 80, 170, 0.45);
-    }
-
-    .hd-viewer p {
-      margin-top: 12px;
-      font-size: 0.95rem;
-      color: #ffd1e8;
-    }
-
-    .music-badge {
-      position: fixed;
-      top: 235px;
-      left: 12px;
-      z-index: 10;
-      font-size: 0.68rem;
-      background: rgba(20, 8, 40, 0.75);
-      border: 1px solid rgba(105, 240, 174, 0.4);
-      color: #b9f6ca;
-      padding: 4px 8px;
-      border-radius: 10px;
-      display: none;
-      max-width: 150px;
-    }
+    .hd-viewer.active { display: flex; }
+    .hd-viewer img { max-width: 95%; max-height: 70vh; border-radius: 16px; border: 2px solid rgba(255, 130, 195, 0.6); }
+    .hd-viewer p { margin-top: 12px; font-size: 0.95rem; color: #ffd1e8; }
   </style>
 </head>
 <body>
 
-  <!-- Lienzo 3D de la Galaxia Infinita -->
   <canvas id="galaxyCanvas"></canvas>
 
-  <!-- Banner Superior con Contador -->
   <div class="top-banner">
+    <div class="subtitle" id="bannerTitle">💗 Yoly's &amp; Yo • Desde el 24 de octubre de 2017 💗</div>
+    <div class="days-count" id="daysCount">Calculando nuestro tiempo juntos... ✨🐧</div>
+    <div class="exact-time" id="exactTime">Cargando historia infinita...</div>
+    <div class="sync-status" id="syncStatus">☁ Conectando con nuestra nube...</div>
+  </div>
+
+  <div class="side-controls">
+    <button class="circle-btn" id="zoomInBtn">+</button>
+    <button class="circle-btn" id="zoomOutBtn">−</button>
+    <button class="circle-btn" id="musicBtn" title="Música Infinita">🎵</button>
+    <button class="circle-btn" id="nextSongBtn" title="Siguiente canción única">⏭</button>
+  </div>
+
+  <button class="open-space-btn" id="openModalBtn">✨ Nuestro Espacio 🐧</button>
+
+  <div class="bottom-quote" id="quoteCard">
+    <div class="quote-header" id="quoteHeader">✨ FRASE DEL DÍA PARA YOLY'S • MI PINGÜINO 🐧</div>
+    <div class="quote-text" id="quoteText">Mi luz, cada amanecer tiene más sentido sabiendo que no existe distancia ni obstáculo capaz de apagar lo que siento por ti, como dos pingüinos que se eligen para siempre 🐧❤️🐧</div>
+    <div class="quote-hint">Toca la pantalla para descubrir otra frase • Pellizca o usa +/− para acercarte ✨</div>
+  </div>
+
+  <!-- Modal Nuestro Espacio Infinito -->
+  <div class="modal-backdrop" id="spaceModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2>✨ Nuestro Espacio Infinito 💖</h2>
+        <button class="close-btn" id="closeModalBtn">✕</button>
+      </div>
+
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="diario">📖 Diario</button>
+        <button class="tab-btn" data-tab="cartas">💌 Cartas</button>
+        <button class="tab-btn" data-tab="album">🖼 Álbum</button>
+        <button class="tab-btn" data-tab="pareja">💑 Pareja</button>
+      </div>
+
+      <!-- DIARIO -->
+      <div class="tab-content active" id="tab-diario">
+        <p class="desc-text">Escribe una frase o sube una foto. Se sincronizará en la nube de ambos y orbitará en la galaxia ✨💖</p>
+        <textarea id="diaryText" placeholder="Escribe un recuerdo para Yoly's..."></textarea>
+        <div class="btn-row">
+          <button class="action-btn" id="aiInspireBtn">✨ Inspirarme</button>
+          <label class="action-btn" style="cursor:pointer;">
+            📷 Foto HD
+            <input type="file" id="photoInput" accept="image/*" hidden />
+          </label>
+        </div>
+        <div class="preview-box" id="previewBox">
+          <img id="previewImg" src="" alt="Vista previa" />
+          <button class="remove-img" id="removeImgBtn">✕</button>
+        </div>
+        <button class="action-btn primary" id="saveMemoryBtn">✨ Guardar en la Nube y Galaxia</button>
