@@ -3,710 +3,434 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Nuestra Galaxia Infinita ✨💖</title>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <title>Nuestra Galaxia Infinita ✨🐧</title>
   <style>
-    :root {
-      --bg: #05030d;
-      --card: rgba(18, 12, 36, 0.88);
-      --border: rgba(255, 130, 195, 0.3);
-      --pink: #ff6eb4;
-      --purple: #9d6bff;
-      --gold: #ffd166;
-      --text: #fff5fa;
-      --muted: #cbb8d9;
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
     html, body {
-      width: 100%; height: 100%; overflow: hidden;
-      background: radial-gradient(circle at center, #140a2e 0%, #05030d 75%);
-      color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 45%, #17082e 0%, #090214 55%, #030008 100%);
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      color: #fff;
     }
 
-    canvas#galaxy {
-      position: fixed; inset: 0; width: 100%; height: 100%; display: block; z-index: 1;
+    #galaxyCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      z-index: 1;
+      touch-action: none;
     }
 
-    .top-bar {
-      position: fixed; top: 14px; left: 14px; right: 14px; z-index: 10;
-      display: flex; justify-content: space-between; align-items: center; pointer-events: none;
-    }
-    .pill {
-      pointer-events: auto;
-      background: rgba(18, 12, 36, 0.75);
-      backdrop-filter: blur(12px);
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 8px 14px;
-      font-size: 0.85rem;
-      display: flex; align-items: center; gap: 8px;
-    }
-    .icon-btn {
-      pointer-events: auto;
-      background: rgba(18, 12, 36, 0.8);
-      border: 1px solid var(--border);
-      color: var(--text);
-      width: 38px; height: 38px; border-radius: 50%;
-      font-size: 1.05rem; cursor: pointer;
-      display: inline-flex; align-items: center; justify-content: center;
-      backdrop-filter: blur(10px);
-    }
-    .icon-btn:active { transform: scale(0.93); }
-    .controls-right { display: flex; gap: 8px; }
-
-    .hud-center {
-      position: fixed; bottom: 84px; left: 50%; transform: translateX(-50%);
-      width: min(92%, 460px); z-index: 8; text-align: center; pointer-events: none;
-    }
-    .phrase-card {
-      background: rgba(14, 9, 28, 0.76);
-      backdrop-filter: blur(14px);
-      border: 1px solid var(--border);
-      border-radius: 22px;
-      padding: 16px 18px;
-      box-shadow: 0 10px 35px rgba(255, 110, 180, 0.18);
-    }
-    .history-title { font-size: 0.95rem; color: var(--pink); font-weight: 700; margin-bottom: 4px; }
-    .timer-text { font-size: 0.8rem; color: var(--gold); margin-bottom: 10px; }
-    .daily-phrase { font-size: 1.02rem; line-height: 1.45; font-weight: 500; min-height: 2.8em; }
-    .hint-text { font-size: 0.72rem; color: var(--muted); margin-top: 8px; }
-
-    .open-space-btn {
-      position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%);
+    /* Tarjeta superior del contador */
+    .top-banner {
+      position: fixed;
+      top: 14px;
+      left: 50%;
+      transform: translateX(-50%);
       z-index: 10;
-      background: linear-gradient(135deg, #ff5ca8, #8c52ff);
-      color: #fff; border: none; border-radius: 999px;
-      padding: 12px 24px; font-weight: 700; font-size: 0.92rem;
-      box-shadow: 0 6px 24px rgba(255, 92, 168, 0.45);
+      width: min(92%, 440px);
+      background: rgba(22, 8, 42, 0.72);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 110, 180, 0.42);
+      box-shadow: 0 0 24px rgba(255, 70, 160, 0.22);
+      border-radius: 18px;
+      padding: 10px 14px;
+      text-align: center;
+    }
+
+    .top-banner .subtitle {
+      font-size: 0.78rem;
+      color: #ffb6d9;
+      letter-spacing: 0.3px;
+    }
+
+    .top-banner .days-count {
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: #ffffff;
+      margin: 2px 0;
+      text-shadow: 0 0 10px rgba(255, 130, 200, 0.7);
+    }
+
+    .top-banner .exact-time {
+      font-size: 0.73rem;
+      color: #d8c2f0;
+    }
+
+    /* Controles flotantes laterales */
+    .side-controls {
+      position: fixed;
+      top: 102px;
+      left: 12px;
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .circle-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 130, 195, 0.45);
+      background: rgba(24, 9, 46, 0.78);
+      color: #fff;
+      font-size: 1.05rem;
+      font-weight: bold;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      backdrop-filter: blur(8px);
+      box-shadow: 0 0 14px rgba(255, 80, 170, 0.25);
+      transition: transform 0.15s ease, background 0.2s ease;
+    }
+
+    .circle-btn:active {
+      transform: scale(0.92);
+    }
+
+    .circle-btn.playing {
+      border-color: #69f0ae;
+      box-shadow: 0 0 16px rgba(105, 240, 174, 0.55);
+      color: #69f0ae;
+    }
+
+    /* Botón discreto para abrir Nuestro Espacio Infinito */
+    .open-space-btn {
+      position: fixed;
+      top: 102px;
+      right: 12px;
+      z-index: 10;
+      padding: 8px 13px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 120, 190, 0.55);
+      background: linear-gradient(135deg, rgba(65, 18, 105, 0.85), rgba(140, 28, 95, 0.85));
+      color: #fff;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 0 18px rgba(255, 85, 170, 0.35);
+    }
+
+    /* Tarjeta inferior de Frase del Día */
+    .bottom-quote {
+      position: fixed;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 10;
+      width: min(94%, 460px);
+      background: rgba(20, 7, 38, 0.76);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 110, 180, 0.42);
+      box-shadow: 0 0 24px rgba(255, 70, 160, 0.22);
+      border-radius: 18px;
+      padding: 12px 16px;
+      text-align: center;
       cursor: pointer;
     }
 
-    .modal-overlay {
-      position: fixed; inset: 0; z-index: 30;
-      background: rgba(4, 2, 12, 0.86);
-      backdrop-filter: blur(14px);
-      display: none; flex-direction: column;
+    .bottom-quote .quote-header {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      color: #ff9ecd;
+      text-transform: uppercase;
+      margin-bottom: 5px;
     }
-    .modal-overlay.active { display: flex; }
+
+    .bottom-quote .quote-text {
+      font-size: 0.88rem;
+      line-height: 1.4;
+      color: #f8eaff;
+      margin-bottom: 6px;
+    }
+
+    .bottom-quote .quote-hint {
+      font-size: 0.68rem;
+      color: #bfa6d9;
+    }
+
+    /* Modal de Nuestro Espacio Infinito */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      background: rgba(5, 1, 14, 0.82);
+      backdrop-filter: blur(10px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+
+    .modal-backdrop.active {
+      display: flex;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 480px;
+      max-height: 88vh;
+      background: linear-gradient(180deg, #1b0933 0%, #100421 100%);
+      border: 1px solid rgba(255, 115, 185, 0.45);
+      border-radius: 22px;
+      box-shadow: 0 0 35px rgba(255, 75, 165, 0.3);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
     .modal-header {
-      padding: 16px 18px; display: flex; justify-content: space-between; align-items: center;
-      border-bottom: 1px solid var(--border);
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
     }
-    .modal-header h2 { font-size: 1.15rem; }
+
+    .modal-header h2 {
+      font-size: 1.05rem;
+      color: #ffb8dc;
+    }
+
+    .close-btn {
+      background: rgba(255, 255, 255, 0.1);
+      border: none;
+      color: #fff;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+
     .tabs {
-      display: grid; grid-template-columns: repeat(4, 1fr);
-      gap: 6px; padding: 10px 14px; background: rgba(255,255,255,0.02);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+      padding: 8px 12px;
+      background: rgba(0, 0, 0, 0.25);
     }
+
     .tab-btn {
-      background: rgba(255,255,255,0.06); border: 1px solid transparent;
-      color: var(--muted); padding: 9px 6px; border-radius: 12px;
-      font-size: 0.82rem; font-weight: 600; cursor: pointer;
+      padding: 8px 4px;
+      border: none;
+      border-radius: 10px;
+      background: transparent;
+      color: #cbb2e6;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
     }
+
     .tab-btn.active {
-      background: rgba(255, 110, 180, 0.22);
-      border-color: var(--pink); color: #fff;
-    }
-    .modal-body {
-      flex: 1; overflow-y: auto; padding: 16px;
-      max-width: 680px; width: 100%; margin: 0 auto;
-    }
-    .tab-panel { display: none; flex-direction: column; gap: 12px; padding-bottom: 30px; }
-    .tab-panel.active { display: flex; }
-
-    label.field-label { font-size: 0.82rem; color: var(--muted); margin-top: 4px; }
-    textarea, input[type="text"], input[type="email"], input[type="datetime-local"], input[type="date"] {
-      width: 100%; background: rgba(255,255,255,0.07);
-      border: 1px solid var(--border); border-radius: 14px;
-      padding: 12px; color: var(--text); font-size: 0.95rem; outline: none;
-    }
-    textarea { min-height: 95px; resize: vertical; }
-
-    .btn-row { display: flex; gap: 8px; flex-wrap: wrap; }
-    .btn {
-      flex: 1; min-width: 130px;
-      background: rgba(255,255,255,0.1); border: 1px solid var(--border);
-      color: var(--text); padding: 11px 14px; border-radius: 12px;
-      font-size: 0.85rem; font-weight: 600; cursor: pointer; text-align: center;
-    }
-    .btn-primary {
-      background: linear-gradient(135deg, #ff5ca8, #8c52ff);
-      border: none; color: #fff;
-    }
-    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
-
-    .preview-box { position: relative; display: none; border-radius: 14px; overflow: hidden; border: 1px solid var(--border); }
-    .preview-box img { width: 100%; max-height: 240px; object-fit: cover; display: block; }
-    .preview-close {
-      position: absolute; top: 8px; right: 8px;
-      background: rgba(0,0,0,0.75); color: #fff; border: none;
-      width: 30px; height: 30px; border-radius: 50%; cursor: pointer;
+      background: linear-gradient(135deg, #d81b60, #8e24aa);
+      color: #fff;
+      box-shadow: 0 0 12px rgba(216, 27, 96, 0.5);
     }
 
-    .card-item {
-      background: var(--card); border: 1px solid var(--border);
-      border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 8px;
-    }
-    .card-item img {
-      width: 100%; max-height: 260px; object-fit: cover; border-radius: 12px; cursor: pointer;
-    }
-    .card-meta { font-size: 0.75rem; color: var(--muted); display: flex; justify-content: space-between; }
-
-    .album-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
-    .album-grid img {
-      width: 100%; aspect-ratio: 1 / 1; object-fit: cover;
-      border-radius: 14px; border: 1px solid var(--border); cursor: pointer;
+    .tab-content {
+      padding: 16px;
+      overflow-y: auto;
+      display: none;
+      flex-direction: column;
+      gap: 12px;
     }
 
+    .tab-content.active {
+      display: flex;
+    }
+
+    .desc-text {
+      font-size: 0.82rem;
+      color: #dec9f2;
+      line-height: 1.4;
+    }
+
+    textarea, input[type="text"], input[type="datetime-local"], input[type="date"], input[type="email"] {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 130, 195, 0.35);
+      border-radius: 12px;
+      padding: 10px 12px;
+      color: #fff;
+      font-size: 0.86rem;
+      font-family: inherit;
+      outline: none;
+    }
+
+    textarea {
+      min-height: 85px;
+      resize: vertical;
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .action-btn {
+      flex: 1;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 135, 200, 0.4);
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .action-btn.primary {
+      background: linear-gradient(135deg, #ec407a, #ab47bc);
+      border: none;
+      box-shadow: 0 4px 16px rgba(236, 64, 122, 0.4);
+    }
+
+    .preview-box {
+      position: relative;
+      display: none;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 135, 200, 0.5);
+    }
+
+    .preview-box img {
+      width: 100%;
+      max-height: 180px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .preview-box .remove-img {
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      background: rgba(0, 0, 0, 0.7);
+      color: #fff;
+      border: none;
+      border-radius: 50%;
+      width: 26px;
+      height: 26px;
+      cursor: pointer;
+    }
+
+    .list-item {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 130, 195, 0.25);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 0.82rem;
+    }
+
+    .list-item .meta {
+      font-size: 0.7rem;
+      color: #ff9ecd;
+      margin-bottom: 4px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .album-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .album-card {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 130, 195, 0.35);
+      border-radius: 12px;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .album-card img {
+      width: 100%;
+      height: 120px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .album-card p {
+      padding: 6px 8px;
+      font-size: 0.74rem;
+      color: #f3e0ff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Visor de foto HD */
     .hd-viewer {
-      position: fixed; inset: 0; z-index: 50;
-      background: rgba(0,0,0,0.95); display: none;
-      flex-direction: column; align-items: center; justify-content: center; padding: 16px;
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: rgba(3, 0, 10, 0.94);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      text-align: center;
     }
-    .hd-viewer.active { display: flex; }
-    .hd-viewer img { max-width: 100%; max-height: 80vh; border-radius: 14px; }
-    .hd-caption { margin-top: 12px; text-align: center; color: var(--text); max-width: 90%; }
 
-    .toast {
-      position: fixed; top: 64px; left: 50%; transform: translateX(-50%);
-      background: #1f143d; border: 1px solid var(--pink);
-      color: #fff; padding: 9px 18px; border-radius: 999px;
-      font-size: 0.85rem; z-index: 60; display: none;
+    .hd-viewer.active {
+      display: flex;
+    }
+
+    .hd-viewer img {
+      max-width: 95%;
+      max-height: 70vh;
+      border-radius: 16px;
+      border: 2px solid rgba(255, 130, 195, 0.6);
+      box-shadow: 0 0 30px rgba(255, 80, 170, 0.45);
+    }
+
+    .hd-viewer p {
+      margin-top: 12px;
+      font-size: 0.95rem;
+      color: #ffd1e8;
+    }
+
+    .music-badge {
+      position: fixed;
+      top: 235px;
+      left: 12px;
+      z-index: 10;
+      font-size: 0.68rem;
+      background: rgba(20, 8, 40, 0.75);
+      border: 1px solid rgba(105, 240, 174, 0.4);
+      color: #b9f6ca;
+      padding: 4px 8px;
+      border-radius: 10px;
+      display: none;
+      max-width: 150px;
     }
   </style>
 </head>
 <body>
 
-  <canvas id="galaxy"></canvas>
-  <div id="toast" class="toast"></div>
-
-  <div class="top-bar">
-    <div class="pill">
-      <span id="cloudStatus">☁️ Sincronizando...</span>
-    </div>
-    <div class="controls-right">
-      <button class="icon-btn" id="zoomInBtn" title="Acercar">+</button>
-      <button class="icon-btn" id="zoomOutBtn" title="Alejar">−</button>
-      <button class="icon-btn" id="musicBtn" title="Música romántica">🎵</button>
-    </div>
-  </div>
-
-  <div class="hud-center">
-    <div class="phrase-card">
-      <div class="history-title" id="headerTitle">💖 Nuestra Historia 💖</div>
-      <div class="timer-text" id="loveTimer">Calculando nuestro tiempo juntos...</div>
-      <div class="daily-phrase" id="dailyPhrase">✨ Frase del Día para Nosotros 💖</div>
-      <div class="hint-text">Toca la pantalla para descubrir otra frase • Usa +/− para acercarte ✨</div>
-    </div>
-  </div>
-
-  <button class="open-space-btn" id="openModalBtn">✨ Nuestro Espacio Infinito 💖</button>
-
-  <div class="modal-overlay" id="spaceModal">
-    <div class="modal-header">
-      <h2>✨ Nuestro Espacio Infinito 💖</h2>
-      <button class="icon-btn" id="closeModalBtn">✕</button>
-    </div>
-
-    <div class="tabs">
-      <button class="tab-btn active" data-tab="diario">📖 Diario</button>
-      <button class="tab-btn" data-tab="cartas">💌 Cartas</button>
-      <button class="tab-btn" data-tab="album">🖼 Álbum</button>
-      <button class="tab-btn" data-tab="pareja">💑 Pareja</button>
-    </div>
-
-    <div class="modal-body">
-      <div class="tab-panel active" id="tab-diario">
-        <p style="font-size:0.86rem;color:var(--muted);">Escribe una frase o agrega una foto en alta calidad. Se guardará en la nube y orbitará como estrella haciendo crecer nuestro corazón ✨💖</p>
-        <textarea id="noteInput" placeholder="Escribe aquí un recuerdo, pensamiento o promesa..."></textarea>
-        <div class="btn-row">
-          <button class="btn" id="inspireNoteBtn">✨ Inspirarme con IA</button>
-          <button class="btn" id="beautifyNoteBtn">🪄 Embellecer nota con IA</button>
-        </div>
-        <label class="btn" style="display:block;">
-          📷 Agregar foto HD
-          <input type="file" id="photoInput" accept="image/*" hidden />
-        </label>
-        <div class="preview-box" id="previewBox">
-          <img id="previewImg" alt="Vista previa" />
-          <button class="preview-close" id="clearPhotoBtn">✕</button>
-        </div>
-        <button class="btn btn-primary" id="saveMemoryBtn">✨ Guardar en Álbum y Galaxia Infinita</button>
-        <h3 style="font-size:0.95rem;margin-top:8px;">🌌 Recuerdos eternos en órbita (<span id="memoriesCount">0</span>)</h3>
-        <div id="memoriesList" style="display:flex;flex-direction:column;gap:10px;"></div>
-      </div>
-
-      <div class="tab-panel" id="tab-cartas">
-        <div id="letterWriteView" style="display:flex;flex-direction:column;gap:12px;">
-          <p style="font-size:0.86rem;color:var(--muted);">Escribe cartas profundas desde el corazón. Quedarán guardadas en nuestro buzón estelar en la nube 💌✨</p>
-          <input type="text" id="letterTitle" placeholder="Título de la carta (ej. Para cuando me extrañes...)" />
-          <textarea id="letterInput" style="min-height:140px;" placeholder="Querido amor de mi vida..."></textarea>
-          <div class="btn-row">
-            <button class="btn" id="draftLetterBtn">✨ Redactar carta con IA</button>
-            <button class="btn" id="beautifyLetterBtn">🪄 Embellecer carta con IA</button>
-          </div>
-          <button class="btn btn-primary" id="saveLetterBtn">💌 Sellar y Guardar Carta en el Buzón</button>
-          <h3 style="font-size:0.95rem;margin-top:8px;">📬 Cartas guardadas (<span id="lettersCount">0</span>)</h3>
-          <div id="lettersList" style="display:flex;flex-direction:column;gap:10px;"></div>
-        </div>
-
-        <div id="letterReadView" style="display:none;flex-direction:column;gap:12px;">
-          <button class="btn" id="backToLettersBtn" style="align-self:flex-start;">← Volver a cartas</button>
-          <div class="card-item">
-            <h3 id="readLetterTitle" style="color:var(--pink);">💌 Carta Eterna</h3>
-            <p id="readLetterBody" style="white-space:pre-wrap;line-height:1.6;"></p>
-            <p style="color:var(--gold);font-size:0.85rem;margin-top:8px;">Con todo mi amor, para siempre 💖✨</p>
-          </div>
-        </div>
-      </div>
-
-      <div class="tab-panel" id="tab-album">
-        <h3>📖 Álbum de Nuestros Momentos</h3>
-        <p style="font-size:0.84rem;color:var(--muted);">Toca cualquier fotografía guardada en la nube para verla en alta definición ✨</p>
-        <div class="album-grid" id="albumGrid"></div>
-      </div>
-
-      <div class="tab-panel" id="tab-pareja">
-        <h3>💑 Configuración de Nuestra Historia</h3>
-        <label class="field-label">💫 Nombre de nuestra pareja / historia</label>
-        <input type="text" id="cfgStoryName" placeholder="Ej. Nuestra Galaxia Infinita" />
-        <label class="field-label">🥰 Apodo o sobrenombre cariñoso</label>
-        <input type="text" id="cfgNickname" placeholder="Ej. Pingüino" />
-        <label class="field-label">✨ Emoji principal</label>
-        <input type="text" id="cfgEmoji" placeholder="💖" />
-        <label class="field-label">📅 Fecha y hora en que inició todo (Aniversario)</label>
-        <input type="datetime-local" id="cfgStartDate" />
-        <label class="field-label">🎂 Cumpleaños de mi pareja</label>
-        <input type="date" id="cfgBirthday" />
-        <div class="btn-row">
-          <button class="btn btn-primary" id="saveConfigBtn">Guardar datos y fechas ✨</button>
-          <button class="btn" id="notifyBtn">🔔 Activar avisos</button>
-        </div>
-
-        <h3 style="margin-top:10px;">💌 Correos vinculados en pareja</h3>
-        <p style="font-size:0.84rem;color:var(--muted);">Vincula los correos de ambos para sincronizar automáticamente el diario, cartas, álbum y configuración en ambos celulares.</p>
-        <input type="email" id="email1" placeholder="Correo 1 (tu correo)" />
-        <input type="email" id="email2" placeholder="Correo 2 (correo de tu pareja)" />
-        <button class="btn btn-primary" id="linkEmailsBtn">Vincular y Sincronizar en la Nube 🔗</button>
-      </div>
-    </div>
-  </div>
-
-  <div class="hd-viewer" id="hdViewer">
-    <img id="hdImage" alt="Recuerdo en nuestra galaxia" />
-    <div class="hd-caption" id="hdCaption">Nuestro Recuerdo</div>
-    <button class="icon-btn" id="closeHdBtn" style="margin-top:14px;">✕</button>
-  </div>
-
-  <script>
-    const SUPABASE_URL = 'https://taxzcrynvnmgamzuftdv.supabase.co';
-    const SUPABASE_KEY = 'sb_publishable_17p1BfA5gU1L9DHDaxujDA_M1Zh_x3X';
-    const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-
-    const DEFAULT_COUPLE_KEY = 'galaxia_principal_compartida';
-    let state = {
-      coupleKey: new URLSearchParams(window.location.search).get('pareja') || DEFAULT_COUPLE_KEY,
-      memories: [],
-      letters: [],
-      config: {
-        storyName: 'Nuestra Historia',
-        nickname: 'Pingüino',
-        emoji: '💖',
-        startDate: '2017-10-24T00:00',
-        birthday: '',
-        email1: '',
-        email2: ''
-      },
-      selectedFile: null,
-      zoom: 1,
-      phraseIndex: 0
-    };
-
-    const BASE_PHRASES = [
-      "Eres la casualidad más bonita que llegó para quedarse en mi universo ✨💖",
-      "Si volviera a nacer, te buscaría en cada estrella hasta encontrarte otra vez 🌌",
-      "Contigo cada día se convierte en mi recuerdo favorito 💫",
-      "Nuestro amor crece como una galaxia infinita que nunca deja de brillar 💖",
-      "Gracias por ser mi hogar, mi calma y mi aventura más hermosa 🥰"
-    ];
-
-    function showToast(msg) {
-      const t = document.getElementById('toast');
-      t.textContent = msg;
-      t.style.display = 'block';
-      clearTimeout(t._timer);
-      t._timer = setTimeout(() => t.style.display = 'none', 2800);
-    }
-
-    function buildCoupleKey(e1, e2) {
-      const clean = [e1, e2].map(x => (x || '').trim().toLowerCase()).filter(Boolean).sort();
-      return clean.length ? `pareja_${clean.join('_')}` : DEFAULT_COUPLE_KEY;
-    }
-
-    async function loadFromCloud() {
-      const statusEl = document.getElementById('cloudStatus');
-      statusEl.textContent = '☁️ Conectando...';
-
-      const { data, error } = await sb
-        .from('galaxia_pareja')
-        .select('*')
-        .eq('pareja_key', state.coupleKey)
-        .order('creado_en', { ascending: false });
-
-      if (error) {
-        statusEl.textContent = '⚠️ Error de conexión';
-        console.error(error);
-        return;
-      }
-
-      statusEl.textContent = '☁️ Nube Activa';
-      state.memories = data.filter(r => r.tipo === 'recuerdo');
-      state.letters = data.filter(r => r.tipo === 'carta');
-
-      const cfgRow = data.find(r => r.tipo === 'config');
-      if (cfgRow && cfgRow.datos_extra) {
-        state.config = { ...state.config, ...cfgRow.datos_extra };
-      }
-
-      renderAll();
-    }
-
-    function subscribeRealtime() {
-      sb.channel('galaxia-live')
-        .on('postgres_changes', { event: '*', schema: 'public', table: 'galaxia_pareja' }, payload => {
-          const row = payload.new || payload.old;
-          if (row && row.pareja_key === state.coupleKey) {
-            loadFromCloud();
-          }
-        })
-        .subscribe();
-    }
-
-    async function uploadPhotoHD(file) {
-      if (!file) return null;
-      const ext = file.name.split('.').pop() || 'jpg';
-      const path = `${state.coupleKey}/${Date.now()}_${Math.random().toString(36).slice(2)}.${ext}`;
-
-      const { error } = await sb.storage
-        .from('fotos_galaxia')
-        .upload(path, file, { cacheControl: '3600', upsert: false });
-
-      if (error) {
-        showToast('Error al subir foto HD');
-        return null;
-      }
-      const { data } = sb.storage.from('fotos_galaxia').getPublicUrl(path);
-      return data.publicUrl;
-    }
-
-    function renderAll() {
-      const { storyName, nickname, emoji, startDate, birthday, email1, email2 } = state.config;
-      document.getElementById('headerTitle').textContent = `${emoji} ${storyName} (${nickname}) ${emoji}`;
-      document.getElementById('cfgStoryName').value = storyName || '';
-      document.getElementById('cfgNickname').value = nickname || '';
-      document.getElementById('cfgEmoji').value = emoji || '💖';
-      document.getElementById('cfgStartDate').value = startDate || '';
-      document.getElementById('cfgBirthday').value = birthday || '';
-      document.getElementById('email1').value = email1 || '';
-      document.getElementById('email2').value = email2 || '';
-
-      document.getElementById('memoriesCount').textContent = state.memories.length;
-      const memList = document.getElementById('memoriesList');
-      memList.innerHTML = state.memories.map(m => `
-        <div class="card-item">
-          ${m.foto_url ? `<img src="${m.foto_url}" alt="Recuerdo" onclick="openHD('${m.foto_url}', \`${(m.contenido || '').replace(/`/g, '')}\`)" />` : ''}
-          ${m.contenido ? `<p>${escapeHtml(m.contenido)}</p>` : ''}
-          <div class="card-meta"><span>${new Date(m.creado_en).toLocaleDateString()}</span><span>☁️ Guardado</span></div>
-        </div>
-      `).join('');
-
-      const photos = state.memories.filter(m => m.foto_url);
-      document.getElementById('albumGrid').innerHTML = photos.length
-        ? photos.map(p => `<img src="${p.foto_url}" alt="Momento HD" onclick="openHD('${p.foto_url}', \`${(p.contenido || 'Nuestro Recuerdo').replace(/`/g, '')}\`)" />`).join('')
-        : `<p style="color:var(--muted);grid-column:1/-1;">Aún no hay fotos en el álbum de la nube.</p>`;
-
-      document.getElementById('lettersCount').textContent = state.letters.length;
-      document.getElementById('lettersList').innerHTML = state.letters.map(l => `
-        <div class="card-item" style="cursor:pointer;" onclick="openLetter('${l.id}')">
-          <strong style="color:var(--pink);">💌 ${escapeHtml(l.titulo || 'Carta sin título')}</strong>
-          <span style="font-size:0.8rem;color:var(--muted);">${new Date(l.creado_en).toLocaleDateString()} • Toca para leer</span>
-        </div>
-      `).join('');
-
-      updatePhraseDisplay();
-    }
-
-    function escapeHtml(str) {
-      return (str || '').replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
-    }
-
-    function updatePhraseDisplay() {
-      const customPhrases = state.memories.map(m => m.contenido).filter(Boolean);
-      const pool = [...customPhrases, ...BASE_PHRASES];
-      const text = pool[state.phraseIndex % pool.length];
-      document.getElementById('dailyPhrase').textContent = text;
-    }
-
-    function updateLoveTimer() {
-      const start = new Date(state.config.startDate || '2017-10-24T00:00');
-      const now = new Date();
-      const diff = Math.max(0, now - start);
-      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
-      const mins = Math.floor((diff / (1000 * 60)) % 60);
-      const secs = Math.floor((diff / 1000) % 60);
-      document.getElementById('loveTimer').textContent = `${days} días, ${hours}h ${mins}m ${secs}s juntos ✨`;
-    }
-    setInterval(updateLoveTimer, 1000);
-
-    document.getElementById('photoInput').addEventListener('change', e => {
-      const file = e.target.files[0];
-      if (!file) return;
-      state.selectedFile = file;
-      document.getElementById('previewImg').src = URL.createObjectURL(file);
-      document.getElementById('previewBox').style.display = 'block';
-    });
-
-    document.getElementById('clearPhotoBtn').addEventListener('click', () => {
-      state.selectedFile = null;
-      document.getElementById('photoInput').value = '';
-      document.getElementById('previewBox').style.display = 'none';
-    });
-
-    document.getElementById('saveMemoryBtn').addEventListener('click', async () => {
-      const btn = document.getElementById('saveMemoryBtn');
-      const contenido = document.getElementById('noteInput').value.trim();
-      if (!contenido && !state.selectedFile) return showToast('Escribe una nota o elige una foto');
-
-      btn.disabled = true;
-      btn.textContent = 'Subiendo a la nube... ☁️';
-
-      const fotoUrl = await uploadPhotoHD(state.selectedFile);
-      const { error } = await sb.from('galaxia_pareja').insert([{
-        pareja_key: state.coupleKey,
-        tipo: 'recuerdo',
-        contenido,
-        foto_url: fotoUrl
-      }]);
-
-      btn.disabled = false;
-      btn.textContent = '✨ Guardar en Álbum y Galaxia Infinita';
-
-      if (error) return showToast('Error al guardar en la nube');
-
-      document.getElementById('noteInput').value = '';
-      document.getElementById('clearPhotoBtn').click();
-      showToast('✨ Guardado en la nube para ambos');
-      loadFromCloud();
-    });
-
-    document.getElementById('saveLetterBtn').addEventListener('click', async () => {
-      const titulo = document.getElementById('letterTitle').value.trim() || 'Para ti, mi amor';
-      const contenido = document.getElementById('letterInput').value.trim();
-      if (!contenido) return showToast('Escribe el mensaje de tu carta');
-
-      const { error } = await sb.from('galaxia_pareja').insert([{
-        pareja_key: state.coupleKey,
-        tipo: 'carta',
-        titulo,
-        contenido
-      }]);
-
-      if (error) return showToast('Error al guardar carta');
-      document.getElementById('letterTitle').value = '';
-      document.getElementById('letterInput').value = '';
-      showToast('💌 Carta sellada en la nube');
-      loadFromCloud();
-    });
-
-    async function saveConfigToCloud() {
-      const payload = {
-        storyName: document.getElementById('cfgStoryName').value.trim() || 'Nuestra Historia',
-        nickname: document.getElementById('cfgNickname').value.trim() || 'Pingüino',
-        emoji: document.getElementById('cfgEmoji').value.trim() || '💖',
-        startDate: document.getElementById('cfgStartDate').value,
-        birthday: document.getElementById('cfgBirthday').value,
-        email1: document.getElementById('email1').value.trim(),
-        email2: document.getElementById('email2').value.trim()
-      };
-
-      const newKey = buildCoupleKey(payload.email1, payload.email2);
-      state.coupleKey = newKey;
-      state.config = payload;
-
-      const url = new URL(window.location);
-      url.searchParams.set('pareja', newKey);
-      window.history.replaceState({}, '', url);
-
-      await sb.from('galaxia_pareja').delete().eq('pareja_key', newKey).eq('tipo', 'config');
-      const { error } = await sb.from('galaxia_pareja').insert([{
-        pareja_key: newKey,
-        tipo: 'config',
-        datos_extra: payload
-      }]);
-
-      if (error) return showToast('Error al guardar configuración');
-      showToast('💖 Configuración y correos sincronizados en la nube');
-      loadFromCloud();
-    }
-
-    document.getElementById('saveConfigBtn').addEventListener('click', saveConfigToCloud);
-    document.getElementById('linkEmailsBtn').addEventListener('click', saveConfigToCloud);
-
-    document.getElementById('inspireNoteBtn').addEventListener('click', () => {
-      const ideas = [
-        `Hoy agradezco al universo por caminar de tu mano, ${state.config.nickname}. Eres mi lugar seguro ✨💖`,
-        `Cada estrella de esta galaxia guarda un motivo por el cual te amo más que ayer 🌌`,
-        `No importa cuánto pase el tiempo, siempre volvería a elegirte a ti 💖`
-      ];
-      document.getElementById('noteInput').value = ideas[Math.floor(Math.random() * ideas.length)];
-    });
-
-    document.getElementById('beautifyNoteBtn').addEventListener('click', () => {
-      const el = document.getElementById('noteInput');
-      if (el.value.trim()) el.value = `✨ ${el.value.trim()} — Siempre en mi corazón 💖`;
-    });
-
-    document.getElementById('draftLetterBtn').addEventListener('click', () => {
-      document.getElementById('letterTitle').value = `Para ${state.config.nickname}, con todo mi alma`;
-      document.getElementById('letterInput').value = `Amor mío:\n\nQuería dejar estas palabras guardadas en nuestra galaxia para que nunca olvides lo importante que eres para mí. Cada día a tu lado es un regalo que atesoro con toda mi vida.\n\nTe amo hoy y siempre.`;
-    });
-
-    document.getElementById('beautifyLetterBtn').addEventListener('click', () => {
-      const el = document.getElementById('letterInput');
-      if (el.value.trim()) el.value = `💖✨\n${el.value.trim()}\n\nEternamente tuyo/a 🌌`;
-    });
-
-    document.getElementById('openModalBtn').onclick = () => document.getElementById('spaceModal').classList.add('active');
-    document.getElementById('closeModalBtn').onclick = () => document.getElementById('spaceModal').classList.remove('active');
-
-    document.querySelectorAll('.tab-btn').forEach(btn => {
-      btn.onclick = () => {
-        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-        document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
-        btn.classList.add('active');
-        document.getElementById(`tab-${btn.dataset.tab}`).classList.add('active');
-      };
-    });
-
-    window.openLetter = id => {
-      const l = state.letters.find(x => x.id === id);
-      if (!l) return;
-      document.getElementById('readLetterTitle').textContent = `💌 ${l.titulo}`;
-      document.getElementById('readLetterBody').textContent = l.contenido;
-      document.getElementById('letterWriteView').style.display = 'none';
-      document.getElementById('letterReadView').style.display = 'flex';
-    };
-    document.getElementById('backToLettersBtn').onclick = () => {
-      document.getElementById('letterReadView').style.display = 'none';
-      document.getElementById('letterWriteView').style.display = 'flex';
-    };
-
-    window.openHD = (url, caption) => {
-      document.getElementById('hdImage').src = url;
-      document.getElementById('hdCaption').textContent = caption || 'Nuestro Recuerdo';
-      document.getElementById('hdViewer').classList.add('active');
-    };
-    document.getElementById('closeHdBtn').onclick = () => document.getElementById('hdViewer').classList.remove('active');
-
-    document.getElementById('notifyBtn').onclick = async () => {
-      if (!('Notification' in window)) return showToast('Tu navegador no soporta avisos');
-      const perm = await Notification.requestPermission();
-      showToast(perm === 'granted' ? '🔔 Avisos especiales activados' : 'Permiso denegado');
-    };
-
-    let audioCtx = null, isPlaying = false, musicTimer = null;
-    document.getElementById('musicBtn').onclick = () => {
-      if (isPlaying) {
-        clearInterval(musicTimer);
-        isPlaying = false;
-        showToast('🔇 Música pausada');
-        return;
-      }
-      audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
-      const notes = [261.63, 329.63, 392.00, 523.25, 493.88, 392.00, 329.63, 293.66];
-      let step = 0;
-      isPlaying = true;
-      showToast('🎵 Melodía romántica activada');
-      musicTimer = setInterval(() => {
-        const osc = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
-        osc.type = 'sine';
-        osc.frequency.value = notes[step % notes.length];
-        gain.gain.setValueAtTime(0.06, audioCtx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 1.1);
-        osc.connect(gain); gain.connect(audioCtx.destination);
-        osc.start(); osc.stop(audioCtx.currentTime + 1.1);
-        step++;
-      }, 650);
-    };
-
-    const canvas = document.getElementById('galaxy');
-    const ctx = canvas.getContext('2d');
-    let w, h, angle = 0;
-
-    function resize() {
-      w = canvas.width = window.innerWidth;
-      h = canvas.height = window.innerHeight;
-    }
-    window.addEventListener('resize', resize);
-    resize();
-
-    const stars = Array.from({ length: 240 }, () => ({
-      x: (Math.random() - 0.5) * 1600,
-      y: (Math.random() - 0.5) * 1600,
-      z: Math.random() * 1000,
-      c: Math.random() > 0.5 ? '#ff6eb4' : '#9d6bff'
-    }));
-
-    function draw() {
-      ctx.fillStyle = 'rgba(5, 3, 13, 0.28)';
-      ctx.fillRect(0, 0, w, h);
-      angle += 0.004;
-
-      const cx = w / 2, cy = h * 0.42;
-
-      stars.forEach(s => {
-        s.z -= 1.4;
-        if (s.z <= 1) s.z = 1000;
-        const k = (320 / s.z) * state.zoom;
-        const px = cx + s.x * k;
-        const py = cy + s.y * k;
-        if (px >= 0 && px <= w && py >= 0 && py <= h) {
-          ctx.fillStyle = s.c;
-          ctx.beginPath();
-          ctx.arc(px, py, Math.max(0.8, 2.2 * k), 0, Math.PI * 2);
-          ctx.fill();
-        }
-      });
-
-      const extraGrowth = Math.min(1.5, 1 + state.memories.length * 0.03);
-      const scale = Math.min(w, h) * 0.013 * state.zoom * extraGrowth;
-      for (let t = 0; t < Math.PI * 2; t += 0.07) {
-        const hx = 16 * Math.pow(Math.sin(t), 3);
-        const hy = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t));
-        const rotX = hx * Math.cos(angle);
-        ctx.fillStyle = t % 0.14 < 0.07 ? '#ff5ca8' : '#ffd166';
-        ctx.beginPath();
-        ctx.arc(cx + rotX * scale, cy + hy * scale, 2.1, 0, Math.PI * 2);
-        ctx.fill();
-      }
-
-      requestAnimationFrame(draw);
-    }
-    draw();
-
-    canvas.addEventListener('click', () => {
-      state.phraseIndex++;
-      updatePhraseDisplay();
-    });
-    document.getElementById('zoomInBtn').onclick = () => state.zoom = Math.min(2.4, state.zoom + 0.2);
-    document.getElementById('zoomOutBtn').onclick = () => state.zoom = Math.max(0.5, state.zoom - 0.2);
-
-    updateLoveTimer();
-    loadFromCloud();
-    subscribeRealtime();
-  </script>
-</body>
-</html>
+  <!-- Lienzo 3D de la Galaxia Infinita -->
+  <canvas id="galaxyCanvas"></canvas>
+
+  <!-- Banner Superior con Contador -->
+  <div class="top-banner">
