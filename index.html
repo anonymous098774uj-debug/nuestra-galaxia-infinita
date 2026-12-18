@@ -55,7 +55,7 @@
 
         if ('serviceWorker' in navigator && window.location.protocol.startsWith('http')) {
           const swCode = `
-            const CACHE_NAME = 'galaxia-infinita-v5';
+            const CACHE_NAME = 'galaxia-infinita-v7';
             self.addEventListener('install', (e) => {
               e.waitUntil(caches.open(CACHE_NAME).then((c) => c.addAll(['./'])).catch(() => {}));
               self.skipWaiting();
@@ -108,7 +108,7 @@
     .frase-dedicatoria { font-size: 1.03rem; line-height: 1.46; color: #ffffff; transition: opacity 0.22s ease; }
     .aviso-toque { font-size: 0.69rem; color: rgba(255, 214, 231, 0.78); margin-top: 5px; }
 
-    .tarjeta-modal { position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%) scale(0.85); z-index: 35; background: rgba(14, 9, 30, 0.96); border: 1.5px solid rgba(255, 120, 180, 0.75); border-radius: 22px; padding: 18px 20px; text-align: center; max-width: 440px; width: 92%; max-height: 88vh; overflow-y: auto; box-shadow: 0 0 42px rgba(255, 42, 109, 0.65); backdrop-filter: blur(14px); opacity: 0; pointer-events: none; transition: opacity 0.25s ease, transform 0.25s ease; }
+    .tarjeta-modal { position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%) scale(0.85); z-index: 60; background: rgba(14, 9, 30, 0.98); border: 1.5px solid rgba(255, 120, 180, 0.85); border-radius: 22px; padding: 18px 20px; text-align: center; max-width: 440px; width: 92%; max-height: 88vh; overflow-y: auto; box-shadow: 0 0 48px rgba(255, 42, 109, 0.75); backdrop-filter: blur(14px); opacity: 0; pointer-events: none; transition: opacity 0.25s ease, transform 0.25s ease; }
     .tarjeta-modal.visible { opacity: 1; transform: translate(-50%, -50%) scale(1); pointer-events: auto; }
     .tarjeta-modal .icono-modal { font-size: 2.5rem; margin-bottom: 6px; }
     .tarjeta-modal .foto-modal { width: 100%; max-height: 56vh; object-fit: contain; background: #090616; border-radius: 14px; border: 1px solid rgba(255, 180, 220, 0.55); margin-bottom: 10px; display: none; }
@@ -148,7 +148,7 @@
     .lista-recuerdos-titulo { font-size: 0.78rem; color: #ffb3d9; font-weight: 700; display: flex; justify-content: space-between; }
     .lista-recuerdos, .cartas-scroll, .album-libro-contenedor, .panel-scroll { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; padding-right: 4px; touch-action: pan-y; }
 
-    .item-recuerdo { background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 130, 185, 0.28); border-radius: 13px; padding: 8px 10px; display: flex; align-items: center; gap: 10px; }
+    .item-recuerdo { background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 130, 185, 0.28); border-radius: 13px; padding: 8px 10px; display: flex; align-items: center; gap: 10px; cursor: pointer; }
     .item-recuerdo img { width: 44px; height: 44px; object-fit: cover; border-radius: 9px; flex-shrink: 0; }
     .item-recuerdo-info { flex: 1; min-width: 0; }
     .item-recuerdo-texto { font-size: 0.84rem; word-wrap: break-word; }
@@ -303,20 +303,17 @@
 
       <div class="tab-panel" id="panelPareja">
         <div class="panel-scroll">
-          <div class="campo-grupo" style="display:none;">
-            <label>☁️ Conexión Supabase (taxzcrynvnmgamzuftdv • us-east-1)</label>
-            <input type="url" class="campo-input" id="inputSupabaseUrl" placeholder="https://taxzcrynvnmgamzuftdv.supabase.co">
-            <input type="password" class="campo-input" id="inputSupabaseKey" placeholder="Pega aquí tu anon public key">
-            <input type="text" class="campo-input" id="inputSalaPareja" placeholder="Código de sala de pareja">
+          <div class="campo-grupo">
+            <label for="inputSalaPareja">🌌 Código privado de tu galaxia (cada pareja usa el suyo)</label>
             <div class="fila-inline">
-              <button type="button" class="btn-secundario" id="btnConectarSupabase" style="flex:1;">Conectar y Sincronizar ☁️</button>
-              <button type="button" class="btn-secundario" id="btnSyncAhora">↻ Subir/Bajar</button>
+              <input type="text" class="campo-input" id="inputSalaPareja" placeholder="Ej: stalin-yoly-2017" style="flex:1;">
+              <button type="button" class="btn-secundario" id="btnCambiarSala">Cambiar galaxia</button>
             </div>
           </div>
 
           <div class="campo-grupo">
             <label for="inputTituloPareja">💫 Nombre de nuestra pareja / historia</label>
-            <input type="text" class="campo-input" id="inputTituloPareja" placeholder="Ej: Ana & Carlos...">
+            <input type="text" class="campo-input" id="inputTituloPareja" placeholder="Ej: Stalin & Yoly...">
             <div class="fila-inline">
               <input type="text" class="campo-input" id="inputApodoPareja" placeholder="Apodo" style="flex:1;">
               <input type="text" class="campo-input" id="inputEmojiPareja" maxlength="6" placeholder="💖" style="width:82px;text-align:center;">
@@ -349,57 +346,68 @@
 
   <script>
     const SUPABASE_PROJECT_REF = "taxzcrynvnmgamzuftdv";
-    const SUPABASE_REGION = "us-east-1";
     const SUPABASE_DEFAULT_URL = "https://taxzcrynvnmgamzuftdv.supabase.co";
     const SUPABASE_DEFAULT_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InRheHpjcnludm5tZ2FtenVmdGR2Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTczODE0ODEsImV4cCI6MjExMjk1NzQ4MX0._h20uhHYjfZiNE3mJh9vEgXJSgymWu_Up_CFDoSp508";
     const SUPABASE_BUCKET = "album-recuerdos";
-    const SALA_FIJA = "13245";
 
-    const CLAVE_CONFIG_PAREJA = 'galaxia_pareja_config_v2';
-    const CLAVE_DIARIO = 'galaxia_diario_infinito_v2';
-    const CLAVE_CARTAS = 'galaxia_cartas_amor_v2';
-    const CLAVE_SUPABASE_CFG = 'galaxia_supabase_cfg_v1';
+    const CLAVE_SALA_ACTIVA = 'galaxia_sala_activa_v1';
+    const CLAVE_CARTAS_BASE = 'galaxia_cartas_amor_v2';
+
+    function normalizarCodigo(codigo) {
+      return (codigo || '').trim().toLowerCase().replace(/[^a-z0-9_-]/g, '_');
+    }
+
+    function obtenerSalaIdInicial() {
+      const m = (location.hash || '').match(/sala=([a-zA-Z0-9_-]+)/);
+      if (m && m[1]) {
+        const s = 'sala_' + normalizarCodigo(m[1]);
+        localStorage.setItem(CLAVE_SALA_ACTIVA, s);
+        return s;
+      }
+      return localStorage.getItem(CLAVE_SALA_ACTIVA) || 'sala_13245';
+    }
+
+    let salaActivaId = obtenerSalaIdInicial();
+    function obtenerSalaId() { return salaActivaId; }
+    function claveConfigSala(salaId = salaActivaId) { return `galaxia_pareja_config_${salaId}`; }
+    function claveCartasSala(salaId = salaActivaId) { return `${CLAVE_CARTAS_BASE}_${salaId}`; }
 
     function obtenerFechaLocalPorDefectoISO() {
       const d = new Date(), pad = (n) => String(n).padStart(2, '0');
       return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
     }
 
-    let configPareja = {
-      tituloHistoria: "Nuestra Historia",
-      apodoCarinoso: "Amor de mi vida",
-      emojiPareja: "💖",
-      fechaInicioISO: obtenerFechaLocalPorDefectoISO(),
-      fechaCumpleISO: "",
-      correos: [],
-      salaCodigo: SALA_FIJA
-    };
-    try { const g = JSON.parse(localStorage.getItem(CLAVE_CONFIG_PAREJA) || 'null'); if (g) configPareja = { ...configPareja, ...g, salaCodigo: SALA_FIJA }; } catch (e) {}
+    function cargarConfigLocal(salaId = salaActivaId) {
+      const base = {
+        tituloHistoria: "Nuestra Historia",
+        apodoCarinoso: "Amor de mi vida",
+        emojiPareja: "💖",
+        fechaInicioISO: obtenerFechaLocalPorDefectoISO(),
+        fechaCumpleISO: "",
+        correos: [],
+        salaCodigo: salaId.replace(/^sala_/, '')
+      };
+      try {
+        const g = JSON.parse(localStorage.getItem(claveConfigSala(salaId)) || 'null');
+        if (g) return { ...base, ...g, correos: Array.isArray(g.correos) ? g.correos : [] };
+      } catch (e) {}
+      return base;
+    }
 
-    let supabaseCfg = { url: SUPABASE_DEFAULT_URL, anonKey: SUPABASE_DEFAULT_ANON_KEY };
-    try {
-      const s = JSON.parse(localStorage.getItem(CLAVE_SUPABASE_CFG) || 'null');
-      if (s) supabaseCfg = { url: s.url || SUPABASE_DEFAULT_URL, anonKey: s.anonKey || SUPABASE_DEFAULT_ANON_KEY };
-    } catch (e) {}
+    let configPareja = cargarConfigLocal(salaActivaId);
 
     let supabaseClient = null, canalRealtime = null;
     const elEstadoNube = document.getElementById('estadoNube');
     function setEstadoNube(txt, ok = true) { elEstadoNube.textContent = txt; elEstadoNube.style.color = ok ? '#98f5e1' : '#ffb3c6'; }
 
-    function obtenerSalaId() {
-      return `sala_${SALA_FIJA}`;
-    }
-
     function inicializarSupabase() {
-      const url = (supabaseCfg.url || SUPABASE_DEFAULT_URL).trim();
-      const key = (supabaseCfg.anonKey || SUPABASE_DEFAULT_ANON_KEY).trim();
-      if (!url || !key || !window.supabase?.createClient) {
+      if (!SUPABASE_DEFAULT_URL || !SUPABASE_DEFAULT_ANON_KEY || !window.supabase?.createClient) {
         supabaseClient = null;
         setEstadoNube(`☁️ ${SUPABASE_PROJECT_REF}: sin conexión`, false);
         return null;
       }
-      supabaseClient = window.supabase.createClient(url, key, { auth: { persistSession: false, autoRefreshToken: false } });
-      setEstadoNube(`☁️ Conectado a ${SUPABASE_PROJECT_REF} (${obtenerSalaId()})`);
+      supabaseClient = window.supabase.createClient(SUPABASE_DEFAULT_URL, SUPABASE_DEFAULT_ANON_KEY, { auth: { persistSession: false, autoRefreshToken: false } });
+      setEstadoNube(`☁️ ${SUPABASE_PROJECT_REF} • ${salaActivaId}`);
       return supabaseClient;
     }
 
@@ -435,7 +443,7 @@
     function mostrarNotificacionCelebracion(titulo, mensaje, claveUnicaDia) {
       bannerNotificacionTexto.innerHTML = `<strong>${titulo}</strong><br>${mensaje}`;
       bannerNotificacion.classList.add('visible');
-      const marca = `galaxia_notif_enviada_${claveUnicaDia}`;
+      const marca = `galaxia_notif_${salaActivaId}_${claveUnicaDia}`;
       if (!localStorage.getItem(marca)) {
         try { localStorage.setItem(marca, '1'); } catch (e) {}
         if ('Notification' in window && Notification.permission === 'granted') {
@@ -463,37 +471,58 @@
     }
     setTimeout(verificarFechasEspecialesYNotificar, 1200);
 
+    // Generador procedural de miles de canciones románticas
     const reproductor = document.getElementById('reproductorNativo');
     const btnCambiarCancion = document.getElementById('btnCambiarCancion');
     let audioCtx = null;
-    const playlistRomantica = [
-      { bpm: 104, compases: [
-        { bajo: [174.61, 261.63, 349.23, 440.00], mel: [[659.25, 0.5], [783.99, 0.5], [880.00, 1.0], [783.99, 0.5], [659.25, 0.5], [587.33, 1.0]] },
-        { bajo: [196.00, 293.66, 392.00, 493.88], mel: [[587.33, 0.5], [659.25, 0.5], [783.99, 1.0], [659.25, 0.5], [587.33, 0.5], [523.25, 1.0]] },
-        { bajo: [164.81, 246.94, 329.63, 392.00], mel: [[493.88, 0.5], [587.33, 0.5], [659.25, 1.0], [783.99, 0.5], [659.25, 0.5], [587.33, 1.0]] },
-        { bajo: [130.81, 261.63, 329.63, 392.00], mel: [[587.33, 0.5], [659.25, 0.5], [783.99, 1.0], [523.25, 2.0]] }
-      ]}
-    ];
-    const cacheUrls = new Array(playlistRomantica.length).fill(null);
-    let idxCancion = 0;
 
-    function generarMelodiaWav(cancion) {
-      const sampleRate = 22050, beat = 60 / cancion.bpm, durCompas = 4 * beat;
-      const totalMuestras = Math.floor(cancion.compases.length * durCompas * sampleRate);
+    const ESCALAS_ROMANTICAS = [
+      { nombre: 'Do Mayor', raiz: 261.63, acordes: [[0,4,7,11], [5,9,12,16], [7,11,14,17], [9,12,16,19]] },
+      { nombre: 'La Menor', raiz: 220.00, acordes: [[0,3,7,10], [5,8,12,15], [3,7,10,14], [4,8,11,14]] },
+      { nombre: 'Fa Mayor', raiz: 174.61, acordes: [[0,4,7,11], [2,5,9,12], [5,9,12,16], [7,11,14,17]] },
+      { nombre: 'Sol Mayor', raiz: 196.00, acordes: [[0,4,7,11], [2,5,9,12], [4,7,11,14], [9,12,16,19]] },
+      { nombre: 'Re Menor', raiz: 146.83, acordes: [[0,3,7,10], [5,8,12,15], [7,10,14,17], [8,12,15,19]] },
+      { nombre: 'Mi Menor', raiz: 164.81, acordes: [[0,3,7,10], [5,8,12,15], [7,11,14,17], [2,5,9,12]] }
+    ];
+    const ESTILOS_ROMANTICOS = ['Vals Estelar', 'Nocturno', 'Balada', 'Arpegio', 'Bolero Lento', 'Susurro', 'Amanecer', 'Cielo Rosa'];
+    const TOTAL_PISTAS_GENERADAS = 5000;
+
+    function freqSemi(raiz, semitonos) { return raiz * Math.pow(2, semitonos / 12); }
+    function semillaDeterminista(idx) {
+      let x = (idx + 1) * 2654435761 >>> 0;
+      return () => { x ^= x << 13; x >>>= 0; x ^= x >>> 17; x >>>= 0; x ^= x << 5; x >>>= 0; return (x >>> 0) / 4294967296; };
+    }
+
+    function generarPistaProceduralWav(indice) {
+      const idx = ((indice % TOTAL_PISTAS_GENERADAS) + TOTAL_PISTAS_GENERADAS) % TOTAL_PISTAS_GENERADAS;
+      const rand = semillaDeterminista(idx);
+      const escala = ESCALAS_ROMANTICAS[idx % ESCALAS_ROMANTICAS.length];
+      const estilo = ESTILOS_ROMANTICOS[Math.floor(idx / ESCALAS_ROMANTICAS.length) % ESTILOS_ROMANTICOS.length];
+      const bpm = 68 + Math.floor(rand() * 44);
+      const beat = 60 / bpm, compases = 6, durCompas = 4 * beat, sampleRate = 22050;
+      const totalMuestras = Math.floor(compases * durCompas * sampleRate);
       const datos = new Float32Array(totalMuestras);
-      function addNota(t0, dur, freq, vol) {
-        const start = Math.floor(t0 * sampleRate), len = Math.floor((dur + 0.48) * sampleRate);
+
+      function addNota(t0, dur, freq, vol, tipo = 'sine') {
+        const start = Math.floor(t0 * sampleRate), len = Math.floor((dur + 0.55) * sampleRate);
         for (let i = 0; i < len && start + i < totalMuestras; i++) {
-          const t = i / sampleRate;
-          datos[start + i] += Math.sin(2 * Math.PI * freq * t) * Math.min(1, t / 0.01) * Math.exp(-2.4 * t) * vol;
+          const t = i / sampleRate, env = Math.min(1, t / 0.02) * Math.exp(-2.1 * t);
+          const onda = tipo === 'tri' ? (2 / Math.PI) * Math.asin(Math.sin(2 * Math.PI * freq * t)) : Math.sin(2 * Math.PI * freq * t);
+          datos[start + i] += onda * env * vol;
         }
       }
-      cancion.compases.forEach((c, ci) => {
-        const t0 = ci * durCompas;
-        c.bajo.forEach((f, i) => addNota(t0 + i * beat, beat * 0.7, f, 0.12));
-        let cur = t0;
-        for (const [f, b] of c.mel) { addNota(cur, b * beat, f, 0.22); cur += b * beat; }
-      });
+
+      for (let c = 0; c < compases; c++) {
+        const t0 = c * durCompas, acorde = escala.acordes[(c + Math.floor(rand() * 2)) % escala.acordes.length];
+        addNota(t0, beat * 2.2, freqSemi(escala.raiz, acorde[0] - 12), 0.14, 'sine');
+        addNota(t0 + beat * 2, beat * 1.6, freqSemi(escala.raiz, acorde[2] - 12), 0.10, 'sine');
+        const pasos = estilo === 'Vals Estelar' ? 3 : 4;
+        for (let p = 0; p < pasos; p++) {
+          const notaSemi = acorde[Math.floor(rand() * acorde.length)] + (rand() > 0.65 ? 12 : 0);
+          addNota(t0 + (p * durCompas) / pasos, (durCompas / pasos) * 1.15, freqSemi(escala.raiz, notaSemi), 0.16, rand() > 0.5 ? 'sine' : 'tri');
+        }
+      }
+
       const buf = new ArrayBuffer(44 + totalMuestras * 2), view = new DataView(buf);
       const wr = (o, s) => { for (let i = 0; i < s.length; i++) view.setUint8(o + i, s.charCodeAt(i)); };
       wr(0, 'RIFF'); view.setUint32(4, 36 + totalMuestras * 2, true); wr(8, 'WAVE'); wr(12, 'fmt ');
@@ -502,13 +531,30 @@
       wr(36, 'data'); view.setUint32(40, totalMuestras * 2, true);
       let off = 44;
       for (let i = 0; i < totalMuestras; i++) { const s = Math.max(-0.95, Math.min(0.95, datos[i])); view.setInt16(off, s < 0 ? s * 0x8000 : s * 0x7FFF, true); off += 2; }
-      return URL.createObjectURL(new Blob([buf], { type: 'audio/wav' }));
+      return { titulo: `${estilo} en ${escala.nombre} #${idx + 1}`, url: URL.createObjectURL(new Blob([buf], { type: 'audio/wav' })) };
     }
-    function obtenerUrlCancion(i) { return cacheUrls[i] || (cacheUrls[i] = generarMelodiaWav(playlistRomantica[i])); }
-    function reproducirCancion(i) { idxCancion = (i + playlistRomantica.length) % playlistRomantica.length; reproductor.src = obtenerUrlCancion(idxCancion); reproductor.volume = 0.88; reproductor.play().catch(() => {}); }
-    reproductor.addEventListener('ended', () => reproducirCancion(idxCancion + 1));
-    reproductor.src = obtenerUrlCancion(0);
-    btnCambiarCancion.addEventListener('click', (e) => { e.stopPropagation(); reproducirCancion(idxCancion + 1); });
+
+    let urlCancionActual = null;
+    let idxCancionInfinita = Math.floor(Math.random() * TOTAL_PISTAS_GENERADAS);
+
+    function reproducirCancionInfinita(nuevoIdx, mostrarBanner = true) {
+      idxCancionInfinita = ((nuevoIdx % TOTAL_PISTAS_GENERADAS) + TOTAL_PISTAS_GENERADAS) % TOTAL_PISTAS_GENERADAS;
+      const pista = generarPistaProceduralWav(idxCancionInfinita);
+      if (urlCancionActual) URL.revokeObjectURL(urlCancionActual);
+      urlCancionActual = pista.url;
+      reproductor.src = pista.url;
+      reproductor.volume = 0.88;
+      reproductor.play().catch(() => {});
+      if (mostrarBanner) {
+        bannerNotificacionTexto.innerHTML = `<strong>🎵 ${pista.titulo}</strong><br>Catálogo local: ${idxCancionInfinita + 1} de ${TOTAL_PISTAS_GENERADAS}`;
+        bannerNotificacion.classList.add('visible');
+        clearTimeout(window._timerMusica);
+        window._timerMusica = setTimeout(() => bannerNotificacion.classList.remove('visible'), 2600);
+      }
+    }
+
+    reproductor.addEventListener('ended', () => reproducirCancionInfinita(idxCancionInfinita + 1, false));
+    btnCambiarCancion.addEventListener('click', (e) => { e.stopPropagation(); reproducirCancionInfinita(idxCancionInfinita + 1, true); });
 
     function tocarDestelloMusical(agudo = false) {
       try {
@@ -521,7 +567,10 @@
         osc.connect(g); g.connect(audioCtx.destination); osc.start(); osc.stop(audioCtx.currentTime + 0.6);
       } catch (e) {}
     }
-    function activarMusica() { if (reproductor.paused) { reproductor.volume = 0.88; reproductor.play().catch(() => {}); } }
+    function activarMusica() {
+      if (!reproductor.src) reproducirCancionInfinita(idxCancionInfinita, false);
+      else if (reproductor.paused) { reproductor.volume = 0.88; reproductor.play().catch(() => {}); }
+    }
     window.addEventListener('load', activarMusica);
     document.addEventListener('pointerdown', activarMusica);
 
@@ -552,7 +601,7 @@
       frasePrincipal.style.opacity = 0;
       setTimeout(() => {
         if (esInicial) {
-          const k = `galaxia_frase_diaria_${claveHoy}`;
+          const k = `galaxia_frase_diaria_${salaActivaId}_${claveHoy}`;
           let g = localStorage.getItem(k);
           if (!g) { g = generarFraseUnicaGarantizada(); try { localStorage.setItem(k, g); } catch (e) {} }
           frasePrincipal.textContent = g;
@@ -577,15 +626,24 @@
         req.onsuccess = (e) => res(e.target.result); req.onerror = (e) => rej(e.target.error);
       });
     }
-    async function cargarRecuerdosDB() {
+    async function cargarRecuerdosDB(salaId = salaActivaId) {
       try {
         const db = await abrirDB();
-        return await new Promise((res) => { const req = db.transaction(DB_STORE, 'readonly').objectStore(DB_STORE).getAll(); req.onsuccess = () => res((req.result || []).sort((a, b) => (a.orden || 0) - (b.orden || 0))); });
-      } catch (e) { return JSON.parse(localStorage.getItem(CLAVE_DIARIO) || '[]'); }
+        return await new Promise((res) => {
+          const req = db.transaction(DB_STORE, 'readonly').objectStore(DB_STORE).getAll();
+          req.onsuccess = () => {
+            const todos = req.result || [];
+            res(todos.filter(r => (r.sala_id || salaActivaId) === salaId).sort((a, b) => (a.orden || 0) - (b.orden || 0)));
+          };
+        });
+      } catch (e) { return []; }
     }
     async function guardarRecuerdoDB(rec) {
-      try { const db = await abrirDB(); await new Promise((res) => { const tx = db.transaction(DB_STORE, 'readwrite'); tx.objectStore(DB_STORE).put(rec); tx.oncomplete = () => res(true); }); }
-      catch (e) { localStorage.setItem(CLAVE_DIARIO, JSON.stringify(recuerdosDiario)); }
+      try {
+        const db = await abrirDB();
+        const item = { ...rec, sala_id: rec.sala_id || salaActivaId };
+        await new Promise((res) => { const tx = db.transaction(DB_STORE, 'readwrite'); tx.objectStore(DB_STORE).put(item); tx.oncomplete = () => res(true); });
+      } catch (e) {}
     }
     async function borrarRecuerdoDB(id) {
       try { const db = await abrirDB(); await new Promise((res) => { const tx = db.transaction(DB_STORE, 'readwrite'); tx.objectStore(DB_STORE).delete(String(id)); tx.oncomplete = () => res(true); }); } catch (e) {}
@@ -610,6 +668,7 @@
         if (subir) {
           const { error } = await supabaseClient.from('pareja_config').upsert({
             sala_id: salaId,
+            pareja_key: salaId,
             titulo_historia: configPareja.tituloHistoria,
             apodo_carinoso: configPareja.apodoCarinoso,
             emoji_pareja: configPareja.emojiPareja,
@@ -617,12 +676,14 @@
             fecha_cumple_iso: configPareja.fechaCumpleISO || '',
             correos: configPareja.correos || [],
             actualizado_en: new Date().toISOString()
-          });
+          }, { onConflict: 'sala_id' });
           if (error) throw error;
         } else {
           const { data, error } = await supabaseClient.from('pareja_config').select('*').eq('sala_id', salaId).maybeSingle();
           if (error) throw error;
           if (data) {
+            const correosNube = Array.isArray(data.correos) ? data.correos : [];
+            const correosFinales = correosNube.length ? correosNube : (configPareja.correos || []);
             configPareja = {
               ...configPareja,
               tituloHistoria: data.titulo_historia || configPareja.tituloHistoria,
@@ -630,18 +691,18 @@
               emojiPareja: data.emoji_pareja || configPareja.emojiPareja,
               fechaInicioISO: data.fecha_inicio_iso || configPareja.fechaInicioISO,
               fechaCumpleISO: data.fecha_cumple_iso || '',
-              correos: Array.isArray(data.correos) ? data.correos : [],
-              salaCodigo: SALA_FIJA
+              correos: correosFinales,
+              salaCodigo: salaId.replace(/^sala_/, '')
             };
-            localStorage.setItem(CLAVE_CONFIG_PAREJA, JSON.stringify(configPareja));
+            localStorage.setItem(claveConfigSala(salaId), JSON.stringify(configPareja));
             fechaInicioNovios = parsearFechaInicio(configPareja.fechaInicioISO);
             actualizarContadorJuntos(); actualizarEtiquetaDiaria(); regenerarTarjetasOrbita();
           }
         }
-        setEstadoNube(`☁️ Sincronizado (${salaId})`);
+        setEstadoNube(`☁️ ${SUPABASE_PROJECT_REF} • ${salaId}`);
         return { ok: true };
       } catch (e) {
-        setEstadoNube(`☁️ Error RLS/tabla: ${e.message || 'revisa SQL'}`, false);
+        setEstadoNube(`☁️ Error: ${e.message || 'revisa SQL'}`, false);
         return { ok: false, error: e.message || 'Error en Supabase' };
       }
     }
@@ -655,17 +716,19 @@
         const { error } = await supabaseClient.from('recuerdos_diario').upsert({
           id: String(rec.id), sala_id: salaId, orden: rec.orden || Date.now(), texto: rec.texto || '',
           foto_url: fotoUrl, foto_base64: fotoUrl ? null : (rec.fotoBase64 || null), fecha: rec.fecha || '', actualizado_en: new Date().toISOString()
-        });
+        }, { onConflict: 'id' });
         if (error) throw error;
-        if (fotoUrl) { rec.fotoUrl = fotoUrl; rec.fotoBase64 = fotoUrl; await guardarRecuerdoDB(rec); }
-        setEstadoNube(`☁️ Recuerdo en nube (${salaId})`);
+        if (fotoUrl) { rec.fotoUrl = fotoUrl; rec.fotoBase64 = fotoUrl; await guardarRecuerdoDB({ ...rec, sala_id: salaId }); }
+        setEstadoNube(`☁️ ${SUPABASE_PROJECT_REF} • ${salaId}`);
       } catch (e) { setEstadoNube(`☁️ Error nube: ${e.message || ''}`, false); }
     }
 
     async function syncCartaSupabase(carta) {
       if (!supabaseClient) return;
       try {
-        const { error } = await supabaseClient.from('cartas_amor').upsert({ id: String(carta.id), sala_id: obtenerSalaId(), titulo: carta.titulo, cuerpo: carta.cuerpo, fecha: carta.fecha, actualizado_en: new Date().toISOString() });
+        const { error } = await supabaseClient.from('cartas_amor').upsert({
+          id: String(carta.id), sala_id: obtenerSalaId(), titulo: carta.titulo, cuerpo: carta.cuerpo, fecha: carta.fecha, actualizado_en: new Date().toISOString()
+        }, { onConflict: 'id' });
         if (error) throw error;
       } catch (e) { setEstadoNube(`☁️ Error carta: ${e.message || ''}`, false); }
     }
@@ -676,12 +739,19 @@
       await syncConfigSupabase(false);
       const { data: recs } = await supabaseClient.from('recuerdos_diario').select('*').eq('sala_id', salaId).order('orden', { ascending: true });
       if (recs) {
-        recuerdosDiario = recs.map(r => ({ id: r.id, orden: r.orden, texto: r.texto || '', fotoUrl: r.foto_url || null, fotoBase64: r.foto_url || r.foto_base64 || null, fecha: r.fecha || '' }));
+        recuerdosDiario = recs.map(r => ({
+          id: r.id, sala_id: salaId, orden: r.orden, texto: r.texto || '',
+          fotoUrl: r.foto_url || null, fotoBase64: r.foto_url || r.foto_base64 || null, fecha: r.fecha || ''
+        }));
         for (const r of recuerdosDiario) await guardarRecuerdoDB(r);
         reconstruirObjetosDiario3D(); renderizarListaDiario(); renderizarAlbumPolaroid();
       }
       const { data: cartas } = await supabaseClient.from('cartas_amor').select('*').eq('sala_id', salaId);
-      if (cartas) { cartasAmor = cartas; localStorage.setItem(CLAVE_CARTAS, JSON.stringify(cartasAmor)); renderizarListaCartas(); }
+      if (cartas) {
+        cartasAmor = cartas;
+        localStorage.setItem(claveCartasSala(salaId), JSON.stringify(cartasAmor));
+        renderizarListaCartas();
+      }
     }
 
     function suscribirRealtimeSupabase() {
@@ -696,6 +766,8 @@
     }
 
     function crearTexturaPolaroidRecuerdo(recuerdo, callback) {
+      const src = recuerdo.fotoBase64 || recuerdo.fotoUrl;
+      if (!src) return;
       const c = document.createElement('canvas'); c.width = 512; c.height = 592;
       const g = c.getContext('2d');
       g.fillStyle = 'rgba(255, 252, 254, 0.98)'; g.beginPath(); g.roundRect(12, 12, 488, 568, 36); g.fill();
@@ -710,7 +782,7 @@
         g.fillText((recuerdo.texto || `Recuerdo eterno ${configPareja.emojiPareja || '💖'}`).slice(0, 26), 256, 522);
         callback(c);
       };
-      img.src = recuerdo.fotoBase64;
+      img.src = src;
     }
 
     function reconstruirObjetosDiario3D() {
@@ -718,14 +790,15 @@
       factorCrecimientoUniverso = 1.0 + Math.min(2.4, recuerdosDiario.length * 0.055);
       objetosDiario3D = recuerdosDiario.map((rec, idx) => {
         const anillo = Math.floor(idx / 10);
+        const src = rec.fotoBase64 || rec.fotoUrl || null;
         const obj = {
-          id: rec.id, texto: rec.texto || '', fotoBase64: rec.fotoBase64 || null, fecha: rec.fecha || '',
+          id: rec.id, texto: rec.texto || '', fotoBase64: src, fecha: rec.fecha || '',
           r: (240 + anillo * 125 + ((idx * 41) % 70)) * factorCrecimientoUniverso,
           ang: ((idx * 2.39996) % (Math.PI * 2)), velAng: 0.0012 + anillo * 0.00018,
           y: (-18 - (idx % 6) * 20) * (1 + (factorCrecimientoUniverso - 1) * 0.45),
           polaroidCanvas: null
         };
-        if (rec.fotoBase64) crearTexturaPolaroidRecuerdo(rec, (cp) => { obj.polaroidCanvas = cp; });
+        if (src) crearTexturaPolaroidRecuerdo(rec, (cp) => { obj.polaroidCanvas = cp; });
         return obj;
       });
     }
@@ -753,7 +826,7 @@
     function mostrarTarjeta(icono, titulo, texto, fotoBase64 = null, fecha = '') {
       document.getElementById('modalIcono').textContent = icono;
       document.getElementById('modalTitulo').textContent = titulo;
-      document.getElementById('modalTexto').textContent = texto;
+      document.getElementById('modalTexto').textContent = texto || '';
       document.getElementById('modalFecha').textContent = fecha ? `Guardado en la galaxia: ${fecha}` : '';
       const fotoEl = document.getElementById('modalFoto');
       if (fotoBase64) { fotoEl.src = fotoBase64; fotoEl.style.display = 'block'; document.getElementById('modalIcono').style.display = 'none'; }
@@ -1058,10 +1131,13 @@
       document.getElementById('contadorRecuerdos').textContent = `${recuerdosDiario.length} guardados`;
       const el = document.getElementById('listaRecuerdos'); el.innerHTML = '';
       for (let i = recuerdosDiario.length - 1; i >= 0; i--) {
-        const r = recuerdosDiario[i], item = document.createElement('div'); item.className = 'item-recuerdo';
-        item.innerHTML = `${r.fotoBase64 ? `<img src="${r.fotoBase64}">` : ''}<div class="item-recuerdo-info"><div class="item-recuerdo-texto">${r.texto || '📷 Fotografía eterna'}</div><div class="item-recuerdo-fecha">${r.fecha}</div></div>`;
+        const r = recuerdosDiario[i], src = r.fotoBase64 || r.fotoUrl || null;
+        const item = document.createElement('div'); item.className = 'item-recuerdo';
+        item.innerHTML = `${src ? `<img src="${src}">` : ''}<div class="item-recuerdo-info"><div class="item-recuerdo-texto">${r.texto || '📷 Fotografía eterna'}</div><div class="item-recuerdo-fecha">${r.fecha}</div></div>`;
+        item.onclick = () => mostrarTarjeta(src ? '📷💖' : '📖✨', 'Recuerdo', r.texto, src, r.fecha);
         const b = document.createElement('button'); b.className = 'btn-borrar-recuerdo'; b.textContent = 'Borrar';
-        b.onclick = async () => {
+        b.onclick = async (e) => {
+          e.stopPropagation();
           const elim = recuerdosDiario.splice(i, 1)[0];
           await borrarRecuerdoDB(elim.id);
           if (supabaseClient) await supabaseClient.from('recuerdos_diario').delete().eq('id', String(elim.id));
@@ -1073,9 +1149,10 @@
     function renderizarAlbumPolaroid() {
       const g = document.getElementById('albumGrid'); g.innerHTML = '';
       for (let i = recuerdosDiario.length - 1; i >= 0; i--) {
-        const r = recuerdosDiario[i], d = document.createElement('div'); d.className = 'polaroid-card';
-        d.innerHTML = `<div class="polaroid-cinta"></div><div class="polaroid-marco-foto">${r.fotoBase64 ? `<img src="${r.fotoBase64}">` : `<div class="polaroid-sin-foto">${configPareja.emojiPareja || '💖'}✨</div>`}</div><div class="polaroid-frase">${r.texto || 'Momento inolvidable ✨'}</div><div class="polaroid-fecha">${r.fecha}</div>`;
-        d.onclick = () => mostrarTarjeta(r.fotoBase64 ? '📷💖' : '📖✨', 'Recuerdo', r.texto, r.fotoBase64, r.fecha);
+        const r = recuerdosDiario[i], src = r.fotoBase64 || r.fotoUrl || null;
+        const d = document.createElement('div'); d.className = 'polaroid-card';
+        d.innerHTML = `<div class="polaroid-cinta"></div><div class="polaroid-marco-foto">${src ? `<img src="${src}">` : `<div class="polaroid-sin-foto">${configPareja.emojiPareja || '💖'}✨</div>`}</div><div class="polaroid-frase">${r.texto || 'Momento inolvidable ✨'}</div><div class="polaroid-fecha">${r.fecha}</div>`;
+        d.onclick = (e) => { e.stopPropagation(); mostrarTarjeta(src ? '📷💖' : '📖✨', 'Recuerdo', r.texto, src, r.fecha); };
         g.appendChild(d);
       }
     }
@@ -1089,7 +1166,7 @@
         b.onclick = async (e) => {
           e.stopPropagation();
           const elim = cartasAmor.splice(i, 1)[0];
-          localStorage.setItem(CLAVE_CARTAS, JSON.stringify(cartasAmor));
+          localStorage.setItem(claveCartasSala(salaActivaId), JSON.stringify(cartasAmor));
           if (supabaseClient) await supabaseClient.from('cartas_amor').delete().eq('id', String(elim.id));
           renderizarListaCartas();
         };
@@ -1107,9 +1184,7 @@
     document.getElementById('btnVolverCartas').addEventListener('click', () => { document.getElementById('pergaminoLector').classList.remove('abierta'); document.getElementById('vistaListaCartas').style.display = 'flex'; });
 
     function cargarCamposParejaUI() {
-      document.getElementById('inputSupabaseUrl').value = SUPABASE_DEFAULT_URL;
-      document.getElementById('inputSupabaseKey').value = SUPABASE_DEFAULT_ANON_KEY;
-      document.getElementById('inputSalaPareja').value = SALA_FIJA;
+      document.getElementById('inputSalaPareja').value = salaActivaId.replace(/^sala_/, '');
       document.getElementById('inputTituloPareja').value = configPareja.tituloHistoria || 'Nuestra Historia';
       document.getElementById('inputApodoPareja').value = configPareja.apodoCarinoso || '';
       document.getElementById('inputEmojiPareja').value = configPareja.emojiPareja || '💖';
@@ -1125,7 +1200,7 @@
         const b = document.createElement('button'); b.className = 'btn-borrar-recuerdo'; b.textContent = 'Quitar';
         b.onclick = async () => {
           configPareja.correos.splice(i, 1);
-          localStorage.setItem(CLAVE_CONFIG_PAREJA, JSON.stringify(configPareja));
+          localStorage.setItem(claveConfigSala(salaActivaId), JSON.stringify(configPareja));
           renderizarCorreosVinculados();
           const res = await syncConfigSupabase(true);
           avisoPareja.textContent = res.ok ? '☁️ Correo eliminado de la nube.' : `❌ ${res.error}`;
@@ -1134,11 +1209,28 @@
       });
     }
 
+    document.getElementById('btnCambiarSala').addEventListener('click', async () => {
+      const limpio = normalizarCodigo(document.getElementById('inputSalaPareja').value);
+      if (!limpio) { avisoPareja.textContent = 'Escribe un código de pareja.'; return; }
+      salaActivaId = `sala_${limpio}`;
+      localStorage.setItem(CLAVE_SALA_ACTIVA, salaActivaId);
+      location.hash = `sala=${encodeURIComponent(limpio)}`;
+      configPareja = cargarConfigLocal(salaActivaId);
+      fechaInicioNovios = parsearFechaInicio(configPareja.fechaInicioISO);
+      actualizarContadorJuntos(); actualizarEtiquetaDiaria(); regenerarTarjetasOrbita();
+      recuerdosDiario = await cargarRecuerdosDB(salaActivaId);
+      try { cartasAmor = JSON.parse(localStorage.getItem(claveCartasSala(salaActivaId)) || '[]'); } catch (e) { cartasAmor = []; }
+      reconstruirObjetosDiario3D(); renderizarListaDiario(); renderizarAlbumPolaroid(); renderizarListaCartas();
+      if (inicializarSupabase()) { await pullTodoSupabase(); suscribirRealtimeSupabase(); }
+      cargarCamposParejaUI();
+      avisoPareja.textContent = `🌌 Galaxia activa: ${salaActivaId}`;
+    });
+
     document.getElementById('btnAgregarCorreo').addEventListener('click', async () => {
       const el = document.getElementById('inputNuevoCorreo'), v = el.value.trim().toLowerCase();
       if (!v.includes('@')) { avisoPareja.textContent = 'Escribe un correo válido.'; return; }
       if (!configPareja.correos.includes(v)) configPareja.correos.push(v);
-      localStorage.setItem(CLAVE_CONFIG_PAREJA, JSON.stringify(configPareja));
+      localStorage.setItem(claveConfigSala(salaActivaId), JSON.stringify(configPareja));
       el.value = '';
       renderizarCorreosVinculados();
       if (!supabaseClient) inicializarSupabase();
@@ -1147,21 +1239,23 @@
     });
 
     document.getElementById('btnGuardarFecha').addEventListener('click', async () => {
+      const limpioSala = normalizarCodigo(document.getElementById('inputSalaPareja').value);
+      if (limpioSala) { salaActivaId = `sala_${limpioSala}`; localStorage.setItem(CLAVE_SALA_ACTIVA, salaActivaId); }
       configPareja.tituloHistoria = document.getElementById('inputTituloPareja').value.trim() || 'Nuestra Historia';
       configPareja.apodoCarinoso = document.getElementById('inputApodoPareja').value.trim() || 'Amor de mi vida';
       configPareja.emojiPareja = document.getElementById('inputEmojiPareja').value.trim() || '💖';
       configPareja.fechaInicioISO = document.getElementById('inputFechaInicio').value || configPareja.fechaInicioISO;
       configPareja.fechaCumpleISO = document.getElementById('inputFechaCumple').value || '';
-      configPareja.salaCodigo = SALA_FIJA;
+      configPareja.salaCodigo = salaActivaId.replace(/^sala_/, '');
 
-      localStorage.setItem(CLAVE_CONFIG_PAREJA, JSON.stringify(configPareja));
+      localStorage.setItem(claveConfigSala(salaActivaId), JSON.stringify(configPareja));
       fechaInicioNovios = parsearFechaInicio(configPareja.fechaInicioISO);
       actualizarContadorJuntos(); actualizarEtiquetaDiaria(); regenerarTarjetasOrbita();
 
       if (!supabaseClient) inicializarSupabase();
       const res = await syncConfigSupabase(true);
       if (res.ok) {
-        avisoPareja.textContent = '☁️ ¡Datos de pareja guardados en la nube!';
+        avisoPareja.textContent = `☁️ ¡Guardado en ${salaActivaId}!`;
         verificarFechasEspecialesYNotificar();
       } else {
         avisoPareja.textContent = `❌ No se guardó en nube: ${res.error}`;
@@ -1185,7 +1279,7 @@
     document.getElementById('btnGuardarRecuerdo').addEventListener('click', async () => {
       const texto = inputFraseDiario.value.trim();
       if (!texto && !fotoTemporalAltaCalidad) { avisoDiario.textContent = 'Escribe una frase o elige una foto ✨'; return; }
-      const rec = { id: String(Date.now()), orden: Date.now(), texto, fotoBase64: fotoTemporalAltaCalidad, fotoUrl: null, fecha: new Date().toLocaleDateString('es-ES', { day: 'numeric', month: 'short', year: 'numeric' }) };
+      const rec = { id: String(Date.now()), sala_id: salaActivaId, orden: Date.now(), texto, fotoBase64: fotoTemporalAltaCalidad, fotoUrl: null, fecha: new Date().toLocaleDateString('es-ES', { day: 'numeric', month: 'short', year: 'numeric' }) };
       recuerdosDiario.push(rec); await guardarRecuerdoDB(rec); await syncRecuerdoSupabase(rec);
       reconstruirObjetosDiario3D(); renderizarListaDiario(); renderizarAlbumPolaroid();
       inputFraseDiario.value = ''; fotoTemporalAltaCalidad = null; inputFotoDiario.value = ''; previewFotoWrap.classList.remove('activa');
@@ -1196,7 +1290,7 @@
     document.getElementById('btnGuardarCarta').addEventListener('click', async () => {
       const cuerpo = document.getElementById('inputCuerpoCarta').value.trim(); if (!cuerpo) { avisoCartas.textContent = 'Escribe tu carta 💌'; return; }
       const carta = { id: String(Date.now()), titulo: document.getElementById('inputTituloCarta').value.trim() || 'Carta desde el corazón 💖', cuerpo, fecha: new Date().toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' }) };
-      cartasAmor.push(carta); localStorage.setItem(CLAVE_CARTAS, JSON.stringify(cartasAmor));
+      cartasAmor.push(carta); localStorage.setItem(claveCartasSala(salaActivaId), JSON.stringify(cartasAmor));
       await syncCartaSupabase(carta); renderizarListaCartas();
       document.getElementById('inputTituloCarta').value = ''; document.getElementById('inputCuerpoCarta').value = '';
       avisoCartas.textContent = '💌 ¡Carta sellada y sincronizada! ✨';
@@ -1204,7 +1298,7 @@
 
     document.getElementById('btnAbrirDiario').addEventListener('click', async (e) => {
       e.stopPropagation(); activarMusica();
-      recuerdosDiario = await cargarRecuerdosDB();
+      recuerdosDiario = await cargarRecuerdosDB(salaActivaId);
       renderizarListaDiario(); renderizarListaCartas(); renderizarAlbumPolaroid(); cargarCamposParejaUI();
       overlayDiario.classList.add('abierto');
     });
@@ -1212,8 +1306,8 @@
     overlayDiario.addEventListener('click', (e) => { if (e.target === overlayDiario) overlayDiario.classList.remove('abierto'); });
 
     (async function init() {
-      recuerdosDiario = await cargarRecuerdosDB();
-      try { cartasAmor = JSON.parse(localStorage.getItem(CLAVE_CARTAS) || '[]'); } catch (e) {}
+      recuerdosDiario = await cargarRecuerdosDB(salaActivaId);
+      try { cartasAmor = JSON.parse(localStorage.getItem(claveCartasSala(salaActivaId)) || '[]'); } catch (e) {}
       reconstruirObjetosDiario3D();
       if (inicializarSupabase()) {
         await pullTodoSupabase();
