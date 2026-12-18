@@ -55,7 +55,7 @@
 
         if ('serviceWorker' in navigator && window.location.protocol.startsWith('http')) {
           const swCode = `
-            const CACHE_NAME = 'galaxia-infinita-v4';
+            const CACHE_NAME = 'galaxia-infinita-v5';
             self.addEventListener('install', (e) => {
               e.waitUntil(caches.open(CACHE_NAME).then((c) => c.addAll(['./'])).catch(() => {}));
               self.skipWaiting();
@@ -303,11 +303,11 @@
 
       <div class="tab-panel" id="panelPareja">
         <div class="panel-scroll">
-          <div class="campo-grupo">
+          <div class="campo-grupo" style="display:none;">
             <label>☁️ Conexión Supabase (taxzcrynvnmgamzuftdv • us-east-1)</label>
             <input type="url" class="campo-input" id="inputSupabaseUrl" placeholder="https://taxzcrynvnmgamzuftdv.supabase.co">
             <input type="password" class="campo-input" id="inputSupabaseKey" placeholder="Pega aquí tu anon public key">
-            <input type="text" class="campo-input" id="inputSalaPareja" placeholder="Código de sala de pareja (opcional)">
+            <input type="text" class="campo-input" id="inputSalaPareja" placeholder="Código de sala de pareja">
             <div class="fila-inline">
               <button type="button" class="btn-secundario" id="btnConectarSupabase" style="flex:1;">Conectar y Sincronizar ☁️</button>
               <button type="button" class="btn-secundario" id="btnSyncAhora">↻ Subir/Bajar</button>
@@ -348,15 +348,12 @@
   <audio id="reproductorNativo" preload="auto"></audio>
 
   <script>
-    // =========================================================================
-    // CONFIGURACIÓN SUPABASE
-    // =========================================================================
     const SUPABASE_PROJECT_REF = "taxzcrynvnmgamzuftdv";
     const SUPABASE_REGION = "us-east-1";
     const SUPABASE_DEFAULT_URL = "https://taxzcrynvnmgamzuftdv.supabase.co";
     const SUPABASE_DEFAULT_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InRheHpjcnludm5tZ2FtenVmdGR2Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTczODE0ODEsImV4cCI6MjExMjk1NzQ4MX0._h20uhHYjfZiNE3mJh9vEgXJSgymWu_Up_CFDoSp508";
-
     const SUPABASE_BUCKET = "album-recuerdos";
+    const SALA_FIJA = "13245";
 
     const CLAVE_CONFIG_PAREJA = 'galaxia_pareja_config_v2';
     const CLAVE_DIARIO = 'galaxia_diario_infinito_v2';
@@ -375,33 +372,34 @@
       fechaInicioISO: obtenerFechaLocalPorDefectoISO(),
       fechaCumpleISO: "",
       correos: [],
-      salaCodigo: ""
+      salaCodigo: SALA_FIJA
     };
-    try { const g = JSON.parse(localStorage.getItem(CLAVE_CONFIG_PAREJA) || 'null'); if (g) configPareja = { ...configPareja, ...g }; } catch (e) {}
+    try { const g = JSON.parse(localStorage.getItem(CLAVE_CONFIG_PAREJA) || 'null'); if (g) configPareja = { ...configPareja, ...g, salaCodigo: SALA_FIJA }; } catch (e) {}
 
     let supabaseCfg = { url: SUPABASE_DEFAULT_URL, anonKey: SUPABASE_DEFAULT_ANON_KEY };
-    try { const s = JSON.parse(localStorage.getItem(CLAVE_SUPABASE_CFG) || 'null'); if (s) supabaseCfg = { ...supabaseCfg, url: s.url || SUPABASE_DEFAULT_URL, anonKey: s.anonKey || SUPABASE_DEFAULT_ANON_KEY }; } catch (e) {}
+    try {
+      const s = JSON.parse(localStorage.getItem(CLAVE_SUPABASE_CFG) || 'null');
+      if (s) supabaseCfg = { url: s.url || SUPABASE_DEFAULT_URL, anonKey: s.anonKey || SUPABASE_DEFAULT_ANON_KEY };
+    } catch (e) {}
 
     let supabaseClient = null, canalRealtime = null;
     const elEstadoNube = document.getElementById('estadoNube');
     function setEstadoNube(txt, ok = true) { elEstadoNube.textContent = txt; elEstadoNube.style.color = ok ? '#98f5e1' : '#ffb3c6'; }
 
     function obtenerSalaId() {
-      if (configPareja.salaCodigo?.trim()) return 'sala_' + configPareja.salaCodigo.trim().toLowerCase().replace(/[^a-z0-9_-]/g, '_');
-      const limpios = Array.from(new Set((configPareja.correos || []).map(c => c.trim().toLowerCase()).filter(c => c.includes('@')))).sort();
-      return limpios.length ? 'pareja_' + limpios.join('__') : 'sala_default_pareja';
+      return `sala_${SALA_FIJA}`;
     }
 
     function inicializarSupabase() {
       const url = (supabaseCfg.url || SUPABASE_DEFAULT_URL).trim();
-      const key = (supabaseCfg.anonKey || '').trim();
+      const key = (supabaseCfg.anonKey || SUPABASE_DEFAULT_ANON_KEY).trim();
       if (!url || !key || !window.supabase?.createClient) {
         supabaseClient = null;
-        setEstadoNube(`☁️ ${SUPABASE_PROJECT_REF}: falta anon key (abre Pareja)`, false);
+        setEstadoNube(`☁️ ${SUPABASE_PROJECT_REF}: sin conexión`, false);
         return null;
       }
       supabaseClient = window.supabase.createClient(url, key, { auth: { persistSession: false, autoRefreshToken: false } });
-      setEstadoNube(`☁️ Conectado a ${SUPABASE_PROJECT_REF} (${SUPABASE_REGION})`);
+      setEstadoNube(`☁️ Conectado a ${SUPABASE_PROJECT_REF} (${obtenerSalaId()})`);
       return supabaseClient;
     }
 
@@ -430,7 +428,6 @@
     }
     actualizarContadorJuntos(); setInterval(actualizarContadorJuntos, 1000);
 
-    // Notificaciones
     const bannerNotificacion = document.getElementById('bannerNotificacion');
     const bannerNotificacionTexto = document.getElementById('bannerNotificacionTexto');
     document.getElementById('btnCerrarNotif').addEventListener('click', () => bannerNotificacion.classList.remove('visible'));
@@ -466,12 +463,11 @@
     }
     setTimeout(verificarFechasEspecialesYNotificar, 1200);
 
-    // Música WAV
     const reproductor = document.getElementById('reproductorNativo');
     const btnCambiarCancion = document.getElementById('btnCambiarCancion');
     let audioCtx = null;
     const playlistRomantica = [
-      { bpm: 104, timbre: 'piano', compases: [
+      { bpm: 104, compases: [
         { bajo: [174.61, 261.63, 349.23, 440.00], mel: [[659.25, 0.5], [783.99, 0.5], [880.00, 1.0], [783.99, 0.5], [659.25, 0.5], [587.33, 1.0]] },
         { bajo: [196.00, 293.66, 392.00, 493.88], mel: [[587.33, 0.5], [659.25, 0.5], [783.99, 1.0], [659.25, 0.5], [587.33, 0.5], [523.25, 1.0]] },
         { bajo: [164.81, 246.94, 329.63, 392.00], mel: [[493.88, 0.5], [587.33, 0.5], [659.25, 1.0], [783.99, 0.5], [659.25, 0.5], [587.33, 1.0]] },
@@ -529,7 +525,6 @@
     window.addEventListener('load', activarMusica);
     document.addEventListener('pointerdown', activarMusica);
 
-    // Frases
     const parte2 = ["desde el primer instante en que comenzamos comprobé que", "en cada instante contigo quiero recordarte que", "cada vez que miro las estrellas descubro que", "desde que llegaste a mi vida entendí que", "si pudiera pedir un deseo cada noche pediría que"];
     const parte3 = ["tu sonrisa es la luz que ilumina hasta mi rincón más oscuro", "eres el regalo más valioso que el destino puso en mi camino", "a tu lado descubrí que el infinito se queda corto para lo que siento", "mi lugar seguro y mi paz siempre estarán donde tú estés", "ninguna estrella de esta galaxia brilla tanto como tus ojos"];
     function generarFraseUnicaGarantizada() {
@@ -574,7 +569,6 @@
     }
     mostrarNuevaFraseEnCaja(null, true);
 
-    // IndexedDB + Supabase
     const DB_NOMBRE = 'GalaxiaInfinitaAlbumHD_DB', DB_STORE = 'recuerdos_hd';
     function abrirDB() {
       return new Promise((res, rej) => {
@@ -610,28 +604,45 @@
     }
 
     async function syncConfigSupabase(subir = true) {
-      if (!supabaseClient) return;
+      if (!supabaseClient) return { ok: false, error: 'Sin conexión a Supabase' };
       const salaId = obtenerSalaId();
       try {
         if (subir) {
           const { error } = await supabaseClient.from('pareja_config').upsert({
-            sala_id: salaId, titulo_historia: configPareja.tituloHistoria, apodo_carinoso: configPareja.apodoCarinoso,
-            emoji_pareja: configPareja.emojiPareja, fecha_inicio_iso: configPareja.fechaInicioISO,
-            fecha_cumple_iso: configPareja.fechaCumpleISO || '', correos: configPareja.correos || [], actualizado_en: new Date().toISOString()
+            sala_id: salaId,
+            titulo_historia: configPareja.tituloHistoria,
+            apodo_carinoso: configPareja.apodoCarinoso,
+            emoji_pareja: configPareja.emojiPareja,
+            fecha_inicio_iso: configPareja.fechaInicioISO,
+            fecha_cumple_iso: configPareja.fechaCumpleISO || '',
+            correos: configPareja.correos || [],
+            actualizado_en: new Date().toISOString()
           });
           if (error) throw error;
         } else {
           const { data, error } = await supabaseClient.from('pareja_config').select('*').eq('sala_id', salaId).maybeSingle();
           if (error) throw error;
           if (data) {
-            configPareja = { ...configPareja, tituloHistoria: data.titulo_historia, apodoCarinoso: data.apodo_carinoso, emojiPareja: data.emoji_pareja, fechaInicioISO: data.fecha_inicio_iso, fechaCumpleISO: data.fecha_cumple_iso || '', correos: data.correos || [] };
+            configPareja = {
+              ...configPareja,
+              tituloHistoria: data.titulo_historia || configPareja.tituloHistoria,
+              apodoCarinoso: data.apodo_carinoso || configPareja.apodoCarinoso,
+              emojiPareja: data.emoji_pareja || configPareja.emojiPareja,
+              fechaInicioISO: data.fecha_inicio_iso || configPareja.fechaInicioISO,
+              fechaCumpleISO: data.fecha_cumple_iso || '',
+              correos: Array.isArray(data.correos) ? data.correos : [],
+              salaCodigo: SALA_FIJA
+            };
             localStorage.setItem(CLAVE_CONFIG_PAREJA, JSON.stringify(configPareja));
-            fechaInicioNovios = parsearFechaInicio(configPareja.fechaInicioISO); actualizarContadorJuntos(); actualizarEtiquetaDiaria(); regenerarTarjetasOrbita();
+            fechaInicioNovios = parsearFechaInicio(configPareja.fechaInicioISO);
+            actualizarContadorJuntos(); actualizarEtiquetaDiaria(); regenerarTarjetasOrbita();
           }
         }
         setEstadoNube(`☁️ Sincronizado (${salaId})`);
+        return { ok: true };
       } catch (e) {
         setEstadoNube(`☁️ Error RLS/tabla: ${e.message || 'revisa SQL'}`, false);
+        return { ok: false, error: e.message || 'Error en Supabase' };
       }
     }
 
@@ -678,7 +689,7 @@
       if (!supabaseClient) return;
       const salaId = obtenerSalaId();
       canalRealtime = supabaseClient.channel(`galaxia_${salaId}`)
-        .on('postgres_changes', { event: '*', schema: 'public', table: 'pareja_config', filter: `sala_id=eq.${salaId}` }, () => pullTodoSupabase())
+        .on('postgres_changes', { event: '*', schema: 'public', table: 'pareja_config', filter: `sala_id=eq.${salaId}` }, async () => { await pullTodoSupabase(); cargarCamposParejaUI(); })
         .on('postgres_changes', { event: '*', schema: 'public', table: 'recuerdos_diario', filter: `sala_id=eq.${salaId}` }, () => pullTodoSupabase())
         .on('postgres_changes', { event: '*', schema: 'public', table: 'cartas_amor', filter: `sala_id=eq.${salaId}` }, () => pullTodoSupabase())
         .subscribe();
@@ -719,9 +730,6 @@
       });
     }
 
-    // =========================================================================
-    // MOTOR 3D COMPLETO (GALAXIA ESPIRAL + CORAZÓN LATENTE + FRASES + SUPERNOVAS)
-    // =========================================================================
     const canvas = document.getElementById('universo');
     const ctx = canvas.getContext('2d');
     let W, H, DPR;
@@ -1019,7 +1027,6 @@
     }
     animar();
 
-    // UI y eventos
     const overlayDiario = document.getElementById('overlayDiario');
     const inputFraseDiario = document.getElementById('inputFraseDiario');
     const inputFotoDiario = document.getElementById('inputFotoDiario');
@@ -1100,9 +1107,9 @@
     document.getElementById('btnVolverCartas').addEventListener('click', () => { document.getElementById('pergaminoLector').classList.remove('abierta'); document.getElementById('vistaListaCartas').style.display = 'flex'; });
 
     function cargarCamposParejaUI() {
-      document.getElementById('inputSupabaseUrl').value = supabaseCfg.url || SUPABASE_DEFAULT_URL;
-      document.getElementById('inputSupabaseKey').value = supabaseCfg.anonKey || '';
-      document.getElementById('inputSalaPareja').value = configPareja.salaCodigo || '';
+      document.getElementById('inputSupabaseUrl').value = SUPABASE_DEFAULT_URL;
+      document.getElementById('inputSupabaseKey').value = SUPABASE_DEFAULT_ANON_KEY;
+      document.getElementById('inputSalaPareja').value = SALA_FIJA;
       document.getElementById('inputTituloPareja').value = configPareja.tituloHistoria || 'Nuestra Historia';
       document.getElementById('inputApodoPareja').value = configPareja.apodoCarinoso || '';
       document.getElementById('inputEmojiPareja').value = configPareja.emojiPareja || '💖';
@@ -1116,36 +1123,27 @@
         const div = document.createElement('div'); div.className = 'chip-correo';
         div.innerHTML = `<span>✉️ ${mail}</span>`;
         const b = document.createElement('button'); b.className = 'btn-borrar-recuerdo'; b.textContent = 'Quitar';
-        b.onclick = () => { configPareja.correos.splice(i, 1); localStorage.setItem(CLAVE_CONFIG_PAREJA, JSON.stringify(configPareja)); renderizarCorreosVinculados(); syncConfigSupabase(true); };
+        b.onclick = async () => {
+          configPareja.correos.splice(i, 1);
+          localStorage.setItem(CLAVE_CONFIG_PAREJA, JSON.stringify(configPareja));
+          renderizarCorreosVinculados();
+          const res = await syncConfigSupabase(true);
+          avisoPareja.textContent = res.ok ? '☁️ Correo eliminado de la nube.' : `❌ ${res.error}`;
+        };
         div.appendChild(b); c.appendChild(div);
       });
     }
 
-    document.getElementById('btnAgregarCorreo').addEventListener('click', () => {
+    document.getElementById('btnAgregarCorreo').addEventListener('click', async () => {
       const el = document.getElementById('inputNuevoCorreo'), v = el.value.trim().toLowerCase();
-      if (!v.includes('@')) return;
+      if (!v.includes('@')) { avisoPareja.textContent = 'Escribe un correo válido.'; return; }
       if (!configPareja.correos.includes(v)) configPareja.correos.push(v);
       localStorage.setItem(CLAVE_CONFIG_PAREJA, JSON.stringify(configPareja));
-      el.value = ''; renderizarCorreosVinculados(); syncConfigSupabase(true); suscribirRealtimeSupabase();
-    });
-
-    document.getElementById('btnConectarSupabase').addEventListener('click', async () => {
-      supabaseCfg.url = document.getElementById('inputSupabaseUrl').value.trim() || SUPABASE_DEFAULT_URL;
-      supabaseCfg.anonKey = document.getElementById('inputSupabaseKey').value.trim();
-      configPareja.salaCodigo = document.getElementById('inputSalaPareja').value.trim();
-      localStorage.setItem(CLAVE_SUPABASE_CFG, JSON.stringify(supabaseCfg));
-      localStorage.setItem(CLAVE_CONFIG_PAREJA, JSON.stringify(configPareja));
-      if (inicializarSupabase()) { await pullTodoSupabase(); suscribirRealtimeSupabase(); avisoPareja.textContent = '☁️ Conectado y sincronizado.'; }
-      else avisoPareja.textContent = 'Pega tu anon public key para conectar.';
-    });
-
-    document.getElementById('btnSyncAhora').addEventListener('click', async () => {
-      if (!supabaseClient) { avisoPareja.textContent = 'Conecta Supabase primero.'; return; }
-      await syncConfigSupabase(true);
-      for (const r of recuerdosDiario) await syncRecuerdoSupabase(r);
-      for (const c of cartasAmor) await syncCartaSupabase(c);
-      await pullTodoSupabase();
-      avisoPareja.textContent = '☁️ Sincronización completa.';
+      el.value = '';
+      renderizarCorreosVinculados();
+      if (!supabaseClient) inicializarSupabase();
+      const res = await syncConfigSupabase(true);
+      avisoPareja.textContent = res.ok ? '☁️ Correo vinculado y guardado en la nube.' : `❌ ${res.error}`;
     });
 
     document.getElementById('btnGuardarFecha').addEventListener('click', async () => {
@@ -1154,12 +1152,20 @@
       configPareja.emojiPareja = document.getElementById('inputEmojiPareja').value.trim() || '💖';
       configPareja.fechaInicioISO = document.getElementById('inputFechaInicio').value || configPareja.fechaInicioISO;
       configPareja.fechaCumpleISO = document.getElementById('inputFechaCumple').value || '';
+      configPareja.salaCodigo = SALA_FIJA;
+
       localStorage.setItem(CLAVE_CONFIG_PAREJA, JSON.stringify(configPareja));
       fechaInicioNovios = parsearFechaInicio(configPareja.fechaInicioISO);
       actualizarContadorJuntos(); actualizarEtiquetaDiaria(); regenerarTarjetasOrbita();
-      await syncConfigSupabase(true);
-      verificarFechasEspecialesYNotificar();
-      avisoPareja.textContent = '✨ Guardado y sincronizado.';
+
+      if (!supabaseClient) inicializarSupabase();
+      const res = await syncConfigSupabase(true);
+      if (res.ok) {
+        avisoPareja.textContent = '☁️ ¡Datos de pareja guardados en la nube!';
+        verificarFechasEspecialesYNotificar();
+      } else {
+        avisoPareja.textContent = `❌ No se guardó en nube: ${res.error}`;
+      }
     });
 
     document.getElementById('btnActivarNotificaciones').addEventListener('click', async () => {
@@ -1209,7 +1215,11 @@
       recuerdosDiario = await cargarRecuerdosDB();
       try { cartasAmor = JSON.parse(localStorage.getItem(CLAVE_CARTAS) || '[]'); } catch (e) {}
       reconstruirObjetosDiario3D();
-      if (inicializarSupabase()) { await pullTodoSupabase(); suscribirRealtimeSupabase(); }
+      if (inicializarSupabase()) {
+        await pullTodoSupabase();
+        cargarCamposParejaUI();
+        suscribirRealtimeSupabase();
+      }
     })();
   </script>
 </body>
