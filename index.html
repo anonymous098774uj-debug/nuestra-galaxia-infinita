@@ -1,2841 +1,712 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <meta name="theme-color" content="#02030a">
-  <meta name="description" content="Nuestra Galaxia Infinita: diario estelar, cartas de amor y álbum de recuerdos para parejas.">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Nuestra Galaxia Infinita ✨💖</title>
-  <link id="pwa-manifest-link" rel="manifest">
-  <link id="pwa-icon-192" rel="icon" type="image/png" sizes="192x192">
-  <link id="pwa-icon-512" rel="icon" type="image/png" sizes="512x512">
-  <link id="pwa-apple-icon" rel="apple-touch-icon" sizes="192x192">
-  <script>
-    // =========================================================================
-    // CONFIGURACIÓN PWA OPTIMIZADA PARA PWABUILDER, ANDROID / APK Y OFFLINE
-    // =========================================================================
-    (function inicializarPWA() {
-      try {
-        function crearIconoPngBlobUrl(tamano) {
-          const c = document.createElement('canvas');
-          c.width = tamano;
-          c.height = tamano;
-          const g = c.getContext('2d');
-          const s = tamano / 512;
-
-          const bg = g.createRadialGradient(256 * s, 256 * s, 24 * s, 256 * s, 256 * s, 350 * s);
-          bg.addColorStop(0, '#341059');
-          bg.addColorStop(0.62, '#0d0926');
-          bg.addColorStop(1, '#02030a');
-          g.fillStyle = bg;
-          g.fillRect(0, 0, tamano, tamano);
-
-          g.strokeStyle = 'rgba(255, 126, 179, 0.45)';
-          g.lineWidth = Math.max(2, 10 * s);
-          g.beginPath();
-          g.arc(256 * s, 256 * s, 210 * s, 0, Math.PI * 2);
-          g.stroke();
-
-          g.fillStyle = '#ffffff';
-          const estrellas = [
-            [95, 110, 4], [418, 98, 5], [115, 405, 4], [408, 412, 4],
-            [256, 68, 5], [72, 260, 3.5], [442, 250, 4], [168, 148, 3],
-            [348, 158, 3.5], [156, 342, 3.5], [362, 332, 3]
-          ];
-          for (const [x, y, r] of estrellas) {
-            g.beginPath();
-            g.arc(x * s, y * s, Math.max(1.5, r * s), 0, Math.PI * 2);
-            g.fill();
-          }
-
-          g.font = `${Math.round(205 * s)}px Segoe UI Emoji, Apple Color Emoji, sans-serif`;
-          g.textAlign = 'center';
-          g.textBaseline = 'middle';
-          g.fillText('🌌', 252 * s, 262 * s);
-
-          g.font = `${Math.round(108 * s)}px Segoe UI Emoji, Apple Color Emoji, sans-serif`;
-          g.fillText('💖', 352 * s, 166 * s);
-
-          return new Promise((resolve) => {
-            c.toBlob((blob) => {
-              if (!blob) {
-                resolve('');
-                return;
-              }
-              resolve(URL.createObjectURL(blob));
-            }, 'image/png');
-          });
-        }
-
-        function crearScreenshotBlobUrl(ancho, alto, subtitulo) {
-          const c = document.createElement('canvas');
-          c.width = ancho;
-          c.height = alto;
-          const g = c.getContext('2d');
-
-          const bg = g.createRadialGradient(ancho * 0.5, alto * 0.45, 20, ancho * 0.5, alto * 0.5, Math.max(ancho, alto) * 0.75);
-          bg.addColorStop(0, '#270d47');
-          bg.addColorStop(0.55, '#09071a');
-          bg.addColorStop(1, '#02030a');
-          g.fillStyle = bg;
-          g.fillRect(0, 0, ancho, alto);
-
-          const baseEscala = Math.min(ancho, alto) / 540;
-          g.font = `${Math.round(128 * baseEscala)}px Segoe UI Emoji, Apple Color Emoji, sans-serif`;
-          g.textAlign = 'center';
-          g.textBaseline = 'middle';
-          g.fillText('🌌💖✨', ancho * 0.5, alto * 0.42);
-
-          g.fillStyle = '#ffffff';
-          g.font = `bold ${Math.round(30 * baseEscala)}px Segoe UI, sans-serif`;
-          g.fillText('Nuestra Galaxia Infinita', ancho * 0.5, alto * 0.56);
-
-          g.fillStyle = '#ffd6e7';
-          g.font = `${Math.round(18 * baseEscala)}px Segoe UI, sans-serif`;
-          g.fillText(subtitulo, ancho * 0.5, alto * 0.62);
-
-          return new Promise((resolve) => {
-            c.toBlob((blob) => {
-              if (!blob) {
-                resolve('');
-                return;
-              }
-              resolve(URL.createObjectURL(blob));
-            }, 'image/png');
-          });
-        }
-
-        Promise.all([
-          crearIconoPngBlobUrl(192),
-          crearIconoPngBlobUrl(512),
-          crearScreenshotBlobUrl(540, 960, 'Diario estelar, cartas y álbum en pareja'),
-          crearScreenshotBlobUrl(1280, 720, 'Universo 3D interactivo y recuerdos eternos')
-        ]).then(([url192, url512, shotNarrow, shotWide]) => {
-          const link192 = document.getElementById('pwa-icon-192');
-          const link512 = document.getElementById('pwa-icon-512');
-          const linkApple = document.getElementById('pwa-apple-icon');
-          const manifestLink = document.getElementById('pwa-manifest-link');
-
-          if (link192 && url192) link192.href = url192;
-          if (link512 && url512) link512.href = url512;
-          if (linkApple && url192) linkApple.href = url192;
-
-          if (manifestLink && url192 && url512) {
-            const icons = [
-              { src: url192, sizes: '192x192', type: 'image/png', purpose: 'any' },
-              { src: url512, sizes: '512x512', type: 'image/png', purpose: 'any' },
-              { src: url512, sizes: '512x512', type: 'image/png', purpose: 'maskable' }
-            ];
-
-            const screenshots = [];
-            if (shotNarrow) {
-              screenshots.push({
-                src: shotNarrow,
-                sizes: '540x960',
-                type: 'image/png',
-                form_factor: 'narrow',
-                label: 'Galaxia interactiva y diario en pareja'
-              });
-            }
-            if (shotWide) {
-              screenshots.push({
-                src: shotWide,
-                sizes: '1280x720',
-                type: 'image/png',
-                form_factor: 'wide',
-                label: 'Vista panorámica de Nuestra Galaxia Infinita'
-              });
-            }
-
-            const manifestObj = {
-              id: './',
-              name: 'Nuestra Galaxia Infinita',
-              short_name: 'Nuestra Galaxia',
-              description: 'Nuestra galaxia infinita, diario estelar, cartas de amor y álbum de recuerdos en pareja.',
-              start_url: './',
-              scope: './',
-              display: 'standalone',
-              display_override: ['standalone', 'minimal-ui'],
-              orientation: 'portrait',
-              background_color: '#02030a',
-              theme_color: '#02030a',
-              lang: 'es',
-              dir: 'ltr',
-              categories: ['lifestyle', 'entertainment', 'social'],
-              prefer_related_applications: false,
-              icons,
-              screenshots
-            };
-
-            const manifestBlob = new Blob([JSON.stringify(manifestObj)], { type: 'application/manifest+json' });
-            manifestLink.href = URL.createObjectURL(manifestBlob);
-          }
-        }).catch(() => {});
-
-        if ('serviceWorker' in navigator && window.location.protocol.startsWith('http')) {
-          const swCode = `
-            const CACHE_NAME = 'galaxia-infinita-v2';
-            self.addEventListener('install', (e) => {
-              e.waitUntil(
-                caches.open(CACHE_NAME).then((cache) => cache.addAll(['./'])).catch(() => {})
-              );
-              self.skipWaiting();
-            });
-            self.addEventListener('activate', (e) => {
-              e.waitUntil(
-                caches.keys().then((keys) => Promise.all(
-                  keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k))
-                )).then(() => self.clients.claim())
-              );
-            });
-            self.addEventListener('fetch', (e) => {
-              if (e.request.method !== 'GET') return;
-              e.respondWith(
-                fetch(e.request).then((res) => {
-                  const copia = res.clone();
-                  caches.open(CACHE_NAME).then((cache) => cache.put(e.request, copia)).catch(() => {});
-                  return res;
-                }).catch(() => caches.match(e.request).then((cached) => cached || caches.match('./')))
-              );
-            });
-          `;
-          const swBlob = new Blob([swCode], { type: 'application/javascript' });
-          navigator.serviceWorker.register(URL.createObjectURL(swBlob), { scope: './' }).catch(() => {});
-        }
-      } catch (e) {}
-    })();
-  </script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
+    :root {
+      --bg: #05030d;
+      --card: rgba(18, 12, 36, 0.88);
+      --border: rgba(255, 130, 195, 0.3);
+      --pink: #ff6eb4;
+      --purple: #9d6bff;
+      --gold: #ffd166;
+      --text: #fff5fa;
+      --muted: #cbb8d9;
     }
 
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
     html, body {
-      width: 100%;
-      height: 100%;
-      overflow: hidden;
-      background: #02030a;
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-      color: #ffffff;
-      user-select: none;
-      -webkit-tap-highlight-color: transparent;
-      touch-action: none;
+      width: 100%; height: 100%; overflow: hidden;
+      background: radial-gradient(circle at center, #140a2e 0%, #05030d 75%);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     }
 
-    canvas#universo {
-      display: block;
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      z-index: 1;
+    canvas#galaxy {
+      position: fixed; inset: 0; width: 100%; height: 100%; display: block; z-index: 1;
     }
 
-    /* Puntito luminoso discreto en la parte superior derecha */
-    .puntito-diario {
-      position: fixed;
-      top: 14px;
-      right: 14px;
-      z-index: 30;
-      width: 24px;
-      height: 24px;
-      border-radius: 50%;
-      background: radial-gradient(circle, #ffffff 18%, #ff7eb3 60%, rgba(255, 42, 109, 0) 100%);
-      border: 1px solid rgba(255, 214, 231, 0.7);
-      box-shadow: 0 0 12px rgba(255, 105, 180, 0.9), 0 0 22px rgba(255, 255, 255, 0.5);
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: transform 0.25s ease, box-shadow 0.25s ease;
-      animation: latidoPuntito 2.8s infinite ease-in-out;
+    .top-bar {
+      position: fixed; top: 14px; left: 14px; right: 14px; z-index: 10;
+      display: flex; justify-content: space-between; align-items: center; pointer-events: none;
     }
-
-    .puntito-diario::after {
-      content: '';
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: #ffffff;
-      box-shadow: 0 0 6px #ffffff;
-    }
-
-    .puntito-diario:hover, .puntito-diario:active {
-      transform: scale(1.25);
-      box-shadow: 0 0 18px rgba(255, 105, 180, 1), 0 0 28px rgba(255, 255, 255, 0.85);
-    }
-
-    @keyframes latidoPuntito {
-      0%, 100% { transform: scale(1); opacity: 0.85; }
-      50% { transform: scale(1.14); opacity: 1; }
-    }
-
-    /* Controles discretos de Zoom y Música en la esquina superior izquierda */
-    .controles-zoom {
-      position: fixed;
-      top: 14px;
-      left: 14px;
-      z-index: 25;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .btn-zoom {
-      width: 28px;
-      height: 28px;
-      border-radius: 50%;
-      background: rgba(14, 9, 30, 0.72);
-      border: 1px solid rgba(255, 130, 185, 0.4);
-      color: #ffd6e7;
-      font-size: 1rem;
-      font-weight: 700;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      backdrop-filter: blur(8px);
-      transition: background 0.2s, transform 0.15s;
-    }
-
-    .btn-zoom:active {
-      transform: scale(0.92);
-      background: rgba(255, 42, 109, 0.45);
-    }
-
-    /* Banner festivo de notificación de Aniversario / Cumpleaños */
-    .banner-notificacion {
-      position: fixed;
-      top: 96px;
-      left: 50%;
-      transform: translateX(-50%) translateY(-16px);
-      z-index: 34;
-      width: 90%;
-      max-width: 480px;
-      background: linear-gradient(135deg, rgba(42, 12, 68, 0.96), rgba(140, 22, 76, 0.95));
-      border: 1.5px solid rgba(255, 190, 225, 0.85);
-      border-radius: 18px;
-      padding: 12px 16px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.75), 0 0 24px rgba(255, 77, 166, 0.55);
+    .pill {
+      pointer-events: auto;
+      background: rgba(18, 12, 36, 0.75);
       backdrop-filter: blur(12px);
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.35s ease, transform 0.35s ease;
-    }
-
-    .banner-notificacion.visible {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
-      pointer-events: auto;
-    }
-
-    .banner-notificacion-texto {
-      font-size: 0.86rem;
-      line-height: 1.38;
-      color: #ffffff;
-      font-weight: 600;
-    }
-
-    .btn-cerrar-notif {
-      background: rgba(255, 255, 255, 0.18);
-      border: none;
-      color: #ffffff;
-      width: 26px;
-      height: 26px;
-      border-radius: 50%;
-      font-size: 0.9rem;
-      cursor: pointer;
-      flex-shrink: 0;
-    }
-
-    /* Contador superior elegante de tiempo juntos */
-    .contador-amor {
-      position: fixed;
-      top: 14px;
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 12;
-      width: 76%;
-      max-width: 520px;
-      background: rgba(12, 8, 28, 0.76);
-      border: 1px solid rgba(255, 130, 185, 0.42);
-      border-radius: 18px;
-      padding: 9px 14px;
-      text-align: center;
-      backdrop-filter: blur(10px);
-      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.65), 0 0 18px rgba(255, 42, 109, 0.22);
-      pointer-events: none;
-    }
-
-    .contador-titulo {
-      font-size: 0.73rem;
-      color: #ffb3d9;
-      font-weight: 700;
-      letter-spacing: 0.4px;
-      margin-bottom: 3px;
-    }
-
-    .contador-numeros {
-      font-size: 1rem;
-      font-weight: 700;
-      color: #ffffff;
-      text-shadow: 0 0 10px rgba(255, 105, 180, 0.7);
-    }
-
-    .contador-sub {
-      font-size: 0.7rem;
-      color: #ffd6e7;
-      margin-top: 2px;
-      opacity: 0.92;
-    }
-
-    /* Caja de lectura nítida y pausada en la parte inferior */
-    .caja-lectura {
-      position: fixed;
-      bottom: 18px;
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 12;
-      width: 92%;
-      max-width: 620px;
-      background: rgba(10, 7, 24, 0.82);
-      border: 1px solid rgba(255, 130, 185, 0.45);
-      border-radius: 20px;
-      padding: 13px 18px;
-      text-align: center;
-      backdrop-filter: blur(10px);
-      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.78), 0 0 20px rgba(255, 42, 109, 0.25);
-      pointer-events: none;
-    }
-
-    .etiqueta-dia {
-      font-size: 0.72rem;
-      text-transform: uppercase;
-      letter-spacing: 1.1px;
-      color: #ff99c8;
-      margin-bottom: 5px;
-      font-weight: 700;
-    }
-
-    .frase-dedicatoria {
-      font-size: 1.03rem;
-      line-height: 1.46;
-      color: #ffffff;
-      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.9);
-      transition: opacity 0.22s ease;
-    }
-
-    .aviso-toque {
-      font-size: 0.69rem;
-      color: rgba(255, 214, 231, 0.78);
-      margin-top: 5px;
-    }
-
-    /* Tarjeta emergente al tocar recuerdos o fotos de la galaxia */
-    .tarjeta-modal {
-      position: fixed;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%) scale(0.85);
-      z-index: 35;
-      background: rgba(14, 9, 30, 0.96);
-      border: 1.5px solid rgba(255, 120, 180, 0.75);
-      border-radius: 22px;
-      padding: 18px 20px;
-      text-align: center;
-      max-width: 440px;
-      width: 92%;
-      max-height: 88vh;
-      overflow-y: auto;
-      box-shadow: 0 0 42px rgba(255, 42, 109, 0.65);
-      backdrop-filter: blur(14px);
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.25s ease, transform 0.25s ease;
-    }
-
-    .tarjeta-modal.visible {
-      opacity: 1;
-      transform: translate(-50%, -50%) scale(1);
-      pointer-events: auto;
-    }
-
-    .tarjeta-modal .icono-modal {
-      font-size: 2.5rem;
-      margin-bottom: 6px;
-    }
-
-    .tarjeta-modal .foto-modal {
-      width: 100%;
-      max-height: 56vh;
-      object-fit: contain;
-      background: #090616;
-      border-radius: 14px;
-      border: 1px solid rgba(255, 180, 220, 0.55);
-      margin-bottom: 10px;
-      display: none;
-    }
-
-    .tarjeta-modal .titulo-modal {
-      font-size: 1.1rem;
-      font-weight: 700;
-      color: #ffb3d9;
-      margin-bottom: 6px;
-    }
-
-    .tarjeta-modal .texto-modal {
-      font-size: 0.96rem;
-      color: #fff0f5;
-      line-height: 1.48;
-      word-wrap: break-word;
-    }
-
-    .tarjeta-modal .fecha-modal {
-      font-size: 0.72rem;
-      color: #ff99c8;
-      margin-top: 8px;
-      opacity: 0.85;
-    }
-
-    /* Modal de Nuestro Diario, Cartas, Álbum y Ajustes de Pareja */
-    .overlay-diario {
-      position: fixed;
-      inset: 0;
-      z-index: 40;
-      background: rgba(3, 2, 12, 0.8);
-      backdrop-filter: blur(10px);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 14px;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.25s ease;
-      user-select: text;
-      touch-action: auto;
-    }
-
-    .overlay-diario.abierto {
-      opacity: 1;
-      pointer-events: auto;
-    }
-
-    .modal-diario {
-      width: 100%;
-      max-width: 560px;
-      max-height: 90vh;
-      background: rgba(15, 10, 34, 0.97);
-      border: 1.5px solid rgba(255, 130, 185, 0.65);
-      border-radius: 24px;
-      padding: 18px;
-      display: flex;
-      flex-direction: column;
-      gap: 11px;
-      box-shadow: 0 12px 45px rgba(0, 0, 0, 0.85), 0 0 28px rgba(255, 42, 109, 0.35);
-      overflow: hidden;
-    }
-
-    .diario-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      border-bottom: 1px solid rgba(255, 130, 185, 0.25);
-      padding-bottom: 8px;
-    }
-
-    .diario-header h2 {
-      font-size: 1.12rem;
-      color: #ffb3d9;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .btn-cerrar-diario {
-      background: rgba(255, 255, 255, 0.1);
-      border: none;
-      color: #ffd6e7;
-      width: 30px;
-      height: 30px;
-      border-radius: 50%;
-      font-size: 1.1rem;
-      cursor: pointer;
-    }
-
-    .tabs-diario {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 5px;
-      background: rgba(255, 255, 255, 0.05);
-      padding: 4px;
-      border-radius: 14px;
-    }
-
-    .tab-btn {
-      background: transparent;
-      border: none;
-      color: #ffd6e7;
-      font-size: 0.74rem;
-      font-weight: 700;
-      padding: 7px 4px;
-      border-radius: 10px;
-      cursor: pointer;
-      transition: background 0.2s, color 0.2s;
-    }
-
-    .tab-btn.activa {
-      background: linear-gradient(135deg, #ff2a6d, #ff7eb3);
-      color: #ffffff;
-      box-shadow: 0 2px 10px rgba(255, 42, 109, 0.4);
-    }
-
-    .tab-panel {
-      display: none;
-      flex-direction: column;
-      gap: 10px;
-      flex: 1;
-      overflow: hidden;
-    }
-
-    .tab-panel.activo {
-      display: flex;
-    }
-
-    .diario-subtitulo {
-      font-size: 0.77rem;
-      color: #ffd6e7;
-      opacity: 0.88;
-      line-height: 1.35;
-    }
-
-    .diario-textarea {
-      width: 100%;
-      min-height: 76px;
-      max-height: 130px;
-      resize: vertical;
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 130, 185, 0.45);
-      border-radius: 14px;
-      padding: 10px 12px;
-      color: #ffffff;
-      font-family: inherit;
-      font-size: 0.92rem;
-      outline: none;
-    }
-
-    .diario-textarea::placeholder {
-      color: rgba(255, 214, 231, 0.5);
-    }
-
-    .diario-textarea:focus {
-      border-color: #ff7eb3;
-      box-shadow: 0 0 12px rgba(255, 126, 179, 0.3);
-    }
-
-    .barra-ia {
-      display: flex;
-      gap: 7px;
-      flex-wrap: wrap;
-    }
-
-    .btn-ia {
-      flex: 1;
-      min-width: 140px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 5px;
-      background: linear-gradient(135deg, rgba(127, 0, 255, 0.28), rgba(255, 42, 109, 0.28));
-      border: 1px solid rgba(210, 150, 255, 0.65);
-      color: #f3d9ff;
-      padding: 7px 10px;
-      border-radius: 11px;
-      font-size: 0.78rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: transform 0.15s, background 0.2s, opacity 0.2s;
-    }
-
-    .btn-ia:hover {
-      background: linear-gradient(135deg, rgba(127, 0, 255, 0.42), rgba(255, 42, 109, 0.42));
-    }
-
-    .btn-ia:disabled {
-      opacity: 0.55;
-      cursor: wait;
-    }
-
-    .diario-acciones-foto {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .btn-adjuntar-foto {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: rgba(255, 126, 179, 0.18);
-      border: 1px dashed rgba(255, 153, 200, 0.7);
-      color: #ffd6e7;
-      padding: 8px 13px;
-      border-radius: 12px;
-      font-size: 0.82rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: background 0.2s;
-    }
-
-    .btn-adjuntar-foto:hover {
-      background: rgba(255, 126, 179, 0.3);
-    }
-
-    .preview-foto-wrap {
-      display: none;
-      align-items: center;
-      gap: 8px;
-      background: rgba(255, 255, 255, 0.07);
-      padding: 4px 8px;
-      border-radius: 10px;
-    }
-
-    .preview-foto-wrap.activa {
-      display: flex;
-    }
-
-    .preview-foto-wrap img {
-      width: 40px;
-      height: 40px;
-      object-fit: cover;
-      border-radius: 8px;
-    }
-
-    .btn-quitar-foto {
-      background: none;
-      border: none;
-      color: #ff85b8;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 8px 14px;
       font-size: 0.85rem;
-      cursor: pointer;
-      font-weight: bold;
+      display: flex; align-items: center; gap: 8px;
     }
-
-    .btn-guardar-recuerdo {
-      width: 100%;
-      padding: 10px;
-      border: none;
-      border-radius: 14px;
-      background: linear-gradient(135deg, #ff2a6d, #ff7eb3);
-      color: #ffffff;
-      font-weight: 700;
-      font-size: 0.93rem;
-      cursor: pointer;
-      box-shadow: 0 4px 16px rgba(255, 42, 109, 0.45);
-      transition: transform 0.15s;
+    .icon-btn {
+      pointer-events: auto;
+      background: rgba(18, 12, 36, 0.8);
+      border: 1px solid var(--border);
+      color: var(--text);
+      width: 38px; height: 38px; border-radius: 50%;
+      font-size: 1.05rem; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center;
+      backdrop-filter: blur(10px);
     }
+    .icon-btn:active { transform: scale(0.93); }
+    .controls-right { display: flex; gap: 8px; }
 
-    .btn-guardar-recuerdo:active {
-      transform: scale(0.98);
+    .hud-center {
+      position: fixed; bottom: 84px; left: 50%; transform: translateX(-50%);
+      width: min(92%, 460px); z-index: 8; text-align: center; pointer-events: none;
     }
-
-    .diario-aviso {
-      font-size: 0.75rem;
-      color: #98f5e1;
-      text-align: center;
-      min-height: 15px;
+    .phrase-card {
+      background: rgba(14, 9, 28, 0.76);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 16px 18px;
+      box-shadow: 0 10px 35px rgba(255, 110, 180, 0.18);
     }
+    .history-title { font-size: 0.95rem; color: var(--pink); font-weight: 700; margin-bottom: 4px; }
+    .timer-text { font-size: 0.8rem; color: var(--gold); margin-bottom: 10px; }
+    .daily-phrase { font-size: 1.02rem; line-height: 1.45; font-weight: 500; min-height: 2.8em; }
+    .hint-text { font-size: 0.72rem; color: var(--muted); margin-top: 8px; }
 
-    .lista-recuerdos-titulo {
-      font-size: 0.78rem;
-      color: #ffb3d9;
-      font-weight: 700;
-      display: flex;
-      justify-content: space-between;
-    }
-
-    .lista-recuerdos {
-      flex: 1;
-      overflow-y: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      padding-right: 4px;
-      touch-action: pan-y;
-    }
-
-    .lista-recuerdos::-webkit-scrollbar,
-    .album-grid::-webkit-scrollbar,
-    .panel-scroll::-webkit-scrollbar {
-      width: 5px;
-    }
-
-    .lista-recuerdos::-webkit-scrollbar-thumb,
-    .album-grid::-webkit-scrollbar-thumb,
-    .panel-scroll::-webkit-scrollbar-thumb {
-      background: rgba(255, 130, 185, 0.45);
-      border-radius: 10px;
-    }
-
-    .item-recuerdo {
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 130, 185, 0.28);
-      border-radius: 13px;
-      padding: 8px 10px;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .item-recuerdo img {
-      width: 44px;
-      height: 44px;
-      object-fit: cover;
-      border-radius: 9px;
-      flex-shrink: 0;
-      border: 1px solid rgba(255, 180, 220, 0.5);
-    }
-
-    .item-recuerdo-info {
-      flex: 1;
-      min-width: 0;
-    }
-
-    .item-recuerdo-texto {
-      font-size: 0.84rem;
-      color: #ffffff;
-      line-height: 1.35;
-      word-wrap: break-word;
-    }
-
-    .item-recuerdo-fecha {
-      font-size: 0.67rem;
-      color: #ffb3d9;
-      margin-top: 2px;
-      opacity: 0.85;
-    }
-
-    .btn-borrar-recuerdo {
-      background: rgba(255, 70, 110, 0.2);
-      border: 1px solid rgba(255, 70, 110, 0.45);
-      color: #ffb3c6;
-      border-radius: 8px;
-      padding: 4px 8px;
-      font-size: 0.71rem;
-      cursor: pointer;
-      flex-shrink: 0;
-    }
-
-    .cartas-scroll {
-      flex: 1;
-      overflow-y: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      padding-right: 4px;
-      touch-action: pan-y;
-    }
-
-    .carta-textarea {
-      width: 100%;
-      min-height: 115px;
-      max-height: 190px;
-      resize: vertical;
-      background: rgba(255, 248, 252, 0.08);
-      border: 1px solid rgba(255, 130, 185, 0.48);
-      border-radius: 14px;
-      padding: 11px 13px;
-      color: #ffffff;
-      font-family: 'Georgia', serif;
-      font-size: 0.93rem;
-      line-height: 1.48;
-      outline: none;
-    }
-
-    .carta-textarea::placeholder {
-      color: rgba(255, 214, 231, 0.5);
-      font-family: 'Segoe UI', sans-serif;
-    }
-
-    .sobre-carta-card {
-      background: linear-gradient(135deg, rgba(255, 244, 249, 0.12), rgba(255, 130, 185, 0.14));
-      border: 1px solid rgba(255, 170, 210, 0.45);
-      border-radius: 15px;
-      padding: 11px 13px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      cursor: pointer;
-      transition: transform 0.16s, border-color 0.2s, background 0.2s;
-    }
-
-    .sobre-carta-card:hover {
-      transform: translateY(-2px);
-      border-color: #ff99c8;
-      background: linear-gradient(135deg, rgba(255, 244, 249, 0.18), rgba(255, 130, 185, 0.22));
-    }
-
-    .sobre-carta-izq {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      min-width: 0;
-      flex: 1;
-    }
-
-    .sobre-icono {
-      font-size: 1.65rem;
-      flex-shrink: 0;
-    }
-
-    .sobre-titulo {
-      font-size: 0.9rem;
-      font-weight: 700;
-      color: #ffffff;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .sobre-extracto {
-      font-size: 0.76rem;
-      color: #ffd6e7;
-      opacity: 0.85;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      margin-top: 2px;
-    }
-
-    .pergamino-lector {
-      display: none;
-      flex-direction: column;
-      gap: 10px;
-      background: linear-gradient(180deg, #fff9fc 0%, #fff0f6 100%);
-      color: #2f1224;
-      border-radius: 18px;
-      padding: 18px 18px 20px 18px;
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65), inset 0 0 0 1px rgba(255, 130, 185, 0.5);
-      overflow-y: auto;
-      flex: 1;
-      touch-action: pan-y;
-    }
-
-    .pergamino-lector.abierta {
-      display: flex;
-    }
-
-    .pergamino-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      border-bottom: 1px dashed rgba(180, 70, 125, 0.35);
-      padding-bottom: 8px;
-    }
-
-    .btn-volver-cartas {
-      background: rgba(255, 42, 109, 0.12);
-      border: 1px solid rgba(255, 42, 109, 0.35);
-      color: #b81d58;
-      font-size: 0.76rem;
-      font-weight: 700;
-      padding: 5px 10px;
-      border-radius: 10px;
+    .open-space-btn {
+      position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%);
+      z-index: 10;
+      background: linear-gradient(135deg, #ff5ca8, #8c52ff);
+      color: #fff; border: none; border-radius: 999px;
+      padding: 12px 24px; font-weight: 700; font-size: 0.92rem;
+      box-shadow: 0 6px 24px rgba(255, 92, 168, 0.45);
       cursor: pointer;
     }
 
-    .pergamino-titulo {
-      font-family: 'Georgia', serif;
-      font-size: 1.15rem;
-      font-weight: 700;
-      color: #7d1546;
-      text-align: center;
-      margin-top: 4px;
+    .modal-overlay {
+      position: fixed; inset: 0; z-index: 30;
+      background: rgba(4, 2, 12, 0.86);
+      backdrop-filter: blur(14px);
+      display: none; flex-direction: column;
+    }
+    .modal-overlay.active { display: flex; }
+    .modal-header {
+      padding: 16px 18px; display: flex; justify-content: space-between; align-items: center;
+      border-bottom: 1px solid var(--border);
+    }
+    .modal-header h2 { font-size: 1.15rem; }
+    .tabs {
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      gap: 6px; padding: 10px 14px; background: rgba(255,255,255,0.02);
+    }
+    .tab-btn {
+      background: rgba(255,255,255,0.06); border: 1px solid transparent;
+      color: var(--muted); padding: 9px 6px; border-radius: 12px;
+      font-size: 0.82rem; font-weight: 600; cursor: pointer;
+    }
+    .tab-btn.active {
+      background: rgba(255, 110, 180, 0.22);
+      border-color: var(--pink); color: #fff;
+    }
+    .modal-body {
+      flex: 1; overflow-y: auto; padding: 16px;
+      max-width: 680px; width: 100%; margin: 0 auto;
+    }
+    .tab-panel { display: none; flex-direction: column; gap: 12px; padding-bottom: 30px; }
+    .tab-panel.active { display: flex; }
+
+    label.field-label { font-size: 0.82rem; color: var(--muted); margin-top: 4px; }
+    textarea, input[type="text"], input[type="email"], input[type="datetime-local"], input[type="date"] {
+      width: 100%; background: rgba(255,255,255,0.07);
+      border: 1px solid var(--border); border-radius: 14px;
+      padding: 12px; color: var(--text); font-size: 0.95rem; outline: none;
+    }
+    textarea { min-height: 95px; resize: vertical; }
+
+    .btn-row { display: flex; gap: 8px; flex-wrap: wrap; }
+    .btn {
+      flex: 1; min-width: 130px;
+      background: rgba(255,255,255,0.1); border: 1px solid var(--border);
+      color: var(--text); padding: 11px 14px; border-radius: 12px;
+      font-size: 0.85rem; font-weight: 600; cursor: pointer; text-align: center;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, #ff5ca8, #8c52ff);
+      border: none; color: #fff;
+    }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    .preview-box { position: relative; display: none; border-radius: 14px; overflow: hidden; border: 1px solid var(--border); }
+    .preview-box img { width: 100%; max-height: 240px; object-fit: cover; display: block; }
+    .preview-close {
+      position: absolute; top: 8px; right: 8px;
+      background: rgba(0,0,0,0.75); color: #fff; border: none;
+      width: 30px; height: 30px; border-radius: 50%; cursor: pointer;
     }
 
-    .pergamino-fecha {
-      font-size: 0.72rem;
-      color: #9e4272;
-      text-align: center;
-      font-style: italic;
+    .card-item {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 8px;
+    }
+    .card-item img {
+      width: 100%; max-height: 260px; object-fit: cover; border-radius: 12px; cursor: pointer;
+    }
+    .card-meta { font-size: 0.75rem; color: var(--muted); display: flex; justify-content: space-between; }
+
+    .album-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .album-grid img {
+      width: 100%; aspect-ratio: 1 / 1; object-fit: cover;
+      border-radius: 14px; border: 1px solid var(--border); cursor: pointer;
     }
 
-    .pergamino-cuerpo {
-      font-family: 'Georgia', serif;
-      font-size: 0.96rem;
-      line-height: 1.65;
-      color: #2c1021;
-      white-space: pre-wrap;
-      word-wrap: break-word;
-      padding: 6px 2px;
+    .hd-viewer {
+      position: fixed; inset: 0; z-index: 50;
+      background: rgba(0,0,0,0.95); display: none;
+      flex-direction: column; align-items: center; justify-content: center; padding: 16px;
     }
+    .hd-viewer.active { display: flex; }
+    .hd-viewer img { max-width: 100%; max-height: 80vh; border-radius: 14px; }
+    .hd-caption { margin-top: 12px; text-align: center; color: var(--text); max-width: 90%; }
 
-    .pergamino-firma {
-      font-family: 'Brush Script MT', 'Segoe Print', Georgia, cursive;
-      font-size: 1.18rem;
-      color: #b81d58;
-      text-align: right;
-      margin-top: 6px;
-    }
-
-    .album-libro-contenedor {
-      flex: 1;
-      overflow-y: auto;
-      background: linear-gradient(135deg, #25133d 0%, #1a0d2e 50%, #231138 100%);
-      border: 1.5px solid rgba(255, 175, 215, 0.45);
-      border-radius: 18px;
-      padding: 16px 14px 20px 22px;
-      box-shadow: inset 12px 0 18px rgba(0, 0, 0, 0.55), 0 6px 20px rgba(0, 0, 0, 0.5);
-      position: relative;
-      touch-action: pan-y;
-    }
-
-    .album-libro-contenedor::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      bottom: 0;
-      left: 10px;
-      width: 2px;
-      background: repeating-linear-gradient(
-        to bottom,
-        rgba(255, 190, 220, 0.45) 0px,
-        rgba(255, 190, 220, 0.45) 8px,
-        transparent 8px,
-        transparent 16px
-      );
-      pointer-events: none;
-    }
-
-    .album-encabezado-pagina {
-      text-align: center;
-      margin-bottom: 14px;
-      padding-bottom: 8px;
-      border-bottom: 1px dashed rgba(255, 180, 220, 0.35);
-    }
-
-    .album-encabezado-pagina h3 {
-      font-family: 'Georgia', serif;
-      font-style: italic;
-      font-size: 1.02rem;
-      color: #ffd6e7;
-    }
-
-    .album-encabezado-pagina p {
-      font-size: 0.7rem;
-      color: rgba(255, 214, 231, 0.72);
-      margin-top: 2px;
-    }
-
-    .album-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 16px 12px;
-    }
-
-    @media (max-width: 400px) {
-      .album-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .polaroid-card {
-      position: relative;
-      background: #fffdfd;
-      border-radius: 4px;
-      padding: 10px 10px 14px 10px;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.65), 0 1px 3px rgba(0, 0, 0, 0.3);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      cursor: pointer;
-      transition: transform 0.22s ease, box-shadow 0.22s ease;
-      margin-top: 8px;
-    }
-
-    .polaroid-card:nth-child(odd) {
-      transform: rotate(-1.6deg);
-    }
-
-    .polaroid-card:nth-child(even) {
-      transform: rotate(1.5deg);
-    }
-
-    .polaroid-card:hover {
-      transform: rotate(0deg) scale(1.03);
-      box-shadow: 0 12px 26px rgba(255, 105, 180, 0.45);
-      z-index: 2;
-    }
-
-    .polaroid-cinta {
-      position: absolute;
-      top: -9px;
-      left: 50%;
-      transform: translateX(-50%) rotate(-2deg);
-      width: 56px;
-      height: 17px;
-      background: rgba(255, 182, 217, 0.75);
-      border-left: 1px dashed rgba(255, 255, 255, 0.6);
-      border-right: 1px dashed rgba(255, 255, 255, 0.6);
-      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
-    }
-
-    .polaroid-marco-foto {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 4 / 3;
-      background: #f5ebf0;
-      border: 1px solid #eedbe5;
-      overflow: hidden;
-    }
-
-    .polaroid-marco-foto::before,
-    .polaroid-marco-foto::after {
-      content: '';
-      position: absolute;
-      width: 14px;
-      height: 14px;
-      border: 2px solid rgba(255, 126, 179, 0.55);
-      z-index: 2;
-      pointer-events: none;
-    }
-
-    .polaroid-marco-foto::before {
-      top: 4px;
-      left: 4px;
-      border-right: none;
-      border-bottom: none;
-    }
-
-    .polaroid-marco-foto::after {
-      bottom: 4px;
-      right: 4px;
-      border-left: none;
-      border-top: none;
-    }
-
-    .polaroid-card img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .polaroid-sin-foto {
-      width: 100%;
-      height: 100%;
-      background: linear-gradient(135deg, #ffe3ef, #f3e5ff);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 2.2rem;
-    }
-
-    .polaroid-frase {
-      margin-top: 9px;
-      font-family: 'Brush Script MT', 'Segoe Print', Georgia, cursive, sans-serif;
-      font-size: 0.94rem;
-      font-weight: 700;
-      color: #2f1224;
-      text-align: center;
-      line-height: 1.32;
-      word-wrap: break-word;
-      width: 100%;
-      padding: 0 2px;
-    }
-
-    .polaroid-fecha {
-      margin-top: 4px;
-      font-size: 0.64rem;
-      color: #9e4272;
-      font-weight: 600;
-    }
-
-    .panel-scroll {
-      flex: 1;
-      overflow-y: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 11px;
-      padding-right: 4px;
-      touch-action: pan-y;
-    }
-
-    .campo-grupo {
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 130, 185, 0.28);
-      border-radius: 14px;
-      padding: 11px 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-    }
-
-    .campo-grupo label {
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: #ffb3d9;
-    }
-
-    .campo-input {
-      width: 100%;
-      background: rgba(10, 6, 24, 0.85);
-      border: 1px solid rgba(255, 130, 185, 0.45);
-      border-radius: 10px;
-      padding: 8px 10px;
-      color: #ffffff;
-      font-family: inherit;
-      font-size: 0.88rem;
-      outline: none;
-    }
-
-    .fila-inline {
-      display: flex;
-      gap: 7px;
-    }
-
-    .btn-secundario {
-      background: rgba(255, 126, 179, 0.24);
-      border: 1px solid rgba(255, 153, 200, 0.65);
-      color: #ffffff;
-      font-weight: 700;
-      font-size: 0.8rem;
-      padding: 8px 12px;
-      border-radius: 10px;
-      cursor: pointer;
-      white-space: nowrap;
-    }
-
-    .btn-secundario:active {
-      transform: scale(0.97);
-    }
-
-    .chip-correo {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      background: rgba(255, 255, 255, 0.07);
-      border: 1px solid rgba(255, 130, 185, 0.3);
-      border-radius: 9px;
-      padding: 6px 10px;
-      font-size: 0.8rem;
-      color: #fff0f5;
+    .toast {
+      position: fixed; top: 64px; left: 50%; transform: translateX(-50%);
+      background: #1f143d; border: 1px solid var(--pink);
+      color: #fff; padding: 9px 18px; border-radius: 999px;
+      font-size: 0.85rem; z-index: 60; display: none;
     }
   </style>
 </head>
 <body>
 
-  <canvas id="universo"></canvas>
+  <canvas id="galaxy"></canvas>
+  <div id="toast" class="toast"></div>
 
-  <div class="controles-zoom" aria-label="Controles de acercamiento y música">
-    <button class="btn-zoom" id="btnZoomIn" title="Acercar galaxia">+</button>
-    <button class="btn-zoom" id="btnZoomOut" title="Alejar galaxia">−</button>
-    <button class="btn-zoom" id="btnCambiarCancion" title="Siguiente melodía romántica">🎵</button>
+  <div class="top-bar">
+    <div class="pill">
+      <span id="cloudStatus">☁️ Sincronizando...</span>
+    </div>
+    <div class="controls-right">
+      <button class="icon-btn" id="zoomInBtn" title="Acercar">+</button>
+      <button class="icon-btn" id="zoomOutBtn" title="Alejar">−</button>
+      <button class="icon-btn" id="musicBtn" title="Música romántica">🎵</button>
+    </div>
   </div>
 
-  <div class="banner-notificacion" id="bannerNotificacion">
-    <div class="banner-notificacion-texto" id="bannerNotificacionTexto"></div>
-    <button class="btn-cerrar-notif" id="btnCerrarNotif" title="Cerrar aviso">✕</button>
+  <div class="hud-center">
+    <div class="phrase-card">
+      <div class="history-title" id="headerTitle">💖 Nuestra Historia 💖</div>
+      <div class="timer-text" id="loveTimer">Calculando nuestro tiempo juntos...</div>
+      <div class="daily-phrase" id="dailyPhrase">✨ Frase del Día para Nosotros 💖</div>
+      <div class="hint-text">Toca la pantalla para descubrir otra frase • Usa +/− para acercarte ✨</div>
+    </div>
   </div>
 
-  <button class="puntito-diario" id="btnAbrirDiario" title="Abrir Nuestro Espacio Estelar ✨" aria-label="Abrir Nuestro Espacio Estelar"></button>
+  <button class="open-space-btn" id="openModalBtn">✨ Nuestro Espacio Infinito 💖</button>
 
-  <div class="contador-amor">
-    <div class="contador-titulo" id="contadorTitulo">💖 Nuestra Historia 💖</div>
-    <div class="contador-numeros" id="contadorDias">Calculando nuestro tiempo juntos...</div>
-    <div class="contador-sub" id="contadorDetalle"></div>
-  </div>
+  <div class="modal-overlay" id="spaceModal">
+    <div class="modal-header">
+      <h2>✨ Nuestro Espacio Infinito 💖</h2>
+      <button class="icon-btn" id="closeModalBtn">✕</button>
+    </div>
 
-  <div class="caja-lectura">
-    <div class="etiqueta-dia" id="etiquetaDia">✨ Frase del Día para Nosotros 💖</div>
-    <div class="frase-dedicatoria" id="frasePrincipal"></div>
-    <div class="aviso-toque">Toca la pantalla para descubrir otra frase • Pellizca o usa +/− para acercarte a leer ✨</div>
-  </div>
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="diario">📖 Diario</button>
+      <button class="tab-btn" data-tab="cartas">💌 Cartas</button>
+      <button class="tab-btn" data-tab="album">🖼 Álbum</button>
+      <button class="tab-btn" data-tab="pareja">💑 Pareja</button>
+    </div>
 
-  <div class="tarjeta-modal" id="tarjetaModal">
-    <div class="icono-modal" id="modalIcono">💖✨</div>
-    <img class="foto-modal" id="modalFoto" alt="Recuerdo en nuestra galaxia">
-    <div class="titulo-modal" id="modalTitulo">Nuestro Recuerdo</div>
-    <div class="texto-modal" id="modalTexto"></div>
-    <div class="fecha-modal" id="modalFecha"></div>
-  </div>
-
-  <div class="overlay-diario" id="overlayDiario">
-    <div class="modal-diario">
-      <div class="diario-header">
-        <h2 id="tituloModalEspacio">✨ Nuestro Espacio Infinito 💖</h2>
-        <button class="btn-cerrar-diario" id="btnCerrarDiario" title="Cerrar">✕</button>
+    <div class="modal-body">
+      <div class="tab-panel active" id="tab-diario">
+        <p style="font-size:0.86rem;color:var(--muted);">Escribe una frase o agrega una foto en alta calidad. Se guardará en la nube y orbitará como estrella haciendo crecer nuestro corazón ✨💖</p>
+        <textarea id="noteInput" placeholder="Escribe aquí un recuerdo, pensamiento o promesa..."></textarea>
+        <div class="btn-row">
+          <button class="btn" id="inspireNoteBtn">✨ Inspirarme con IA</button>
+          <button class="btn" id="beautifyNoteBtn">🪄 Embellecer nota con IA</button>
+        </div>
+        <label class="btn" style="display:block;">
+          📷 Agregar foto HD
+          <input type="file" id="photoInput" accept="image/*" hidden />
+        </label>
+        <div class="preview-box" id="previewBox">
+          <img id="previewImg" alt="Vista previa" />
+          <button class="preview-close" id="clearPhotoBtn">✕</button>
+        </div>
+        <button class="btn btn-primary" id="saveMemoryBtn">✨ Guardar en Álbum y Galaxia Infinita</button>
+        <h3 style="font-size:0.95rem;margin-top:8px;">🌌 Recuerdos eternos en órbita (<span id="memoriesCount">0</span>)</h3>
+        <div id="memoriesList" style="display:flex;flex-direction:column;gap:10px;"></div>
       </div>
 
-      <div class="tabs-diario">
-        <button type="button" class="tab-btn activa" data-tab="panelDiario">📖 Diario</button>
-        <button type="button" class="tab-btn" data-tab="panelCartas">💌 Cartas</button>
-        <button type="button" class="tab-btn" data-tab="panelAlbum">🖼️ Álbum</button>
-        <button type="button" class="tab-btn" data-tab="panelPareja">💑 Pareja</button>
-      </div>
-
-      <div class="tab-panel activo" id="panelDiario">
-        <div class="diario-subtitulo">
-          Escribe una frase o agrega una foto en alta calidad. Se guardará en el álbum y orbitará como estrella haciendo crecer nuestro corazón ✨💖
+      <div class="tab-panel" id="tab-cartas">
+        <div id="letterWriteView" style="display:flex;flex-direction:column;gap:12px;">
+          <p style="font-size:0.86rem;color:var(--muted);">Escribe cartas profundas desde el corazón. Quedarán guardadas en nuestro buzón estelar en la nube 💌✨</p>
+          <input type="text" id="letterTitle" placeholder="Título de la carta (ej. Para cuando me extrañes...)" />
+          <textarea id="letterInput" style="min-height:140px;" placeholder="Querido amor de mi vida..."></textarea>
+          <div class="btn-row">
+            <button class="btn" id="draftLetterBtn">✨ Redactar carta con IA</button>
+            <button class="btn" id="beautifyLetterBtn">🪄 Embellecer carta con IA</button>
+          </div>
+          <button class="btn btn-primary" id="saveLetterBtn">💌 Sellar y Guardar Carta en el Buzón</button>
+          <h3 style="font-size:0.95rem;margin-top:8px;">📬 Cartas guardadas (<span id="lettersCount">0</span>)</h3>
+          <div id="lettersList" style="display:flex;flex-direction:column;gap:10px;"></div>
         </div>
 
-        <textarea class="diario-textarea" id="inputFraseDiario" placeholder="Escribe aquí un pensamiento, recuerdo o promesa para nuestra galaxia..."></textarea>
-
-        <div class="barra-ia">
-          <button type="button" class="btn-ia" id="btnIaGenerarNota">✨ Inspirarme con IA</button>
-          <button type="button" class="btn-ia" id="btnIaMejorarNota">🪄 Embellecer nota con IA</button>
-        </div>
-
-        <div class="diario-acciones-foto">
-          <label class="btn-adjuntar-foto" for="inputFotoDiario">
-            📷 Agregar foto HD
-          </label>
-          <input type="file" id="inputFotoDiario" accept="image/*" style="display:none;">
-
-          <div class="preview-foto-wrap" id="previewFotoWrap">
-            <img id="previewFotoImg" alt="Vista previa">
-            <button type="button" class="btn-quitar-foto" id="btnQuitarFoto" title="Quitar foto">✕</button>
+        <div id="letterReadView" style="display:none;flex-direction:column;gap:12px;">
+          <button class="btn" id="backToLettersBtn" style="align-self:flex-start;">← Volver a cartas</button>
+          <div class="card-item">
+            <h3 id="readLetterTitle" style="color:var(--pink);">💌 Carta Eterna</h3>
+            <p id="readLetterBody" style="white-space:pre-wrap;line-height:1.6;"></p>
+            <p style="color:var(--gold);font-size:0.85rem;margin-top:8px;">Con todo mi amor, para siempre 💖✨</p>
           </div>
-        </div>
-
-        <button type="button" class="btn-guardar-recuerdo" id="btnGuardarRecuerdo">
-          ✨ Guardar en Álbum y Galaxia Infinita
-        </button>
-        <div class="diario-aviso" id="avisoDiario"></div>
-
-        <div class="lista-recuerdos-titulo">
-          <span>🌌 Recuerdos eternos en órbita</span>
-          <span id="contadorRecuerdos">0</span>
-        </div>
-        <div class="lista-recuerdos" id="listaRecuerdos"></div>
-      </div>
-
-      <div class="tab-panel" id="panelCartas">
-        <div class="cartas-scroll" id="vistaListaCartas">
-          <div class="diario-subtitulo">
-            Escribe cartas profundas desde el corazón. Quedarán guardadas en nuestro buzón estelar para leerlas cuando queramos 💌✨
-          </div>
-
-          <input type="text" class="campo-input" id="inputTituloCarta" placeholder="Título de la carta (ej: Para nuestro próximo aniversario...)">
-          <textarea class="carta-textarea" id="inputCuerpoCarta" placeholder="Escribe aquí tu carta de amor..."></textarea>
-
-          <div class="barra-ia">
-            <button type="button" class="btn-ia" id="btnIaGenerarCarta">✨ Redactar carta con IA</button>
-            <button type="button" class="btn-ia" id="btnIaMejorarCarta">🪄 Embellecer carta con IA</button>
-          </div>
-
-          <button type="button" class="btn-guardar-recuerdo" id="btnGuardarCarta">
-            💌 Sellar y Guardar Carta en el Buzón
-          </button>
-          <div class="diario-aviso" id="avisoCartas"></div>
-
-          <div class="lista-recuerdos-titulo">
-            <span>📬 Cartas guardadas (toca una para abrir)</span>
-            <span id="contadorCartas">0</span>
-          </div>
-          <div id="listaCartas" style="display:flex;flex-direction:column;gap:8px;"></div>
-        </div>
-
-        <div class="pergamino-lector" id="pergaminoLector">
-          <div class="pergamino-top">
-            <button type="button" class="btn-volver-cartas" id="btnVolverCartas">← Volver a cartas</button>
-            <span style="font-size:0.75rem;color:#9e4272;font-weight:700;">💌 Carta Eterna</span>
-          </div>
-          <div class="pergamino-titulo" id="pergaminoTitulo"></div>
-          <div class="pergamino-fecha" id="pergaminoFecha"></div>
-          <div class="pergamino-cuerpo" id="pergaminoCuerpo"></div>
-          <div class="pergamino-firma" id="pergaminoFirma">Con todo mi amor, para siempre 💖✨</div>
         </div>
       </div>
 
-      <div class="tab-panel" id="panelAlbum">
-        <div class="album-libro-contenedor">
-          <div class="album-encabezado-pagina">
-            <h3>📖 Álbum de Nuestros Momentos</h3>
-            <p>Toca cualquier fotografía pegada para verla en alta definición ✨</p>
-          </div>
-          <div class="album-grid" id="albumGrid"></div>
-        </div>
+      <div class="tab-panel" id="tab-album">
+        <h3>📖 Álbum de Nuestros Momentos</h3>
+        <p style="font-size:0.84rem;color:var(--muted);">Toca cualquier fotografía guardada en la nube para verla en alta definición ✨</p>
+        <div class="album-grid" id="albumGrid"></div>
       </div>
 
-      <div class="tab-panel" id="panelPareja">
-        <div class="panel-scroll">
-          <div class="campo-grupo">
-            <label for="inputTituloPareja">💫 Nombre de nuestra pareja / historia</label>
-            <input type="text" class="campo-input" id="inputTituloPareja" placeholder="Ej: Ana & Carlos, Mi Universo...">
-            <div class="fila-inline">
-              <div style="flex:1;display:flex;flex-direction:column;gap:4px;">
-                <label for="inputApodoPareja">🥰 Apodo o sobrenombre cariñoso</label>
-                <input type="text" class="campo-input" id="inputApodoPareja" placeholder="Ej: Mi Cielo, Mi Oso, Mi Vida...">
-              </div>
-              <div style="width:92px;display:flex;flex-direction:column;gap:4px;">
-                <label for="inputEmojiPareja">✨ Emoji</label>
-                <input type="text" class="campo-input" id="inputEmojiPareja" maxlength="6" placeholder="💖" style="text-align:center;">
-              </div>
-            </div>
-            <label for="inputFechaInicio">📅 Fecha y hora en que inició todo (Aniversario)</label>
-            <input type="datetime-local" class="campo-input" id="inputFechaInicio">
-            <label for="inputFechaCumple">🎂 Cumpleaños de mi pareja (para notificación especial)</label>
-            <input type="date" class="campo-input" id="inputFechaCumple">
-            <div class="fila-inline">
-              <button type="button" class="btn-secundario" id="btnGuardarFecha" style="flex:1;">Guardar datos y fechas ✨</button>
-              <button type="button" class="btn-secundario" id="btnActivarNotificaciones" title="Activar notificaciones del navegador">🔔 Activar avisos</button>
-            </div>
-          </div>
-
-          <div class="campo-grupo">
-            <label for="inputNuevoCorreo">💌 Correos vinculados en pareja</label>
-            <div class="diario-subtitulo">
-              Vincula los correos de ambos para compartir el diario, cartas, álbum y configuración en pareja.
-            </div>
-            <div class="fila-inline">
-              <input type="email" class="campo-input" id="inputNuevoCorreo" placeholder="correo@ejemplo.com">
-              <button type="button" class="btn-secundario" id="btnAgregarCorreo">Vincular</button>
-            </div>
-            <div id="listaCorreosVinculados" style="display:flex;flex-direction:column;gap:6px;margin-top:4px;"></div>
-          </div>
-
-          <div class="diario-aviso" id="avisoPareja"></div>
+      <div class="tab-panel" id="tab-pareja">
+        <h3>💑 Configuración de Nuestra Historia</h3>
+        <label class="field-label">💫 Nombre de nuestra pareja / historia</label>
+        <input type="text" id="cfgStoryName" placeholder="Ej. Nuestra Galaxia Infinita" />
+        <label class="field-label">🥰 Apodo o sobrenombre cariñoso</label>
+        <input type="text" id="cfgNickname" placeholder="Ej. Pingüino" />
+        <label class="field-label">✨ Emoji principal</label>
+        <input type="text" id="cfgEmoji" placeholder="💖" />
+        <label class="field-label">📅 Fecha y hora en que inició todo (Aniversario)</label>
+        <input type="datetime-local" id="cfgStartDate" />
+        <label class="field-label">🎂 Cumpleaños de mi pareja</label>
+        <input type="date" id="cfgBirthday" />
+        <div class="btn-row">
+          <button class="btn btn-primary" id="saveConfigBtn">Guardar datos y fechas ✨</button>
+          <button class="btn" id="notifyBtn">🔔 Activar avisos</button>
         </div>
+
+        <h3 style="margin-top:10px;">💌 Correos vinculados en pareja</h3>
+        <p style="font-size:0.84rem;color:var(--muted);">Vincula los correos de ambos para sincronizar automáticamente el diario, cartas, álbum y configuración en ambos celulares.</p>
+        <input type="email" id="email1" placeholder="Correo 1 (tu correo)" />
+        <input type="email" id="email2" placeholder="Correo 2 (correo de tu pareja)" />
+        <button class="btn btn-primary" id="linkEmailsBtn">Vincular y Sincronizar en la Nube 🔗</button>
       </div>
     </div>
   </div>
 
-  <audio id="reproductorNativo" preload="auto"></audio>
+  <div class="hd-viewer" id="hdViewer">
+    <img id="hdImage" alt="Recuerdo en nuestra galaxia" />
+    <div class="hd-caption" id="hdCaption">Nuestro Recuerdo</div>
+    <button class="icon-btn" id="closeHdBtn" style="margin-top:14px;">✕</button>
+  </div>
 
   <script>
-    const CLAVE_CONFIG_PAREJA = 'galaxia_pareja_config_v2';
-    const CLAVE_DIARIO = 'galaxia_diario_infinito_v2';
-    const CLAVE_CARTAS = 'galaxia_cartas_amor_v2';
+    const SUPABASE_URL = 'https://taxzcrynvnmgamzuftdv.supabase.co';
+    const SUPABASE_KEY = 'sb_publishable_17p1BfA5gU1L9DHDaxujDA_M1Zh_x3X';
+    const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
-    function obtenerFechaLocalPorDefectoISO() {
-      const d = new Date();
-      const pad = (n) => String(n).padStart(2, '0');
-      return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
-    }
-
-    let configPareja = {
-      tituloHistoria: "Nuestra Historia",
-      apodoCarinoso: "Amor de mi vida",
-      emojiPareja: "💖",
-      fechaInicioISO: obtenerFechaLocalPorDefectoISO(),
-      fechaCumpleISO: "",
-      correos: []
+    const DEFAULT_COUPLE_KEY = 'galaxia_principal_compartida';
+    let state = {
+      coupleKey: new URLSearchParams(window.location.search).get('pareja') || DEFAULT_COUPLE_KEY,
+      memories: [],
+      letters: [],
+      config: {
+        storyName: 'Nuestra Historia',
+        nickname: 'Pingüino',
+        emoji: '💖',
+        startDate: '2017-10-24T00:00',
+        birthday: '',
+        email1: '',
+        email2: ''
+      },
+      selectedFile: null,
+      zoom: 1,
+      phraseIndex: 0
     };
 
-    try {
-      const guardada = JSON.parse(localStorage.getItem(CLAVE_CONFIG_PAREJA) || 'null');
-      if (guardada && typeof guardada === 'object') {
-        configPareja = { ...configPareja, ...guardada };
-        if (!Array.isArray(configPareja.correos)) configPareja.correos = [];
-      }
-    } catch (e) {}
-
-    function parsearFechaInicio(isoStr) {
-      if (!isoStr || typeof isoStr !== 'string') return new Date();
-      const partes = isoStr.split('T');
-      const [anio, mes, dia] = (partes[0] || '').split('-').map(Number);
-      const [hora, min] = (partes[1] || '00:00').split(':').map(Number);
-      const f = new Date(anio, (mes || 1) - 1, dia || 1, hora || 0, min || 0, 0);
-      return isNaN(f.getTime()) ? new Date() : f;
-    }
-
-    let fechaInicioNovios = parsearFechaInicio(configPareja.fechaInicioISO);
-
-    const elContadorTitulo = document.getElementById('contadorTitulo');
-    const elContadorDias = document.getElementById('contadorDias');
-    const elContadorDetalle = document.getElementById('contadorDetalle');
-
-    function actualizarContadorJuntos() {
-      const ahora = new Date();
-      const diffMs = Math.max(0, ahora - fechaInicioNovios);
-
-      const totalSegundos = Math.floor(diffMs / 1000);
-      const totalMinutos = Math.floor(totalSegundos / 60);
-      const totalHoras = Math.floor(totalMinutos / 60);
-      const totalDias = Math.floor(totalHoras / 24);
-
-      const horasRestantes = totalHoras % 24;
-      const minutosRestantes = totalMinutos % 60;
-      const segundosRestantes = totalSegundos % 60;
-
-      const fechaLarga = fechaInicioNovios.toLocaleDateString('es-ES', {
-        day: 'numeric', month: 'long', year: 'numeric'
-      });
-
-      const aniosCompletos = Math.floor(totalDias / 365.25);
-      const textoAnios = aniosCompletos >= 1
-        ? `${aniosCompletos} ${aniosCompletos === 1 ? 'aniversario' : 'aniversarios'} • `
-        : '';
-
-      const emoji = configPareja.emojiPareja || '💖';
-      elContadorTitulo.textContent = `${emoji} ${configPareja.tituloHistoria || 'Nuestra Historia'} • Desde el ${fechaLarga} ${emoji}`;
-      const diasFormateados = totalDias.toLocaleString('es-ES');
-      elContadorDias.textContent = `${diasFormateados} días amándote ✨${emoji}`;
-      elContadorDetalle.textContent = `${textoAnios}${horasRestantes}h ${minutosRestantes}m ${segundosRestantes}s de historia juntos`;
-    }
-
-    actualizarContadorJuntos();
-    setInterval(actualizarContadorJuntos, 1000);
-
-    const bannerNotificacion = document.getElementById('bannerNotificacion');
-    const bannerNotificacionTexto = document.getElementById('bannerNotificacionTexto');
-    const btnCerrarNotif = document.getElementById('btnCerrarNotif');
-
-    btnCerrarNotif.addEventListener('click', () => {
-      bannerNotificacion.classList.remove('visible');
-    });
-
-    function mostrarNotificacionCelebracion(titulo, mensaje, claveUnicaDia) {
-      bannerNotificacionTexto.innerHTML = `<strong>${titulo}</strong><br>${mensaje}`;
-      bannerNotificacion.classList.add('visible');
-
-      const marcaNotif = `galaxia_notif_enviada_${claveUnicaDia}`;
-      if (!localStorage.getItem(marcaNotif)) {
-        try { localStorage.setItem(marcaNotif, '1'); } catch (e) {}
-        if ('Notification' in window && Notification.permission === 'granted') {
-          try {
-            new Notification(titulo, { body: mensaje });
-          } catch (e) {}
-        }
-      }
-    }
-
-    function verificarFechasEspecialesYNotificar() {
-      const hoy = new Date();
-      const mesHoy = hoy.getMonth();
-      const diaHoy = hoy.getDate();
-      const anioHoy = hoy.getFullYear();
-      const hoyKey = `${anioHoy}-${mesHoy + 1}-${diaHoy}`;
-      const emoji = configPareja.emojiPareja || '💖';
-      const apodo = configPareja.apodoCarinoso || 'Amor de mi vida';
-
-      const mensajesCelebracion = [];
-
-      if (fechaInicioNovios.getMonth() === mesHoy && fechaInicioNovios.getDate() === diaHoy && anioHoy > fechaInicioNovios.getFullYear()) {
-        const anios = Math.max(1, anioHoy - fechaInicioNovios.getFullYear());
-        mensajesCelebracion.push({
-          titulo: `🎉${emoji} ¡Feliz Aniversario #${anios}, ${configPareja.tituloHistoria || 'Nuestra Historia'}! ${emoji}🎉`,
-          cuerpo: `Hoy celebramos ${anios} ${anios === 1 ? 'año' : 'años'} desde que comenzó nuestra galaxia juntos ✨${emoji}`
-        });
-      }
-
-      if (configPareja.fechaCumpleISO) {
-        const partesCumple = configPareja.fechaCumpleISO.split('-').map(Number);
-        if (partesCumple.length === 3 && (partesCumple[1] - 1) === mesHoy && partesCumple[2] === diaHoy) {
-          mensajesCelebracion.push({
-            titulo: `🎂✨ ¡Feliz Cumpleaños, ${apodo}! ✨🎂`,
-            cuerpo: `Hoy toda nuestra galaxia brilla para celebrar tu vida y lo mucho que te amo ${emoji}✨`
-          });
-        }
-      }
-
-      if (mensajesCelebracion.length > 0) {
-        const tituloFinal = mensajesCelebracion.map(m => m.titulo).join(' • ');
-        const cuerpoFinal = mensajesCelebracion.map(m => m.cuerpo).join(' ');
-        mostrarNotificacionCelebracion(tituloFinal, cuerpoFinal, hoyKey);
-      }
-    }
-
-    setTimeout(verificarFechasEspecialesYNotificar, 1200);
-
-    const reproductor = document.getElementById('reproductorNativo');
-    const btnCambiarCancion = document.getElementById('btnCambiarCancion');
-    let audioCtx = null;
-
-    const playlistRomantica = [
-      {
-        bpm: 104,
-        timbre: 'piano',
-        compases: [
-          { bajo: [174.61, 261.63, 349.23, 440.00], mel: [[659.25, 0.5], [783.99, 0.5], [880.00, 1.0], [783.99, 0.5], [659.25, 0.5], [587.33, 1.0]] },
-          { bajo: [196.00, 293.66, 392.00, 493.88], mel: [[587.33, 0.5], [659.25, 0.5], [783.99, 1.0], [659.25, 0.5], [587.33, 0.5], [523.25, 1.0]] },
-          { bajo: [164.81, 246.94, 329.63, 392.00], mel: [[493.88, 0.5], [587.33, 0.5], [659.25, 1.0], [783.99, 0.5], [659.25, 0.5], [587.33, 1.0]] },
-          { bajo: [110.00, 220.00, 261.63, 329.63], mel: [[523.25, 0.5], [659.25, 0.5], [880.00, 1.0], [783.99, 0.5], [659.25, 0.5], [523.25, 1.0]] },
-          { bajo: [146.83, 220.00, 293.66, 349.23], mel: [[587.33, 0.5], [659.25, 0.5], [698.46, 0.5], [880.00, 0.5], [783.99, 1.0], [659.25, 1.0]] },
-          { bajo: [196.00, 246.94, 293.66, 392.00], mel: [[783.99, 0.5], [880.00, 0.5], [987.77, 1.0], [880.00, 0.5], [783.99, 0.5], [659.25, 1.0]] },
-          { bajo: [130.81, 196.00, 261.63, 329.63], mel: [[1046.50, 1.0], [987.77, 0.5], [880.00, 0.5], [783.99, 1.0], [659.25, 1.0]] },
-          { bajo: [130.81, 261.63, 329.63, 392.00], mel: [[587.33, 0.5], [659.25, 0.5], [783.99, 1.0], [523.25, 2.0]] }
-        ]
-      },
-      {
-        bpm: 96,
-        timbre: 'celesta',
-        compases: [
-          { bajo: [261.63, 329.63, 392.00, 493.88], mel: [[1046.50, 0.5], [987.77, 0.5], [783.99, 0.5], [659.25, 0.5], [783.99, 1.0], [880.00, 1.0]] },
-          { bajo: [220.00, 261.63, 329.63, 392.00], mel: [[880.00, 0.5], [783.99, 0.5], [659.25, 0.5], [523.25, 0.5], [659.25, 1.0], [783.99, 1.0]] },
-          { bajo: [174.61, 220.00, 261.63, 349.23], mel: [[698.46, 0.5], [880.00, 0.5], [1046.50, 1.0], [987.77, 0.5], [880.00, 0.5], [783.99, 1.0]] },
-          { bajo: [196.00, 246.94, 293.66, 392.00], mel: [[783.99, 1.0], [659.25, 0.5], [587.33, 0.5], [659.25, 1.0], [587.33, 1.0]] },
-          { bajo: [261.63, 329.63, 392.00, 523.25], mel: [[523.25, 0.5], [659.25, 0.5], [783.99, 0.5], [1046.50, 0.5], [1174.66, 1.0], [1046.50, 1.0]] },
-          { bajo: [174.61, 261.63, 349.23, 440.00], mel: [[880.00, 0.5], [1046.50, 0.5], [1174.66, 0.5], [1318.51, 0.5], [1046.50, 2.0]] },
-          { bajo: [196.00, 293.66, 392.00, 493.88], mel: [[987.77, 0.5], [880.00, 0.5], [783.99, 0.5], [659.25, 0.5], [587.33, 1.0], [783.99, 1.0]] },
-          { bajo: [130.81, 261.63, 329.63, 392.00], mel: [[659.25, 0.5], [587.33, 0.5], [523.25, 3.0]] }
-        ]
-      },
-      {
-        bpm: 92,
-        timbre: 'calido',
-        compases: [
-          { bajo: [146.83, 220.00, 293.66, 349.23], mel: [[587.33, 1.0], [698.46, 0.5], [880.00, 0.5], [783.99, 1.0], [698.46, 1.0]] },
-          { bajo: [196.00, 246.94, 293.66, 392.00], mel: [[659.25, 1.0], [587.33, 0.5], [523.25, 0.5], [587.33, 2.0]] },
-          { bajo: [130.81, 196.00, 261.63, 329.63], mel: [[523.25, 1.0], [659.25, 0.5], [783.99, 0.5], [698.46, 1.0], [659.25, 1.0]] },
-          { bajo: [110.00, 164.81, 220.00, 261.63], mel: [[587.33, 1.0], [523.25, 0.5], [493.88, 0.5], [523.25, 2.0]] },
-          { bajo: [174.61, 220.00, 261.63, 349.23], mel: [[698.46, 1.0], [783.99, 0.5], [880.00, 0.5], [987.77, 1.0], [880.00, 1.0]] },
-          { bajo: [164.81, 246.94, 329.63, 392.00], mel: [[783.99, 1.0], [659.25, 0.5], [587.33, 0.5], [659.25, 2.0]] },
-          { bajo: [146.83, 220.00, 293.66, 349.23], mel: [[587.33, 0.5], [659.25, 0.5], [698.46, 0.5], [783.99, 0.5], [880.00, 2.0]] },
-          { bajo: [146.83, 220.00, 293.66, 440.00], mel: [[698.46, 1.0], [659.25, 1.0], [587.33, 2.0]] }
-        ]
-      }
+    const BASE_PHRASES = [
+      "Eres la casualidad más bonita que llegó para quedarse en mi universo ✨💖",
+      "Si volviera a nacer, te buscaría en cada estrella hasta encontrarte otra vez 🌌",
+      "Contigo cada día se convierte en mi recuerdo favorito 💫",
+      "Nuestro amor crece como una galaxia infinita que nunca deja de brillar 💖",
+      "Gracias por ser mi hogar, mi calma y mi aventura más hermosa 🥰"
     ];
 
-    const cacheUrlsCanciones = new Array(playlistRomantica.length).fill(null);
-    let indiceCancionActual = 0;
-
-    function generarMelodiaWav(cancion) {
-      const sampleRate = 22050;
-      const beat = 60 / cancion.bpm;
-      const duracionCompas = 4 * beat;
-      const duracionTotal = cancion.compases.length * duracionCompas;
-      const totalMuestras = Math.floor(duracionTotal * sampleRate);
-      const datos = new Float32Array(totalMuestras);
-
-      function agregarNota(inicioSeg, durSeg, freq, volumen) {
-        const startIdx = Math.floor(inicioSeg * sampleRate);
-        const cola = cancion.timbre === 'celesta' ? 0.65 : 0.48;
-        const lenIdx = Math.floor((durSeg + cola) * sampleRate);
-        for (let i = 0; i < lenIdx && (startIdx + i) < totalMuestras; i++) {
-          const t = i / sampleRate;
-          const ataque = Math.min(1, t / (cancion.timbre === 'calido' ? 0.022 : 0.010));
-          const decaimiento = Math.exp(-(cancion.timbre === 'celesta' ? 3.1 : 2.4) * t);
-          const env = ataque * decaimiento * volumen;
-          const s = 0.65 * Math.sin(2 * Math.PI * freq * t) + 0.25 * Math.sin(2 * Math.PI * freq * 2 * t) + 0.10 * Math.sin(2 * Math.PI * freq * 3 * t);
-          datos[startIdx + i] += s * env;
-        }
-      }
-
-      cancion.compases.forEach((c, idxCompas) => {
-        const t0 = idxCompas * duracionCompas;
-        const patronArp = idxCompas % 2 === 0 ? [0, 1, 2, 3, 2, 1, 2, 3] : [0, 2, 1, 3, 2, 3, 1, 2];
-        for (let step = 0; step < 8; step++) {
-          agregarNota(t0 + step * (beat * 0.5), beat * 0.68, c.bajo[patronArp[step]], step === 0 ? 0.18 : 0.10);
-        }
-        let cursorMel = t0;
-        for (const [freqMel, beatsNota] of c.mel) {
-          const durNota = beatsNota * beat;
-          agregarNota(cursorMel, durNota, freqMel, 0.24);
-          cursorMel += durNota;
-        }
-      });
-
-      const buffer = new ArrayBuffer(44 + totalMuestras * 2);
-      const view = new DataView(buffer);
-      const escribir = (off, txt) => { for (let i = 0; i < txt.length; i++) view.setUint8(off + i, txt.charCodeAt(i)); };
-
-      escribir(0, 'RIFF');
-      view.setUint32(4, 36 + totalMuestras * 2, true);
-      escribir(8, 'WAVE');
-      escribir(12, 'fmt ');
-      view.setUint32(16, 16, true);
-      view.setUint16(20, 1, true);
-      view.setUint16(22, 1, true);
-      view.setUint32(24, sampleRate, true);
-      view.setUint32(28, sampleRate * 2, true);
-      view.setUint16(32, 2, true);
-      view.setUint16(34, 16, true);
-      escribir(36, 'data');
-      view.setUint32(40, totalMuestras * 2, true);
-
-      let offset = 44;
-      for (let i = 0; i < totalMuestras; i++) {
-        const muestra = Math.max(-0.95, Math.min(0.95, datos[i]));
-        view.setInt16(offset, muestra < 0 ? muestra * 0x8000 : muestra * 0x7FFF, true);
-        offset += 2;
-      }
-
-      return URL.createObjectURL(new Blob([buffer], { type: 'audio/wav' }));
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.style.display = 'block';
+      clearTimeout(t._timer);
+      t._timer = setTimeout(() => t.style.display = 'none', 2800);
     }
 
-    function obtenerUrlCancion(idx) {
-      if (!cacheUrlsCanciones[idx]) {
-        cacheUrlsCanciones[idx] = generarMelodiaWav(playlistRomantica[idx]);
+    function buildCoupleKey(e1, e2) {
+      const clean = [e1, e2].map(x => (x || '').trim().toLowerCase()).filter(Boolean).sort();
+      return clean.length ? `pareja_${clean.join('_')}` : DEFAULT_COUPLE_KEY;
+    }
+
+    async function loadFromCloud() {
+      const statusEl = document.getElementById('cloudStatus');
+      statusEl.textContent = '☁️ Conectando...';
+
+      const { data, error } = await sb
+        .from('galaxia_pareja')
+        .select('*')
+        .eq('pareja_key', state.coupleKey)
+        .order('creado_en', { ascending: false });
+
+      if (error) {
+        statusEl.textContent = '⚠️ Error de conexión';
+        console.error(error);
+        return;
       }
-      return cacheUrlsCanciones[idx];
+
+      statusEl.textContent = '☁️ Nube Activa';
+      state.memories = data.filter(r => r.tipo === 'recuerdo');
+      state.letters = data.filter(r => r.tipo === 'carta');
+
+      const cfgRow = data.find(r => r.tipo === 'config');
+      if (cfgRow && cfgRow.datos_extra) {
+        state.config = { ...state.config, ...cfgRow.datos_extra };
+      }
+
+      renderAll();
     }
 
-    function reproducirCancion(idx) {
-      indiceCancionActual = (idx + playlistRomantica.length) % playlistRomantica.length;
-      reproductor.src = obtenerUrlCancion(indiceCancionActual);
-      reproductor.volume = 0.88;
-      reproductor.play().catch(() => {});
+    function subscribeRealtime() {
+      sb.channel('galaxia-live')
+        .on('postgres_changes', { event: '*', schema: 'public', table: 'galaxia_pareja' }, payload => {
+          const row = payload.new || payload.old;
+          if (row && row.pareja_key === state.coupleKey) {
+            loadFromCloud();
+          }
+        })
+        .subscribe();
     }
 
-    reproductor.addEventListener('ended', () => reproducirCancion(indiceCancionActual + 1));
-    reproductor.src = obtenerUrlCancion(0);
+    async function uploadPhotoHD(file) {
+      if (!file) return null;
+      const ext = file.name.split('.').pop() || 'jpg';
+      const path = `${state.coupleKey}/${Date.now()}_${Math.random().toString(36).slice(2)}.${ext}`;
 
-    btnCambiarCancion.addEventListener('click', (e) => {
-      e.stopPropagation();
-      reproducirCancion(indiceCancionActual + 1);
+      const { error } = await sb.storage
+        .from('fotos_galaxia')
+        .upload(path, file, { cacheControl: '3600', upsert: false });
+
+      if (error) {
+        showToast('Error al subir foto HD');
+        return null;
+      }
+      const { data } = sb.storage.from('fotos_galaxia').getPublicUrl(path);
+      return data.publicUrl;
+    }
+
+    function renderAll() {
+      const { storyName, nickname, emoji, startDate, birthday, email1, email2 } = state.config;
+      document.getElementById('headerTitle').textContent = `${emoji} ${storyName} (${nickname}) ${emoji}`;
+      document.getElementById('cfgStoryName').value = storyName || '';
+      document.getElementById('cfgNickname').value = nickname || '';
+      document.getElementById('cfgEmoji').value = emoji || '💖';
+      document.getElementById('cfgStartDate').value = startDate || '';
+      document.getElementById('cfgBirthday').value = birthday || '';
+      document.getElementById('email1').value = email1 || '';
+      document.getElementById('email2').value = email2 || '';
+
+      document.getElementById('memoriesCount').textContent = state.memories.length;
+      const memList = document.getElementById('memoriesList');
+      memList.innerHTML = state.memories.map(m => `
+        <div class="card-item">
+          ${m.foto_url ? `<img src="${m.foto_url}" alt="Recuerdo" onclick="openHD('${m.foto_url}', \`${(m.contenido || '').replace(/`/g, '')}\`)" />` : ''}
+          ${m.contenido ? `<p>${escapeHtml(m.contenido)}</p>` : ''}
+          <div class="card-meta"><span>${new Date(m.creado_en).toLocaleDateString()}</span><span>☁️ Guardado</span></div>
+        </div>
+      `).join('');
+
+      const photos = state.memories.filter(m => m.foto_url);
+      document.getElementById('albumGrid').innerHTML = photos.length
+        ? photos.map(p => `<img src="${p.foto_url}" alt="Momento HD" onclick="openHD('${p.foto_url}', \`${(p.contenido || 'Nuestro Recuerdo').replace(/`/g, '')}\`)" />`).join('')
+        : `<p style="color:var(--muted);grid-column:1/-1;">Aún no hay fotos en el álbum de la nube.</p>`;
+
+      document.getElementById('lettersCount').textContent = state.letters.length;
+      document.getElementById('lettersList').innerHTML = state.letters.map(l => `
+        <div class="card-item" style="cursor:pointer;" onclick="openLetter('${l.id}')">
+          <strong style="color:var(--pink);">💌 ${escapeHtml(l.titulo || 'Carta sin título')}</strong>
+          <span style="font-size:0.8rem;color:var(--muted);">${new Date(l.creado_en).toLocaleDateString()} • Toca para leer</span>
+        </div>
+      `).join('');
+
+      updatePhraseDisplay();
+    }
+
+    function escapeHtml(str) {
+      return (str || '').replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
+    }
+
+    function updatePhraseDisplay() {
+      const customPhrases = state.memories.map(m => m.contenido).filter(Boolean);
+      const pool = [...customPhrases, ...BASE_PHRASES];
+      const text = pool[state.phraseIndex % pool.length];
+      document.getElementById('dailyPhrase').textContent = text;
+    }
+
+    function updateLoveTimer() {
+      const start = new Date(state.config.startDate || '2017-10-24T00:00');
+      const now = new Date();
+      const diff = Math.max(0, now - start);
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const mins = Math.floor((diff / (1000 * 60)) % 60);
+      const secs = Math.floor((diff / 1000) % 60);
+      document.getElementById('loveTimer').textContent = `${days} días, ${hours}h ${mins}m ${secs}s juntos ✨`;
+    }
+    setInterval(updateLoveTimer, 1000);
+
+    document.getElementById('photoInput').addEventListener('change', e => {
+      const file = e.target.files[0];
+      if (!file) return;
+      state.selectedFile = file;
+      document.getElementById('previewImg').src = URL.createObjectURL(file);
+      document.getElementById('previewBox').style.display = 'block';
     });
 
-    function tocarDestelloMusical(agudo = false) {
-      try {
-        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-        if (audioCtx.state === 'suspended') audioCtx.resume();
-        const escala = agudo ? [783.99, 987.77, 1174.66, 1318.51] : [523.25, 659.25, 783.99, 987.77];
-        const freq = escala[Math.floor(Math.random() * escala.length)];
+    document.getElementById('clearPhotoBtn').addEventListener('click', () => {
+      state.selectedFile = null;
+      document.getElementById('photoInput').value = '';
+      document.getElementById('previewBox').style.display = 'none';
+    });
+
+    document.getElementById('saveMemoryBtn').addEventListener('click', async () => {
+      const btn = document.getElementById('saveMemoryBtn');
+      const contenido = document.getElementById('noteInput').value.trim();
+      if (!contenido && !state.selectedFile) return showToast('Escribe una nota o elige una foto');
+
+      btn.disabled = true;
+      btn.textContent = 'Subiendo a la nube... ☁️';
+
+      const fotoUrl = await uploadPhotoHD(state.selectedFile);
+      const { error } = await sb.from('galaxia_pareja').insert([{
+        pareja_key: state.coupleKey,
+        tipo: 'recuerdo',
+        contenido,
+        foto_url: fotoUrl
+      }]);
+
+      btn.disabled = false;
+      btn.textContent = '✨ Guardar en Álbum y Galaxia Infinita';
+
+      if (error) return showToast('Error al guardar en la nube');
+
+      document.getElementById('noteInput').value = '';
+      document.getElementById('clearPhotoBtn').click();
+      showToast('✨ Guardado en la nube para ambos');
+      loadFromCloud();
+    });
+
+    document.getElementById('saveLetterBtn').addEventListener('click', async () => {
+      const titulo = document.getElementById('letterTitle').value.trim() || 'Para ti, mi amor';
+      const contenido = document.getElementById('letterInput').value.trim();
+      if (!contenido) return showToast('Escribe el mensaje de tu carta');
+
+      const { error } = await sb.from('galaxia_pareja').insert([{
+        pareja_key: state.coupleKey,
+        tipo: 'carta',
+        titulo,
+        contenido
+      }]);
+
+      if (error) return showToast('Error al guardar carta');
+      document.getElementById('letterTitle').value = '';
+      document.getElementById('letterInput').value = '';
+      showToast('💌 Carta sellada en la nube');
+      loadFromCloud();
+    });
+
+    async function saveConfigToCloud() {
+      const payload = {
+        storyName: document.getElementById('cfgStoryName').value.trim() || 'Nuestra Historia',
+        nickname: document.getElementById('cfgNickname').value.trim() || 'Pingüino',
+        emoji: document.getElementById('cfgEmoji').value.trim() || '💖',
+        startDate: document.getElementById('cfgStartDate').value,
+        birthday: document.getElementById('cfgBirthday').value,
+        email1: document.getElementById('email1').value.trim(),
+        email2: document.getElementById('email2').value.trim()
+      };
+
+      const newKey = buildCoupleKey(payload.email1, payload.email2);
+      state.coupleKey = newKey;
+      state.config = payload;
+
+      const url = new URL(window.location);
+      url.searchParams.set('pareja', newKey);
+      window.history.replaceState({}, '', url);
+
+      await sb.from('galaxia_pareja').delete().eq('pareja_key', newKey).eq('tipo', 'config');
+      const { error } = await sb.from('galaxia_pareja').insert([{
+        pareja_key: newKey,
+        tipo: 'config',
+        datos_extra: payload
+      }]);
+
+      if (error) return showToast('Error al guardar configuración');
+      showToast('💖 Configuración y correos sincronizados en la nube');
+      loadFromCloud();
+    }
+
+    document.getElementById('saveConfigBtn').addEventListener('click', saveConfigToCloud);
+    document.getElementById('linkEmailsBtn').addEventListener('click', saveConfigToCloud);
+
+    document.getElementById('inspireNoteBtn').addEventListener('click', () => {
+      const ideas = [
+        `Hoy agradezco al universo por caminar de tu mano, ${state.config.nickname}. Eres mi lugar seguro ✨💖`,
+        `Cada estrella de esta galaxia guarda un motivo por el cual te amo más que ayer 🌌`,
+        `No importa cuánto pase el tiempo, siempre volvería a elegirte a ti 💖`
+      ];
+      document.getElementById('noteInput').value = ideas[Math.floor(Math.random() * ideas.length)];
+    });
+
+    document.getElementById('beautifyNoteBtn').addEventListener('click', () => {
+      const el = document.getElementById('noteInput');
+      if (el.value.trim()) el.value = `✨ ${el.value.trim()} — Siempre en mi corazón 💖`;
+    });
+
+    document.getElementById('draftLetterBtn').addEventListener('click', () => {
+      document.getElementById('letterTitle').value = `Para ${state.config.nickname}, con todo mi alma`;
+      document.getElementById('letterInput').value = `Amor mío:\n\nQuería dejar estas palabras guardadas en nuestra galaxia para que nunca olvides lo importante que eres para mí. Cada día a tu lado es un regalo que atesoro con toda mi vida.\n\nTe amo hoy y siempre.`;
+    });
+
+    document.getElementById('beautifyLetterBtn').addEventListener('click', () => {
+      const el = document.getElementById('letterInput');
+      if (el.value.trim()) el.value = `💖✨\n${el.value.trim()}\n\nEternamente tuyo/a 🌌`;
+    });
+
+    document.getElementById('openModalBtn').onclick = () => document.getElementById('spaceModal').classList.add('active');
+    document.getElementById('closeModalBtn').onclick = () => document.getElementById('spaceModal').classList.remove('active');
+
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.onclick = () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById(`tab-${btn.dataset.tab}`).classList.add('active');
+      };
+    });
+
+    window.openLetter = id => {
+      const l = state.letters.find(x => x.id === id);
+      if (!l) return;
+      document.getElementById('readLetterTitle').textContent = `💌 ${l.titulo}`;
+      document.getElementById('readLetterBody').textContent = l.contenido;
+      document.getElementById('letterWriteView').style.display = 'none';
+      document.getElementById('letterReadView').style.display = 'flex';
+    };
+    document.getElementById('backToLettersBtn').onclick = () => {
+      document.getElementById('letterReadView').style.display = 'none';
+      document.getElementById('letterWriteView').style.display = 'flex';
+    };
+
+    window.openHD = (url, caption) => {
+      document.getElementById('hdImage').src = url;
+      document.getElementById('hdCaption').textContent = caption || 'Nuestro Recuerdo';
+      document.getElementById('hdViewer').classList.add('active');
+    };
+    document.getElementById('closeHdBtn').onclick = () => document.getElementById('hdViewer').classList.remove('active');
+
+    document.getElementById('notifyBtn').onclick = async () => {
+      if (!('Notification' in window)) return showToast('Tu navegador no soporta avisos');
+      const perm = await Notification.requestPermission();
+      showToast(perm === 'granted' ? '🔔 Avisos especiales activados' : 'Permiso denegado');
+    };
+
+    let audioCtx = null, isPlaying = false, musicTimer = null;
+    document.getElementById('musicBtn').onclick = () => {
+      if (isPlaying) {
+        clearInterval(musicTimer);
+        isPlaying = false;
+        showToast('🔇 Música pausada');
+        return;
+      }
+      audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+      const notes = [261.63, 329.63, 392.00, 523.25, 493.88, 392.00, 329.63, 293.66];
+      let step = 0;
+      isPlaying = true;
+      showToast('🎵 Melodía romántica activada');
+      musicTimer = setInterval(() => {
         const osc = audioCtx.createOscillator();
         const gain = audioCtx.createGain();
         osc.type = 'sine';
-        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
-        gain.gain.setValueAtTime(0.07, audioCtx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.6);
-        osc.connect(gain);
-        gain.connect(audioCtx.destination);
-        osc.start();
-        osc.stop(audioCtx.currentTime + 0.6);
-      } catch (e) {}
-    }
+        osc.frequency.value = notes[step % notes.length];
+        gain.gain.setValueAtTime(0.06, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 1.1);
+        osc.connect(gain); gain.connect(audioCtx.destination);
+        osc.start(); osc.stop(audioCtx.currentTime + 1.1);
+        step++;
+      }, 650);
+    };
 
-    function activarMusica() {
-      if (reproductor.paused) {
-        reproductor.volume = 0.88;
-        reproductor.play().catch(() => {});
-      }
-    }
-
-    window.addEventListener('load', activarMusica);
-    document.addEventListener('pointerdown', activarMusica);
-
-    function obtenerSaludosPersonalizados() {
-      const apodo = (configPareja.apodoCarinoso || '').trim();
-      const base = [
-        "Amor de mi vida,", "Mi cielo,", "Corazón hermoso,", "Mi estrella favorita,",
-        "Dueña de mi universo,", "Mi tesoro,", "Mi luz,", "Mi alma gemela,",
-        "Mi alegría,", "Mi pedacito de cielo,", "Mi persona favorita,", "Mi dulce amor,"
-      ];
-      if (apodo) return [`${apodo},`, `Mi ${apodo},`, `Querido ${apodo},`, ...base];
-      return base;
-    }
-
-    const parte2_motivo = [
-      "desde el primer instante en que comenzamos comprobé que",
-      "después de todo nuestro camino juntos siento que",
-      "en cada instante contigo quiero recordarte que",
-      "cada vez que miro las estrellas descubro que",
-      "no importa cuánto pase el tiempo porque",
-      "desde que llegaste a mi vida entendí que",
-      "si pudiera pedir un deseo cada noche pediría que",
-      "cuando mi corazón late con fuerza es porque",
-      "en medio de millones de personas en el mundo",
-      "cada amanecer tiene más sentido sabiendo que"
-    ];
-
-    const parte3_sentimiento = [
-      "tu sonrisa es la luz que ilumina hasta mi rincón más oscuro",
-      "eres el regalo más valioso que el destino puso en mi camino",
-      "a tu lado descubrí que el infinito se queda corto para lo que siento",
-      "mi lugar seguro y mi paz siempre estarán donde tú estés",
-      "ninguna estrella de esta galaxia brilla tanto como tus ojos",
-      "contigo cada segundo normal se transforma en mi recuerdo favorito",
-      "eres la razón por la que mi mundo gira lleno de ilusión",
-      "mi corazón te elige hoy, mañana y en cada universo posible",
-      "tu ternura hace que todo a mi alrededor sea más bonito",
-      "caminar de tu mano es la mejor aventura que me ha tocado vivir"
-    ];
-
-    function obtenerPromesasPersonalizadas() {
-      const emoji = configPareja.emojiPareja || '💖';
-      const apodo = (configPareja.apodoCarinoso || 'mi amor').trim();
-      return [
-        `hoy y por toda la eternidad ✨${emoji}`,
-        `${apodo} hermoso ${emoji}❤️`,
-        `más allá de donde termine el universo 🌌`,
-        `con cada latido de mi corazón 💓✨`,
-        `por el resto de nuestros días 🚀💕`,
-        `sin importar lo que pase 🌟🥰`,
-        `siempre cuidando tu sonrisa 🌸${emoji}`,
-        `en esta y en todas las vidas posibles 🪐❤️`
-      ];
-    }
-
-    const historialLeidas = new Set(JSON.parse(localStorage.getItem('galaxia_frases_vistas_v2') || '[]'));
-
-    function guardarHistorial(clave) {
-      historialLeidas.add(clave);
-      if (historialLeidas.size > 5000) {
-        const arr = Array.from(historialLeidas).slice(-2500);
-        historialLeidas.clear();
-        arr.forEach(item => historialLeidas.add(item));
-      }
-      try { localStorage.setItem('galaxia_frases_vistas_v2', JSON.stringify(Array.from(historialLeidas))); } catch (e) {}
-    }
-
-    function generarFraseUnicaGarantizada() {
-      const saludos = obtenerSaludosPersonalizados();
-      const promesas = obtenerPromesasPersonalizadas();
-      for (let intento = 0; intento < 40; intento++) {
-        const i1 = Math.floor(Math.random() * saludos.length);
-        const i2 = Math.floor(Math.random() * parte2_motivo.length);
-        const i3 = Math.floor(Math.random() * parte3_sentimiento.length);
-        const i4 = Math.floor(Math.random() * promesas.length);
-        const clave = `${i1}-${i2}-${i3}-${i4}`;
-        if (!historialLeidas.has(clave) || intento === 39) {
-          guardarHistorial(clave);
-          return `${saludos[i1]} ${parte2_motivo[i2]} ${parte3_sentimiento[i3]}, ${promesas[i4]}`;
-        }
-      }
-    }
-
-    function generarFraseCortaEstrella() {
-      const emoji = configPareja.emojiPareja || '💖';
-      const apodo = (configPareja.apodoCarinoso || 'Mi vida').trim();
-      const sujetosCortos = [apodo, "Amor mío", "Mi vida", "Mi cielo", "Mi estrella", "Mi todo", "Corazón", "Nuestra Historia"];
-      const verbosCortos = [`te amo infinito ${emoji}`, "eres mi universo ✨", "me encantas 💖", "eres preciosa 🌟", `siempre juntos ${emoji}`, "eres mi paz 💫", "te adoro 💕", "mi lugar favorito 🌌"];
-      return `${sujetosCortos[Math.floor(Math.random() * sujetosCortos.length)]}, ${verbosCortos[Math.floor(Math.random() * verbosCortos.length)]}`;
-    }
-
-    const etiquetaDia = document.getElementById('etiquetaDia');
-    const frasePrincipal = document.getElementById('frasePrincipal');
-    const claveHoy = new Date().toISOString().slice(0, 10);
-    const fechaHoy = new Date().toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' });
-
-    function actualizarEtiquetaDiaria() {
-      const emoji = configPareja.emojiPareja || '💖';
-      const apodo = (configPareja.apodoCarinoso || 'Nosotros').trim();
-      etiquetaDia.textContent = `✨ Frase del Día para ${apodo} ${emoji} (${fechaHoy})`;
-    }
-    actualizarEtiquetaDiaria();
-
-    function obtenerFraseDelDia() {
-      const claveStorageDia = `galaxia_frase_diaria_${claveHoy}`;
-      try {
-        const guardada = localStorage.getItem(claveStorageDia);
-        if (guardada) return guardada;
-      } catch (e) {}
-      const nuevaDiaria = generarFraseUnicaGarantizada();
-      try { localStorage.setItem(claveStorageDia, nuevaDiaria); } catch (e) {}
-      return nuevaDiaria;
-    }
-
-    let recuerdosDiario = [];
-    let objetosDiario3D = [];
-    let fotoTemporalAltaCalidad = null;
-    let factorCrecimientoUniverso = 1.0;
-    let factorCrecimientoCorazon = 1.0;
-
-    const DB_NOMBRE = 'GalaxiaInfinitaAlbumHD_DB';
-    const DB_STORE = 'recuerdos_hd';
-
-    function abrirBaseDatosHD() {
-      return new Promise((resolve, reject) => {
-        if (!window.indexedDB) { reject(new Error('IndexedDB no soportado')); return; }
-        const req = indexedDB.open(DB_NOMBRE, 1);
-        req.onupgradeneeded = (e) => {
-          const db = e.target.result;
-          if (!db.objectStoreNames.contains(DB_STORE)) db.createObjectStore(DB_STORE, { keyPath: 'id' });
-        };
-        req.onsuccess = (e) => resolve(e.target.result);
-        req.onerror = (e) => reject(e.target.error);
-      });
-    }
-
-    async function cargarRecuerdosDesdeDB() {
-      try {
-        const db = await abrirBaseDatosHD();
-        const lista = await new Promise((resolve, reject) => {
-          const tx = db.transaction(DB_STORE, 'readonly');
-          const req = tx.objectStore(DB_STORE).getAll();
-          req.onsuccess = () => resolve(req.result || []);
-          req.onerror = () => reject(req.error);
-        });
-        lista.sort((a, b) => (a.orden || a.id) - (b.orden || b.id));
-        return lista;
-      } catch (e) {
-        try {
-          const fallback = JSON.parse(localStorage.getItem(CLAVE_DIARIO) || '[]');
-          return Array.isArray(fallback) ? fallback : [];
-        } catch (err) { return []; }
-      }
-    }
-
-    async function guardarUnRecuerdoEnDB(recuerdo) {
-      try {
-        const db = await abrirBaseDatosHD();
-        await new Promise((resolve, reject) => {
-          const tx = db.transaction(DB_STORE, 'readwrite');
-          tx.objectStore(DB_STORE).put(recuerdo);
-          tx.oncomplete = () => resolve(true);
-          tx.onerror = () => reject(tx.error);
-        });
-        return true;
-      } catch (e) {
-        try { localStorage.setItem(CLAVE_DIARIO, JSON.stringify(recuerdosDiario)); return true; } catch (err) { return false; }
-      }
-    }
-
-    async function borrarUnRecuerdoDeDB(id) {
-      try {
-        const db = await abrirBaseDatosHD();
-        await new Promise((resolve, reject) => {
-          const tx = db.transaction(DB_STORE, 'readwrite');
-          tx.objectStore(DB_STORE).delete(id);
-          tx.oncomplete = () => resolve(true);
-          tx.onerror = () => reject(tx.error);
-        });
-      } catch (e) {}
-      try { localStorage.setItem(CLAVE_DIARIO, JSON.stringify(recuerdosDiario)); } catch (e) {}
-    }
-
-    function obtenerCanalPareja() {
-      const limpios = Array.from(new Set((configPareja.correos || []).map(c => c.trim().toLowerCase()).filter(c => c.includes('@')))).sort();
-      return limpios.length === 0 ? null : 'galaxia_pareja_sync_' + limpios.join('__');
-    }
-
-    function sincronizarConParejaLocal() {
-      const canal = obtenerCanalPareja();
-      if (!canal) return;
-      try {
-        localStorage.setItem(canal, JSON.stringify({ ...configPareja, actualizadoEn: Date.now() }));
-      } catch (e) {}
-    }
-
-    window.addEventListener('storage', async (ev) => {
-      const canal = obtenerCanalPareja();
-      if (canal && ev.key === canal && ev.newValue) {
-        try {
-          const data = JSON.parse(ev.newValue);
-          if (data.fechaInicioISO) {
-            configPareja = { ...configPareja, ...data };
-            localStorage.setItem(CLAVE_CONFIG_PAREJA, JSON.stringify(configPareja));
-            fechaInicioNovios = parsearFechaInicio(configPareja.fechaInicioISO);
-            actualizarContadorJuntos();
-            actualizarEtiquetaDiaria();
-            regenerarTarjetasOrbita();
-          }
-          recuerdosDiario = await cargarRecuerdosDesdeDB();
-          reconstruirObjetosDiario3D();
-          renderizarListaDiario();
-          renderizarAlbumPolaroid();
-        } catch (e) {}
-      }
-    });
-
-    function actualizarEscalaGalaxiaYCorazon() {
-      const n = recuerdosDiario.length;
-      factorCrecimientoCorazon = 1.0 + Math.min(2.8, n * 0.09);
-      factorCrecimientoUniverso = 1.0 + Math.min(2.4, n * 0.055);
-    }
-
-    function crearTexturaPolaroidRecuerdo(recuerdo, callback) {
-      const c = document.createElement('canvas');
-      c.width = 512;
-      c.height = 592;
-      const g = c.getContext('2d');
-      g.fillStyle = 'rgba(255, 252, 254, 0.98)';
-      g.beginPath();
-      g.roundRect(12, 12, 488, 568, 36);
-      g.fill();
-      g.strokeStyle = '#ff7eb3';
-      g.lineWidth = 8;
-      g.stroke();
-
-      const img = new Image();
-      img.onload = () => {
-        const lado = Math.min(img.width, img.height);
-        const sx = (img.width - lado) / 2;
-        const sy = (img.height - lado) / 2;
-        g.save();
-        g.beginPath();
-        g.roundRect(36, 36, 440, 424, 24);
-        g.clip();
-        g.drawImage(img, sx, sy, lado, lado, 36, 36, 440, 424);
-        g.restore();
-
-        g.fillStyle = '#3a1530';
-        g.font = 'bold 30px Segoe UI, sans-serif';
-        g.textAlign = 'center';
-        g.textBaseline = 'middle';
-        g.fillText((recuerdo.texto || `Recuerdo eterno ${configPareja.emojiPareja || '💖'}`).slice(0, 26), 256, 522);
-        callback(c);
-      };
-      img.src = recuerdo.fotoBase64;
-    }
-
-    function reconstruirObjetosDiario3D() {
-      actualizarEscalaGalaxiaYCorazon();
-      objetosDiario3D = recuerdosDiario.map((rec, idx) => {
-        const anillo = Math.floor(idx / 10);
-        const obj = {
-          id: rec.id,
-          texto: rec.texto || '',
-          fotoBase64: rec.fotoBase64 || null,
-          fecha: rec.fecha || '',
-          r: (240 + anillo * 125 + ((idx * 41) % 70)) * factorCrecimientoUniverso,
-          ang: ((idx * 2.39996) % (Math.PI * 2)),
-          velAng: 0.0012 + (anillo * 0.00018),
-          y: (-18 - (idx % 6) * 20) * (1 + (factorCrecimientoUniverso - 1) * 0.45),
-          faseEstrella: (idx * 1.37) % (Math.PI * 2),
-          polaroidCanvas: null
-        };
-        if (rec.fotoBase64) {
-          crearTexturaPolaroidRecuerdo(rec, (canvasPolaroid) => { obj.polaroidCanvas = canvasPolaroid; });
-        }
-        return obj;
-      });
-    }
-
-    function guardarConfigParejaEnStorage(sincronizar = true) {
-      try { localStorage.setItem(CLAVE_CONFIG_PAREJA, JSON.stringify(configPareja)); } catch (e) {}
-      fechaInicioNovios = parsearFechaInicio(configPareja.fechaInicioISO);
-      actualizarContadorJuntos();
-      actualizarEtiquetaDiaria();
-      regenerarTarjetasOrbita();
-      if (sincronizar) sincronizarConParejaLocal();
-    }
-
-    function procesarImagenAltaCalidad(archivo, maxTam = 1600, calidad = 0.94) {
-      return new Promise((resolve, reject) => {
-        const lector = new FileReader();
-        lector.onload = (ev) => {
-          const img = new Image();
-          img.onload = () => {
-            let w = img.width, h = img.height;
-            if (w <= maxTam && h <= maxTam && archivo.size < 2.2 * 1024 * 1024) { resolve(ev.target.result); return; }
-            if (w > h) { if (w > maxTam) { h = Math.round(h * (maxTam / w)); w = maxTam; } }
-            else { if (h > maxTam) { w = Math.round(w * (maxTam / h)); h = maxTam; } }
-            const c = document.createElement('canvas');
-            c.width = w; c.height = h;
-            const g = c.getContext('2d');
-            g.imageSmoothingEnabled = true;
-            g.imageSmoothingQuality = 'high';
-            g.drawImage(img, 0, 0, w, h);
-            resolve(c.toDataURL('image/jpeg', calidad));
-          };
-          img.onerror = reject;
-          img.src = ev.target.result;
-        };
-        lector.onerror = reject;
-        lector.readAsDataURL(archivo);
-      });
-    }
-
-    (async function iniciarCargaRecuerdos() {
-      recuerdosDiario = await cargarRecuerdosDesdeDB();
-      reconstruirObjetosDiario3D();
-    })();
-
-    let bloqueadoCambio = false;
-    function mostrarNuevaFraseEnCaja(textoPersonalizado, esInicialDiaria = false) {
-      if (bloqueadoCambio && !textoPersonalizado && !esInicialDiaria) return;
-      bloqueadoCambio = true;
-      setTimeout(() => { bloqueadoCambio = false; }, 280);
-
-      frasePrincipal.style.opacity = 0;
-      setTimeout(() => {
-        if (esInicialDiaria) {
-          frasePrincipal.textContent = obtenerFraseDelDia();
-        } else if (textoPersonalizado) {
-          frasePrincipal.textContent = textoPersonalizado;
-        } else if (recuerdosDiario.length > 0 && Math.random() > 0.65) {
-          const recAleatorio = recuerdosDiario[Math.floor(Math.random() * recuerdosDiario.length)];
-          frasePrincipal.textContent = recAleatorio.texto
-            ? `📖 Recuerdo eterno: "${recAleatorio.texto}" ✨💖`
-            : `📷 Recuerdo guardado en nuestra galaxia (${recAleatorio.fecha}) ✨${configPareja.emojiPareja || '💖'}`;
-        } else {
-          frasePrincipal.textContent = generarFraseUnicaGarantizada();
-        }
-        frasePrincipal.style.opacity = 1;
-      }, 160);
-    }
-
-    mostrarNuevaFraseEnCaja(null, true);
-
-    const canvas = document.getElementById('universo');
+    const canvas = document.getElementById('galaxy');
     const ctx = canvas.getContext('2d');
-    let W, H, DPR;
+    let w, h, angle = 0;
 
-    function redimensionar() {
-      DPR = Math.min(window.devicePixelRatio || 1, 2.5);
-      W = window.innerWidth;
-      H = window.innerHeight;
-      canvas.width = Math.floor(W * DPR);
-      canvas.height = Math.floor(H * DPR);
-      ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
-      ctx.imageSmoothingEnabled = true;
-      ctx.imageSmoothingQuality = 'high';
+    function resize() {
+      w = canvas.width = window.innerWidth;
+      h = canvas.height = window.innerHeight;
     }
-    window.addEventListener('resize', redimensionar);
-    redimensionar();
+    window.addEventListener('resize', resize);
+    resize();
 
-    let rotY = 0, velRotY = 0.0022, tiltX = 0.44, velTiltX = 0, zoom = 0.34;
-    const ZOOM_MIN = 0.14, ZOOM_MAX = 12.0;
-    let punteroX = null, punteroY = null, punteroActivo = false;
-    let arrastrando = false, ultimoX = 0, ultimoY = 0, inicioToqueX = 0, inicioToqueY = 0;
-    let distPellizcoInicial = null, ultimoTapTiempo = 0;
-    let posCorazon2D = { x: 0, y: 0, r: 75 };
-    let tarjetasProyectadas = [], frasesProyectadas = [], recuerdosProyectados = [];
-    const particulasSupernova = [], estelaPuntero = [];
-    let pulsoCorazonExtra = 0;
+    const stars = Array.from({ length: 240 }, () => ({
+      x: (Math.random() - 0.5) * 1600,
+      y: (Math.random() - 0.5) * 1600,
+      z: Math.random() * 1000,
+      c: Math.random() > 0.5 ? '#ff6eb4' : '#9d6bff'
+    }));
 
-    const tarjetaModal = document.getElementById('tarjetaModal');
-    const modalIcono = document.getElementById('modalIcono');
-    const modalFoto = document.getElementById('modalFoto');
-    const modalTitulo = document.getElementById('modalTitulo');
-    const modalTexto = document.getElementById('modalTexto');
-    const modalFecha = document.getElementById('modalFecha');
+    function draw() {
+      ctx.fillStyle = 'rgba(5, 3, 13, 0.28)';
+      ctx.fillRect(0, 0, w, h);
+      angle += 0.004;
 
-    tarjetaModal.addEventListener('click', (e) => { e.stopPropagation(); tarjetaModal.classList.remove('visible'); });
+      const cx = w / 2, cy = h * 0.42;
 
-    function mostrarTarjeta(icono, titulo, texto, fotoBase64 = null, fecha = '') {
-      modalIcono.textContent = icono;
-      modalTitulo.textContent = titulo;
-      modalTexto.textContent = texto;
-      modalFecha.textContent = fecha ? `Guardado en la galaxia: ${fecha}` : '';
-      if (fotoBase64) {
-        modalFoto.src = fotoBase64;
-        modalFoto.style.display = 'block';
-        modalIcono.style.display = 'none';
-      } else {
-        modalFoto.style.display = 'none';
-        modalIcono.style.display = 'block';
-      }
-      tarjetaModal.classList.add('visible');
-    }
-
-    function lanzarSupernova(x, y, cantidad = 28) {
-      const colores = ['#ff2a6d', '#ff7eb3', '#ffffff', '#ffd1e8', '#a2d2ff'];
-      for (let i = 0; i < cantidad; i++) {
-        const ang = (Math.PI * 2 * i) / cantidad + (Math.random() - 0.5) * 0.3;
-        const vel = 2.0 + Math.random() * 4.8;
-        particulasSupernova.push({
-          x, y, vx: Math.cos(ang) * vel, vy: Math.sin(ang) * vel,
-          size: 2 + Math.random() * 2.6,
-          color: colores[Math.floor(Math.random() * colores.length)],
-          vida: 1.0, esCorazon: Math.random() > 0.55
-        });
-      }
-    }
-
-    function manejarToqueRapido(x, y) {
-      if (tarjetaModal.classList.contains('visible')) { tarjetaModal.classList.remove('visible'); return; }
-      if (Math.hypot(x - posCorazon2D.x, y - posCorazon2D.y) <= posCorazon2D.r) {
-        pulsoCorazonExtra = 0.35; tocarDestelloMusical(true); lanzarSupernova(posCorazon2D.x, posCorazon2D.y, 44); mostrarNuevaFraseEnCaja(); return;
-      }
-      for (const recP of recuerdosProyectados) {
-        const hitDist = recP.esFoto ? recP.lado * 0.65 : Math.max(48, recP.anchoTexto * 0.55);
-        if (Math.abs(x - recP.sx) <= hitDist && Math.abs(y - recP.sy) <= 32) {
-          tocarDestelloMusical(true); lanzarSupernova(recP.sx, recP.sy, 26);
-          mostrarTarjeta(recP.esFoto ? '📷💖' : '📖✨', recP.esFoto ? 'Recuerdo Fotográfico Eterno' : 'Frase de Nuestro Diario', recP.texto || 'Un instante eterno guardado en nuestra galaxia ✨', recP.fotoBase64, recP.fecha);
-          return;
+      stars.forEach(s => {
+        s.z -= 1.4;
+        if (s.z <= 1) s.z = 1000;
+        const k = (320 / s.z) * state.zoom;
+        const px = cx + s.x * k;
+        const py = cy + s.y * k;
+        if (px >= 0 && px <= w && py >= 0 && py <= h) {
+          ctx.fillStyle = s.c;
+          ctx.beginPath();
+          ctx.arc(px, py, Math.max(0.8, 2.2 * k), 0, Math.PI * 2);
+          ctx.fill();
         }
-      }
-      for (const tar of tarjetasProyectadas) {
-        if (Math.hypot(x - tar.sx, y - tar.sy) <= tar.lado * 0.65) {
-          tocarDestelloMusical(true); mostrarTarjeta(tar.icono, tar.titulo, generarFraseUnicaGarantizada()); return;
-        }
-      }
-      for (const fr of frasesProyectadas) {
-        if (Math.abs(x - fr.sx) < 85 && Math.abs(y - fr.sy) < 22) {
-          tocarDestelloMusical(false); lanzarSupernova(fr.sx, fr.sy, 20); mostrarNuevaFraseEnCaja(fr.texto); return;
-        }
-      }
-      tocarDestelloMusical(false); lanzarSupernova(x, y, 18); mostrarNuevaFraseEnCaja();
-    }
-
-    document.getElementById('btnZoomIn').addEventListener('click', (e) => { e.stopPropagation(); zoom = Math.min(ZOOM_MAX, zoom * 1.35); });
-    document.getElementById('btnZoomOut').addEventListener('click', (e) => { e.stopPropagation(); zoom = Math.max(ZOOM_MIN, zoom / 1.35); });
-
-    canvas.addEventListener('mousedown', (e) => {
-      arrastrando = true; punteroActivo = true;
-      punteroX = ultimoX = inicioToqueX = e.clientX; punteroY = ultimoY = inicioToqueY = e.clientY;
-      activarMusica();
-    });
-
-    window.addEventListener('mousemove', (e) => {
-      punteroX = e.clientX; punteroY = e.clientY; punteroActivo = true;
-      estelaPuntero.push({ x: e.clientX, y: e.clientY, vida: 1.0, r: 2.3 });
-      if (!arrastrando) return;
-      velRotY = (e.clientX - ultimoX) * 0.0055;
-      velTiltX = (e.clientY - ultimoY) * 0.0045;
-      rotY += velRotY;
-      tiltX = Math.max(-0.25, Math.min(1.25, tiltX + velTiltX));
-      ultimoX = e.clientX; ultimoY = e.clientY;
-    });
-
-    window.addEventListener('mouseup', (e) => {
-      if (arrastrando && Math.hypot(e.clientX - inicioToqueX, e.clientY - inicioToqueY) < 9) {
-        const ahora = Date.now();
-        if (ahora - ultimoTapTiempo < 300) { zoom = zoom < 1.8 ? 2.6 : 0.34; tocarDestelloMusical(true); lanzarSupernova(e.clientX, e.clientY, 42); }
-        else manejarToqueRapido(e.clientX, e.clientY);
-        ultimoTapTiempo = ahora;
-      }
-      arrastrando = false;
-    });
-
-    canvas.addEventListener('wheel', (e) => {
-      e.preventDefault();
-      zoom = Math.max(ZOOM_MIN, Math.min(ZOOM_MAX, zoom * (e.deltaY < 0 ? 1.12 : 0.89)));
-    }, { passive: false });
-
-    canvas.addEventListener('touchstart', (e) => {
-      activarMusica();
-      if (e.touches.length === 1) {
-        arrastrando = true; punteroActivo = true;
-        punteroX = ultimoX = inicioToqueX = e.touches[0].clientX; punteroY = ultimoY = inicioToqueY = e.touches[0].clientY;
-      } else if (e.touches.length === 2) {
-        arrastrando = false;
-        distPellizcoInicial = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
-      }
-    }, { passive: true });
-
-    canvas.addEventListener('touchmove', (e) => {
-      if (e.touches.length === 1 && arrastrando) {
-        const tx = e.touches[0].clientX, ty = e.touches[0].clientY;
-        punteroX = tx; punteroY = ty;
-        estelaPuntero.push({ x: tx, y: ty, vida: 1.0, r: 2.8 });
-        velRotY = (tx - ultimoX) * 0.0065; velTiltX = (ty - ultimoY) * 0.005;
-        rotY += velRotY; tiltX = Math.max(-0.25, Math.min(1.25, tiltX + velTiltX));
-        ultimoX = tx; ultimoY = ty;
-      } else if (e.touches.length === 2 && distPellizcoInicial) {
-        const nuevaDist = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
-        zoom = Math.max(ZOOM_MIN, Math.min(ZOOM_MAX, zoom * (nuevaDist / distPellizcoInicial)));
-        distPellizcoInicial = nuevaDist;
-      }
-    }, { passive: true });
-
-    canvas.addEventListener('touchend', (e) => {
-      punteroActivo = false;
-      if (arrastrando && e.changedTouches.length > 0) {
-        const t = e.changedTouches[0];
-        if (Math.hypot(t.clientX - inicioToqueX, t.clientY - inicioToqueY) < 11) {
-          const ahora = Date.now();
-          if (ahora - ultimoTapTiempo < 320) { zoom = zoom < 1.8 ? 2.6 : 0.34; tocarDestelloMusical(true); lanzarSupernova(t.clientX, t.clientY, 42); }
-          else manejarToqueRapido(t.clientX, t.clientY);
-          ultimoTapTiempo = ahora;
-        }
-      }
-      arrastrando = false; distPellizcoInicial = null;
-    });
-
-    const overlayDiario = document.getElementById('overlayDiario');
-    const btnAbrirDiario = document.getElementById('btnAbrirDiario');
-    const btnCerrarDiario = document.getElementById('btnCerrarDiario');
-    const inputFraseDiario = document.getElementById('inputFraseDiario');
-    const inputFotoDiario = document.getElementById('inputFotoDiario');
-    const previewFotoWrap = document.getElementById('previewFotoWrap');
-    const previewFotoImg = document.getElementById('previewFotoImg');
-    const btnQuitarFoto = document.getElementById('btnQuitarFoto');
-    const btnGuardarRecuerdo = document.getElementById('btnGuardarRecuerdo');
-    const avisoDiario = document.getElementById('avisoDiario');
-    const listaRecuerdosEl = document.getElementById('listaRecuerdos');
-    const contadorRecuerdosEl = document.getElementById('contadorRecuerdos');
-    const albumGridEl = document.getElementById('albumGrid');
-
-    const btnIaGenerarNota = document.getElementById('btnIaGenerarNota');
-    const btnIaMejorarNota = document.getElementById('btnIaMejorarNota');
-
-    const vistaListaCartas = document.getElementById('vistaListaCartas');
-    const pergaminoLector = document.getElementById('pergaminoLector');
-    const btnVolverCartas = document.getElementById('btnVolverCartas');
-    const pergaminoTitulo = document.getElementById('pergaminoTitulo');
-    const pergaminoFecha = document.getElementById('pergaminoFecha');
-    const pergaminoCuerpo = document.getElementById('pergaminoCuerpo');
-    const pergaminoFirma = document.getElementById('pergaminoFirma');
-    const inputTituloCarta = document.getElementById('inputTituloCarta');
-    const inputCuerpoCarta = document.getElementById('inputCuerpoCarta');
-    const btnIaGenerarCarta = document.getElementById('btnIaGenerarCarta');
-    const btnIaMejorarCarta = document.getElementById('btnIaMejorarCarta');
-    const btnGuardarCarta = document.getElementById('btnGuardarCarta');
-    const avisoCartas = document.getElementById('avisoCartas');
-    const listaCartasEl = document.getElementById('listaCartas');
-    const contadorCartasEl = document.getElementById('contadorCartas');
-
-    const inputTituloPareja = document.getElementById('inputTituloPareja');
-    const inputApodoPareja = document.getElementById('inputApodoPareja');
-    const inputEmojiPareja = document.getElementById('inputEmojiPareja');
-    const inputFechaInicio = document.getElementById('inputFechaInicio');
-    const inputFechaCumple = document.getElementById('inputFechaCumple');
-    const btnGuardarFecha = document.getElementById('btnGuardarFecha');
-    const btnActivarNotificaciones = document.getElementById('btnActivarNotificaciones');
-    const inputNuevoCorreo = document.getElementById('inputNuevoCorreo');
-    const btnAgregarCorreo = document.getElementById('btnAgregarCorreo');
-    const listaCorreosVinculados = document.getElementById('listaCorreosVinculados');
-    const avisoPareja = document.getElementById('avisoPareja');
-
-    const GEMINI_API_KEY = "";
-
-    async function llamarGeminiAsistenteDiario(promptTexto, instruccionSistema) {
-      if (GEMINI_API_KEY) {
-        try {
-          const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${GEMINI_API_KEY}`;
-          const respuesta = await fetch(url, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-              contents: [{ parts: [{ text: promptTexto }] }],
-              systemInstruction: { parts: [{ text: instruccionSistema }] }
-            })
-          });
-          if (respuesta.ok) {
-            const data = await respuesta.json();
-            const textoIA = data?.candidates?.[0]?.content?.parts?.[0]?.text?.trim();
-            if (textoIA) return textoIA;
-          }
-        } catch (e) {}
-      }
-
-      const apodo = configPareja.apodoCarinoso || 'mi amor';
-      const emoji = configPareja.emojiPareja || '💖';
-      if (instruccionSistema.toLowerCase().includes('carta')) {
-        return `${apodo},\n\nHoy quise detener un instante el tiempo de nuestra galaxia para escribirte estas líneas desde lo más profundo de mi corazón. Desde que comenzamos nuestro camino juntos, cada día contigo se ha convertido en una estrella que ilumina mi vida.\n\nGracias por tu ternura, por ser mi lugar seguro y por caminar de mi mano en cada aventura. Sin importar cuántas vueltas dé el universo, siempre volvería a elegirte a ti.\n\nCon todo mi amor, hoy y siempre ✨${emoji}`;
-      }
-      const ideasNotas = [
-        `${apodo}, eres la estrella más brillante de mi universo y mi lugar favorito en todo el cosmos ✨${emoji}`,
-        `Cada momento a tu lado convierte un día cualquiera en mi recuerdo favorito para toda la eternidad 🌌💖`,
-        `Desde que llegaste a mi vida, mi corazón encontró su órbita perfecta junto a ti ${emoji}✨`,
-        `Prometo seguir cuidando tu sonrisa y construyendo juntos una galaxia infinita de recuerdos 🌟❤️`
-      ];
-      return ideasNotas[Math.floor(Math.random() * ideasNotas.length)];
-    }
-
-    btnIaGenerarNota.addEventListener('click', async () => {
-      btnIaGenerarNota.disabled = true; btnIaMejorarNota.disabled = true;
-      avisoDiario.style.color = '#e0aaff';
-      avisoDiario.textContent = '✨ La IA está escribiendo un pensamiento especial...';
-      inputFraseDiario.value = await llamarGeminiAsistenteDiario(
-        `Escribe un pensamiento romántico corto para "${configPareja.tituloHistoria || 'Nuestra Historia'}" dedicado a "${configPareja.apodoCarinoso || 'mi amor'}".`,
-        "Responde únicamente con la nota corta en español sin comillas."
-      );
-      avisoDiario.style.color = '#98f5e1';
-      avisoDiario.textContent = '✨ Nota sugerida por IA lista.';
-      btnIaGenerarNota.disabled = false; btnIaMejorarNota.disabled = false;
-    });
-
-    btnIaMejorarNota.addEventListener('click', async () => {
-      const borrador = inputFraseDiario.value.trim();
-      if (!borrador) { avisoDiario.style.color = '#ffb3c6'; avisoDiario.textContent = 'Escribe primero una idea breve ✨'; return; }
-      btnIaGenerarNota.disabled = true; btnIaMejorarNota.disabled = true;
-      avisoDiario.style.color = '#e0aaff'; avisoDiario.textContent = '🪄 La IA está embelleciendo tus palabras...';
-      inputFraseDiario.value = await llamarGeminiAsistenteDiario(`Embellece esta nota: "${borrador}"`, "Mejora y embellece la nota en español sin comillas.");
-      avisoDiario.style.color = '#98f5e1'; avisoDiario.textContent = '🪄 ¡Nota embellecida con IA!';
-      btnIaGenerarNota.disabled = false; btnIaMejorarNota.disabled = false;
-    });
-
-    let cartasAmor = [];
-    try { cartasAmor = JSON.parse(localStorage.getItem(CLAVE_CARTAS) || '[]'); if (!Array.isArray(cartasAmor)) cartasAmor = []; } catch (e) { cartasAmor = []; }
-
-    function guardarCartasEnStorage() { try { localStorage.setItem(CLAVE_CARTAS, JSON.stringify(cartasAmor)); } catch (e) {} }
-
-    function abrirLecturaCarta(carta) {
-      pergaminoTitulo.textContent = carta.titulo || 'Carta desde el corazón';
-      pergaminoFecha.textContent = `Escrita el ${carta.fecha || ''}`;
-      pergaminoCuerpo.textContent = carta.cuerpo || '';
-      pergaminoFirma.textContent = `Con amor infinito, ${configPareja.tituloHistoria || 'Nuestra Historia'} ${configPareja.emojiPareja || '💖'}`;
-      vistaListaCartas.style.display = 'none';
-      pergaminoLector.classList.add('abierta');
-      tocarDestelloMusical(true);
-    }
-
-    btnVolverCartas.addEventListener('click', () => { pergaminoLector.classList.remove('abierta'); vistaListaCartas.style.display = 'flex'; });
-
-    function renderizarListaCartas() {
-      contadorCartasEl.textContent = `${cartasAmor.length} ${cartasAmor.length === 1 ? 'carta' : 'cartas'}`;
-      listaCartasEl.innerHTML = '';
-      if (cartasAmor.length === 0) {
-        listaCartasEl.innerHTML = `<div style="text-align:center;font-size:0.79rem;color:rgba(255,214,231,0.62);padding:12px;">Aún no hay cartas selladas en el buzón. ¡Escriban la primera carta eterna! 💌</div>`;
-        return;
-      }
-      for (let i = cartasAmor.length - 1; i >= 0; i--) {
-        const carta = cartasAmor[i];
-        const card = document.createElement('div');
-        card.className = 'sobre-carta-card';
-        card.innerHTML = `<div class="sobre-carta-izq"><div class="sobre-icono">💌</div><div style="min-width:0;flex:1;"><div class="sobre-titulo">${carta.titulo || 'Carta de Amor'}</div><div class="sobre-extracto">${carta.fecha} • ${(carta.cuerpo || '').replace(/\n/g, ' ')}</div></div></div>`;
-        const btnDel = document.createElement('button');
-        btnDel.className = 'btn-borrar-recuerdo';
-        btnDel.textContent = 'Borrar';
-        btnDel.addEventListener('click', (e) => { e.stopPropagation(); cartasAmor.splice(i, 1); guardarCartasEnStorage(); renderizarListaCartas(); });
-        card.appendChild(btnDel);
-        card.addEventListener('click', () => abrirLecturaCarta(carta));
-        listaCartasEl.appendChild(card);
-      }
-    }
-
-    btnIaGenerarCarta.addEventListener('click', async () => {
-      btnIaGenerarCarta.disabled = true; btnIaMejorarCarta.disabled = true;
-      avisoCartas.style.color = '#e0aaff'; avisoCartas.textContent = '✨ La IA está redactando una carta romántica...';
-      const tema = inputTituloCarta.value.trim();
-      inputCuerpoCarta.value = await llamarGeminiAsistenteDiario(
-        tema ? `Escribe una carta de amor para "${configPareja.apodoCarinoso || 'mi amor'}" sobre "${tema}".` : `Escribe una carta de amor profunda para "${configPareja.apodoCarinoso || 'mi amor'}".`,
-        "Escribe una carta romántica sincera en español de 2 a 3 párrafos."
-      );
-      if (!tema) inputTituloCarta.value = "Para el amor de mi vida bajo las estrellas ✨";
-      avisoCartas.style.color = '#98f5e1'; avisoCartas.textContent = '✨ Carta redactada con IA lista.';
-      btnIaGenerarCarta.disabled = false; btnIaMejorarCarta.disabled = false;
-    });
-
-    btnIaMejorarCarta.addEventListener('click', async () => {
-      const borrador = inputCuerpoCarta.value.trim();
-      if (!borrador) { avisoCartas.style.color = '#ffb3c6'; avisoCartas.textContent = 'Escribe primero algunas líneas en la carta ✨'; return; }
-      btnIaGenerarCarta.disabled = true; btnIaMejorarCarta.disabled = true;
-      avisoCartas.style.color = '#e0aaff'; avisoCartas.textContent = '🪄 La IA está puliendo tu carta...';
-      inputCuerpoCarta.value = await llamarGeminiAsistenteDiario(`Embellece esta carta:\n\n${borrador}`, "Mejora y embellece la carta romántica en español.");
-      avisoCartas.style.color = '#98f5e1'; avisoCartas.textContent = '🪄 ¡Carta embellecida con IA!';
-      btnIaGenerarCarta.disabled = false; btnIaMejorarCarta.disabled = false;
-    });
-
-    btnGuardarCarta.addEventListener('click', () => {
-      const cuerpo = inputCuerpoCarta.value.trim();
-      if (!cuerpo) { avisoCartas.style.color = '#ffb3c6'; avisoCartas.textContent = 'Escribe el contenido de tu carta antes de guardarla 💌'; return; }
-      cartasAmor.push({
-        id: Date.now() + Math.random(),
-        titulo: inputTituloCarta.value.trim() || 'Carta desde el corazón 💖',
-        cuerpo,
-        fecha: new Date().toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' })
       });
-      guardarCartasEnStorage(); renderizarListaCartas();
-      inputTituloCarta.value = ''; inputCuerpoCarta.value = '';
-      avisoCartas.style.color = '#98f5e1'; avisoCartas.textContent = '💌 ¡Carta sellada y guardada en nuestro buzón eterno! ✨';
-      tocarDestelloMusical(true); lanzarSupernova(W / 2, H / 2, 42);
+
+      const extraGrowth = Math.min(1.5, 1 + state.memories.length * 0.03);
+      const scale = Math.min(w, h) * 0.013 * state.zoom * extraGrowth;
+      for (let t = 0; t < Math.PI * 2; t += 0.07) {
+        const hx = 16 * Math.pow(Math.sin(t), 3);
+        const hy = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t));
+        const rotX = hx * Math.cos(angle);
+        ctx.fillStyle = t % 0.14 < 0.07 ? '#ff5ca8' : '#ffd166';
+        ctx.beginPath();
+        ctx.arc(cx + rotX * scale, cy + hy * scale, 2.1, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      requestAnimationFrame(draw);
+    }
+    draw();
+
+    canvas.addEventListener('click', () => {
+      state.phraseIndex++;
+      updatePhraseDisplay();
     });
+    document.getElementById('zoomInBtn').onclick = () => state.zoom = Math.min(2.4, state.zoom + 0.2);
+    document.getElementById('zoomOutBtn').onclick = () => state.zoom = Math.max(0.5, state.zoom - 0.2);
 
-    document.querySelectorAll('.tab-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('activa'));
-        document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('activo'));
-        btn.classList.add('activa');
-        document.getElementById(btn.dataset.tab)?.classList.add('activo');
-        if (btn.dataset.tab === 'panelCartas') { pergaminoLector.classList.remove('abierta'); vistaListaCartas.style.display = 'flex'; renderizarListaCartas(); }
-        if (btn.dataset.tab === 'panelAlbum') renderizarAlbumPolaroid();
-        if (btn.dataset.tab === 'panelPareja') cargarCamposParejaUI();
-      });
-    });
-
-    function renderizarListaDiario() {
-      contadorRecuerdosEl.textContent = `${recuerdosDiario.length} guardados`;
-      listaRecuerdosEl.innerHTML = '';
-      if (recuerdosDiario.length === 0) {
-        listaRecuerdosEl.innerHTML = `<div style="text-align:center;font-size:0.8rem;color:rgba(255,214,231,0.6);padding:14px;">Aún no han escrito recuerdos en su diario. ¡Escriban el primero y vean crecer el corazón y la galaxia! ✨</div>`;
-        return;
-      }
-      for (let i = recuerdosDiario.length - 1; i >= 0; i--) {
-        const rec = recuerdosDiario[i];
-        const item = document.createElement('div');
-        item.className = 'item-recuerdo';
-        if (rec.fotoBase64) { const img = document.createElement('img'); img.src = rec.fotoBase64; item.appendChild(img); }
-        const info = document.createElement('div');
-        info.className = 'item-recuerdo-info';
-        info.innerHTML = `<div class="item-recuerdo-texto">${rec.texto || '📷 Fotografía eterna en órbita'}</div><div class="item-recuerdo-fecha">${rec.fecha}</div>`;
-        item.appendChild(info);
-        const btnDel = document.createElement('button');
-        btnDel.className = 'btn-borrar-recuerdo';
-        btnDel.textContent = 'Borrar';
-        btnDel.addEventListener('click', async () => {
-          const eliminado = recuerdosDiario.splice(i, 1)[0];
-          if (eliminado) await borrarUnRecuerdoDeDB(eliminado.id);
-          reconstruirObjetosDiario3D(); renderizarListaDiario(); renderizarAlbumPolaroid();
-        });
-        item.appendChild(btnDel);
-        listaRecuerdosEl.appendChild(item);
-      }
-    }
-
-    function renderizarAlbumPolaroid() {
-      albumGridEl.innerHTML = '';
-      if (recuerdosDiario.length === 0) {
-        albumGridEl.innerHTML = `<div style="grid-column:1/-1;text-align:center;font-size:0.82rem;color:rgba(255,214,231,0.72);padding:26px 12px;">Tu álbum está listo para estrenarse. Agrega una foto o frase en la pestaña <b>Diario</b> y aparecerá aquí pegada con su frase debajo 🖼️✨</div>`;
-        return;
-      }
-      for (let i = recuerdosDiario.length - 1; i >= 0; i--) {
-        const rec = recuerdosDiario[i];
-        const card = document.createElement('div');
-        card.className = 'polaroid-card';
-        card.innerHTML = `<div class="polaroid-cinta"></div><div class="polaroid-marco-foto">${rec.fotoBase64 ? `<img src="${rec.fotoBase64}" alt="Foto pegada">` : `<div class="polaroid-sin-foto">${configPareja.emojiPareja || '💖'}✨</div>`}</div><div class="polaroid-frase">${rec.texto || 'Momento inolvidable ✨'}</div><div class="polaroid-fecha">${rec.fecha}</div>`;
-        card.addEventListener('click', () => mostrarTarjeta(rec.fotoBase64 ? '📷💖' : '📖✨', rec.fotoBase64 ? 'Recuerdo en Alta Definición' : 'Nota del Álbum', rec.texto || 'Un instante eterno guardado en nuestro álbum ✨', rec.fotoBase64, rec.fecha));
-        albumGridEl.appendChild(card);
-      }
-    }
-
-    function renderizarCorreosVinculados() {
-      listaCorreosVinculados.innerHTML = '';
-      if (!configPareja.correos || configPareja.correos.length === 0) {
-        listaCorreosVinculados.innerHTML = `<div style="font-size:0.75rem;color:rgba(255,214,231,0.65);">Aún no hay correos vinculados. Agrega los correos de ambos arriba.</div>`;
-        return;
-      }
-      configPareja.correos.forEach((correo, idx) => {
-        const chip = document.createElement('div');
-        chip.className = 'chip-correo';
-        chip.innerHTML = `<span>✉️ ${correo}</span>`;
-        const btnQuitar = document.createElement('button');
-        btnQuitar.className = 'btn-borrar-recuerdo';
-        btnQuitar.textContent = 'Quitar';
-        btnQuitar.addEventListener('click', () => { configPareja.correos.splice(idx, 1); guardarConfigParejaEnStorage(true); renderizarCorreosVinculados(); });
-        chip.appendChild(btnQuitar);
-        listaCorreosVinculados.appendChild(chip);
-      });
-    }
-
-    function cargarCamposParejaUI() {
-      inputTituloPareja.value = configPareja.tituloHistoria || "Nuestra Historia";
-      inputApodoPareja.value = configPareja.apodoCarinoso || "";
-      inputEmojiPareja.value = configPareja.emojiPareja || "💖";
-      inputFechaInicio.value = configPareja.fechaInicioISO || obtenerFechaLocalPorDefectoISO();
-      inputFechaCumple.value = configPareja.fechaCumpleISO || "";
-      renderizarCorreosVinculados();
-    }
-
-    btnGuardarFecha.addEventListener('click', () => {
-      if (!inputFechaInicio.value) { avisoPareja.style.color = '#ffb3c6'; avisoPareja.textContent = 'Selecciona una fecha y hora válida.'; return; }
-      configPareja.fechaInicioISO = inputFechaInicio.value;
-      configPareja.fechaCumpleISO = inputFechaCumple.value;
-      configPareja.tituloHistoria = inputTituloPareja.value.trim() || "Nuestra Historia";
-      configPareja.apodoCarinoso = inputApodoPareja.value.trim() || "Amor de mi vida";
-      configPareja.emojiPareja = inputEmojiPareja.value.trim() || "💖";
-      guardarConfigParejaEnStorage(true);
-      try { localStorage.removeItem(`galaxia_frase_diaria_${claveHoy}`); } catch (e) {}
-      mostrarNuevaFraseEnCaja(null, true);
-      verificarFechasEspecialesYNotificar();
-      avisoPareja.style.color = '#98f5e1';
-      avisoPareja.textContent = '✨ ¡Personalización, apodos y fechas guardados! 💖';
-    });
-
-    btnActivarNotificaciones.addEventListener('click', async () => {
-      if (!('Notification' in window)) { avisoPareja.style.color = '#ffb3c6'; avisoPareja.textContent = 'Este navegador no soporta notificaciones.'; return; }
-      const permiso = await Notification.requestPermission();
-      if (permiso === 'granted') { avisoPareja.style.color = '#98f5e1'; avisoPareja.textContent = '🔔 ¡Notificaciones activadas!'; verificarFechasEspecialesYNotificar(); }
-      else { avisoPareja.style.color = '#ffb3c6'; avisoPareja.textContent = 'Permiso denegado en el navegador.'; }
-    });
-
-    btnAgregarCorreo.addEventListener('click', () => {
-      const correo = inputNuevoCorreo.value.trim().toLowerCase();
-      if (!correo || !correo.includes('@') || !correo.includes('.')) { avisoPareja.style.color = '#ffb3c6'; avisoPareja.textContent = 'Ingresa un correo válido.'; return; }
-      if (!configPareja.correos.includes(correo)) { configPareja.correos.push(correo); guardarConfigParejaEnStorage(true); renderizarCorreosVinculados(); }
-      inputNuevoCorreo.value = '';
-      avisoPareja.style.color = '#98f5e1'; avisoPareja.textContent = '💌 ¡Correo vinculado!';
-    });
-
-    btnAbrirDiario.addEventListener('click', async (e) => {
-      e.stopPropagation(); activarMusica();
-      avisoDiario.textContent = ''; avisoCartas.textContent = ''; avisoPareja.textContent = '';
-      recuerdosDiario = await cargarRecuerdosDesdeDB();
-      renderizarListaDiario(); renderizarListaCartas(); renderizarAlbumPolaroid(); cargarCamposParejaUI();
-      overlayDiario.classList.add('abierto');
-    });
-
-    btnCerrarDiario.addEventListener('click', () => overlayDiario.classList.remove('abierto'));
-    overlayDiario.addEventListener('click', (e) => { if (e.target === overlayDiario) overlayDiario.classList.remove('abierto'); });
-
-    inputFotoDiario.addEventListener('change', async (e) => {
-      const file = e.target.files?.[0];
-      if (!file) return;
-      try {
-        avisoDiario.textContent = 'Conservando fotografía en alta calidad...';
-        fotoTemporalAltaCalidad = await procesarImagenAltaCalidad(file, 1600, 0.94);
-        previewFotoImg.src = fotoTemporalAltaCalidad;
-        previewFotoWrap.classList.add('activa');
-        avisoDiario.textContent = '';
-      } catch (err) { avisoDiario.textContent = 'No se pudo cargar esa imagen.'; }
-    });
-
-    btnQuitarFoto.addEventListener('click', () => { fotoTemporalAltaCalidad = null; inputFotoDiario.value = ''; previewFotoWrap.classList.remove('activa'); });
-
-    btnGuardarRecuerdo.addEventListener('click', async () => {
-      const texto = inputFraseDiario.value.trim();
-      if (!texto && !fotoTemporalAltaCalidad) { avisoDiario.style.color = '#ffb3c6'; avisoDiario.textContent = 'Escribe una frase o selecciona una foto primero ✨'; return; }
-      const nuevoRecuerdo = {
-        id: Date.now() + Math.random(),
-        orden: Date.now(),
-        texto,
-        fotoBase64: fotoTemporalAltaCalidad,
-        fecha: new Date().toLocaleDateString('es-ES', { day: 'numeric', month: 'short', year: 'numeric' })
-      };
-      recuerdosDiario.push(nuevoRecuerdo);
-      if (!(await guardarUnRecuerdoEnDB(nuevoRecuerdo))) { recuerdosDiario.pop(); avisoDiario.style.color = '#ffb3c6'; avisoDiario.textContent = 'No se pudo guardar.'; return; }
-      reconstruirObjetosDiario3D(); renderizarListaDiario(); renderizarAlbumPolaroid();
-      inputFraseDiario.value = ''; fotoTemporalAltaCalidad = null; inputFotoDiario.value = ''; previewFotoWrap.classList.remove('activa');
-      avisoDiario.style.color = '#98f5e1'; avisoDiario.textContent = '✨ ¡Guardado en el Álbum HD y en nuestra Galaxia Infinita! 💖';
-      tocarDestelloMusical(true); lanzarSupernova(W / 2, H / 2, 55); pulsoCorazonExtra = 0.45;
-      if (texto) mostrarNuevaFraseEnCaja(`📖 Nuevo recuerdo eterno: "${texto}" ✨💖`);
-    });
-
-    const particulasGalaxia = [];
-    for (let i = 0; i < 2200; i++) {
-      const radio = Math.pow(Math.random(), 1.45) * 460;
-      const angulo = ((i % 5) / 5) * Math.PI * 2 + radio * 0.014 + (Math.random() - 0.5) * (0.48 + radio * 0.0012);
-      particulasGalaxia.push({
-        x: Math.cos(angulo) * radio,
-        y: (Math.random() - 0.5) * (24 * (1 - radio / 480) + 4),
-        z: Math.sin(angulo) * radio,
-        size: radio < 70 ? Math.random() * 2.2 + 0.8 : Math.random() * 1.5 + 0.4,
-        color: radio < 60 ? '#ffffff' : (radio < 160 ? (Math.random() > 0.4 ? '#ffd1e8' : '#fff0d6') : ['#ffb8d9', '#ffffff', '#c7dfff', '#ff85b8'][i % 4]),
-        alpha: Math.random() * 0.65 + 0.35
-      });
-    }
-
-    const estrellasFondo = Array.from({ length: 450 }, () => ({ x: Math.random(), y: Math.random(), r: Math.random() * 1.3 + 0.3, fase: Math.random() * Math.PI * 2 }));
-    let estrellaFugaz = null;
-
-    const particulasCorazon = Array.from({ length: 560 }, (_, i) => {
-      const t = (i / 560) * Math.PI * 2;
-      const hx = 16 * Math.pow(Math.sin(t), 3);
-      const hy = -(13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t));
-      const grosor = (Math.random() - 0.5) * 2.4;
-      return {
-        bx: (hx + grosor) * 5.3,
-        by: (hy + grosor) * 5.3 - 140,
-        bz: (Math.random() - 0.5) * 20,
-        size: Math.random() * 2.2 + 0.9,
-        color: Math.random() > 0.35 ? '#ffffff' : '#ff99cc'
-      };
-    });
-
-    const frasesGalaxia3D = [];
-    const totalFrasesOrbita = 22;
-
-    function crearFraseEstelar(indice, faseInicial) {
-      const anillo = indice % 4;
-      return {
-        texto: generarFraseCortaEstrella(),
-        r: (195 + anillo * 95 + (Math.random() - 0.5) * 28) * factorCrecimientoUniverso,
-        ang: (indice / totalFrasesOrbita) * Math.PI * 2 + (Math.random() - 0.5) * 0.25,
-        velAng: 0.0016 + (anillo * 0.00035),
-        y: (-16 - anillo * 22 + (Math.random() - 0.5) * 12) * (1 + (factorCrecimientoUniverso - 1) * 0.4),
-        vida: faseInicial !== undefined ? faseInicial : 0,
-        velVida: 0.0015 + Math.random() * 0.0014,
-        faseBrillo: Math.random() * Math.PI * 2,
-        color: ['#ffffff', '#ffd6eb', '#ffe6f2', '#d6ecff'][indice % 4]
-      };
-    }
-
-    for (let i = 0; i < totalFrasesOrbita; i++) frasesGalaxia3D.push(crearFraseEstelar(i, i / totalFrasesOrbita));
-
-    function crearTarjetaSticker(tipo) {
-      const c = document.createElement('canvas');
-      c.width = 220; c.height = 220;
-      const g = c.getContext('2d');
-      const emoji = configPareja.emojiPareja || '💖';
-      const apodo = (configPareja.apodoCarinoso || 'Mi Amor').slice(0, 14);
-      const titulo = (configPareja.tituloHistoria || 'Tú & Yo').slice(0, 14);
-      g.fillStyle = 'rgba(255, 255, 255, 0.95)';
-      g.beginPath(); g.roundRect(12, 12, 196, 196, 28); g.fill();
-      const grad = g.createLinearGradient(24, 24, 196, 172);
-      grad.addColorStop(0, tipo === 0 ? '#ff758c' : (tipo === 1 ? '#7f00ff' : (tipo === 2 ? '#ff9a9e' : '#00c6ff')));
-      grad.addColorStop(1, tipo === 0 ? '#ff7eb3' : (tipo === 1 ? '#e100ff' : (tipo === 2 ? '#fecfef' : '#0072ff')));
-      g.fillStyle = grad;
-      g.beginPath(); g.roundRect(24, 24, 172, 144, 20); g.fill();
-      g.font = '72px Segoe UI Emoji, Apple Color Emoji, sans-serif';
-      g.textAlign = 'center'; g.textBaseline = 'middle';
-      g.fillText([`${emoji}❤️${emoji}`, `${emoji}✨`, `💖${emoji}`, `🌌${emoji}`][tipo % 4], 110, 98);
-      g.fillStyle = '#333'; g.font = 'bold 21px Segoe UI, sans-serif';
-      g.fillText(["Nuestro Inicio", apodo, "Nuestra Historia", titulo][tipo % 4], 110, 190);
-      return c;
-    }
-
-    let tarjetasOrbita = [];
-    function regenerarTarjetasOrbita() {
-      const emoji = configPareja.emojiPareja || '💖';
-      const apodo = configPareja.apodoCarinoso || 'Mi Amor';
-      tarjetasOrbita = [
-        { img: crearTarjetaSticker(0), r: 265, ang: 0.55, y: -70, icono: `${emoji}❤️${emoji}`, titulo: "Nuestro Inicio" },
-        { img: crearTarjetaSticker(1), r: 285, ang: 2.15, y: -80, icono: `${emoji}✨`, titulo: apodo },
-        { img: crearTarjetaSticker(2), r: 255, ang: 3.65, y: -60, icono: `💖${emoji}`, titulo: "Nuestra Historia" },
-        { img: crearTarjetaSticker(3), r: 295, ang: 4.85, y: -75, icono: `🌌${emoji}`, titulo: "Juntos por Siempre" }
-      ];
-    }
-    regenerarTarjetasOrbita();
-
-    function proyectar(x, y, z) {
-      const x1 = x * Math.cos(rotY) - z * Math.sin(rotY);
-      const z1 = z * Math.cos(rotY) + x * Math.sin(rotY);
-      const y2 = y * Math.cos(tiltX) - z1 * Math.sin(tiltX);
-      const z2 = z1 * Math.cos(tiltX) + y * Math.sin(tiltX);
-      const fov = 720 * zoom;
-      const escala = fov / (fov + z2 + 450);
-      return { sx: W / 2 + x1 * escala, sy: H / 2 + y2 * escala + 35, escala, z: z2 };
-    }
-
-    function dibujarCorazon2D(x, y, tam) {
-      ctx.beginPath();
-      ctx.moveTo(x, y + tam * 0.3);
-      ctx.bezierCurveTo(x, y, x - tam, y, x - tam, y + tam * 0.6);
-      ctx.bezierCurveTo(x - tam, y + tam * 1.1, x, y + tam * 1.45, x, y + tam * 1.7);
-      ctx.bezierCurveTo(x, y + tam * 1.45, x + tam, y + tam * 1.1, x + tam, y + tam * 0.6);
-      ctx.bezierCurveTo(x + tam, y, x, y, x, y + tam * 0.3);
-      ctx.fill();
-    }
-
-    let tiempo = 0;
-    function animar() {
-      tiempo += 0.016;
-      if (!arrastrando) { rotY += velRotY; tiltX = Math.max(-0.25, Math.min(1.25, tiltX + velTiltX)); velRotY = velRotY * 0.95 + 0.0022 * 0.05; velTiltX *= 0.92; }
-      if (pulsoCorazonExtra > 0) pulsoCorazonExtra *= 0.92;
-
-      const bg = ctx.createRadialGradient(W / 2, H / 2, 20, W / 2, H / 2, Math.max(W, H) * 0.8);
-      bg.addColorStop(0, '#160b2e'); bg.addColorStop(0.5, '#060714'); bg.addColorStop(1, '#010206');
-      ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
-
-      for (const st of estrellasFondo) {
-        ctx.fillStyle = `rgba(255, 255, 255, ${0.35 + 0.65 * Math.abs(Math.sin(tiempo * 1.6 + st.fase))})`;
-        ctx.beginPath(); ctx.arc(st.x * W, st.y * H, st.r, 0, Math.PI * 2); ctx.fill();
-      }
-
-      if (!estrellaFugaz && Math.random() < 0.008) {
-        estrellaFugaz = { x: Math.random() * W * 0.8, y: Math.random() * H * 0.35, vx: 8 + Math.random() * 5, vy: 3 + Math.random() * 3, vida: 1 };
-      }
-      if (estrellaFugaz) {
-        ctx.save();
-        const gradFugaz = ctx.createLinearGradient(estrellaFugaz.x, estrellaFugaz.y, estrellaFugaz.x - estrellaFugaz.vx * 8, estrellaFugaz.y - estrellaFugaz.vy * 8);
-        gradFugaz.addColorStop(0, `rgba(255, 255, 255, ${estrellaFugaz.vida})`); gradFugaz.addColorStop(1, 'rgba(255, 180, 220, 0)');
-        ctx.strokeStyle = gradFugaz; ctx.lineWidth = 2; ctx.beginPath();
-        ctx.moveTo(estrellaFugaz.x, estrellaFugaz.y); ctx.lineTo(estrellaFugaz.x - estrellaFugaz.vx * 8, estrellaFugaz.y - estrellaFugaz.vy * 8);
-        ctx.stroke(); ctx.restore();
-        estrellaFugaz.x += estrellaFugaz.vx; estrellaFugaz.y += estrellaFugaz.vy; estrellaFugaz.vida -= 0.025;
-        if (estrellaFugaz.vida <= 0) estrellaFugaz = null;
-      }
-
-      const centroGalaxia = proyectar(0, 0, 0);
-      if (centroGalaxia.escala > 0) {
-        const radioNucleo = Math.min(Math.max(W, H), 115 * centroGalaxia.escala * factorCrecimientoUniverso);
-        const glow = ctx.createRadialGradient(centroGalaxia.sx, centroGalaxia.sy, 2, centroGalaxia.sx, centroGalaxia.sy, radioNucleo);
-        glow.addColorStop(0, 'rgba(255, 255, 255, 0.95)'); glow.addColorStop(0.28, 'rgba(255, 185, 225, 0.55)');
-        glow.addColorStop(0.65, 'rgba(150, 130, 255, 0.16)'); glow.addColorStop(1, 'rgba(0, 0, 0, 0)');
-        ctx.fillStyle = glow; ctx.beginPath(); ctx.arc(centroGalaxia.sx, centroGalaxia.sy, radioNucleo, 0, Math.PI * 2); ctx.fill();
-      }
-
-      for (const p of particulasGalaxia) {
-        const pr = proyectar(p.x * factorCrecimientoUniverso, p.y * factorCrecimientoUniverso, p.z * factorCrecimientoUniverso);
-        if (pr.escala <= 0 || pr.sx < -40 || pr.sx > W + 40 || pr.sy < -40 || pr.sy > H + 40) continue;
-        let sx = pr.sx, sy = pr.sy, extraSize = 0;
-        if (punteroActivo && punteroX !== null) {
-          const dx = sx - punteroX, dy = sy - punteroY, dist = Math.hypot(dx, dy);
-          if (dist < 110 && dist > 1) { const f = (1 - dist / 110) * 18; sx += (dx / dist) * f; sy += (dy / dist) * f; extraSize = (1 - dist / 110) * 1.6; }
-        }
-        ctx.globalAlpha = p.alpha; ctx.fillStyle = p.color;
-        ctx.beginPath(); ctx.arc(sx, sy, Math.min(6.5, p.size * pr.escala + extraSize), 0, Math.PI * 2); ctx.fill();
-      }
-      ctx.globalAlpha = 1;
-
-      const alturaCorazon = -140 * factorCrecimientoCorazon;
-      const baseCorazon = proyectar(0, alturaCorazon, 0);
-      if (baseCorazon.escala > 0) {
-        posCorazon2D = { x: baseCorazon.sx, y: baseCorazon.sy, r: 78 * baseCorazon.escala * factorCrecimientoCorazon };
-        const latido = (1 + 0.065 * Math.sin(tiempo * 4.2) + pulsoCorazonExtra) * factorCrecimientoCorazon;
-        for (const pc of particulasCorazon) {
-          const pr = proyectar(pc.bx * latido, (pc.by + 140) * latido + alturaCorazon, pc.bz * factorCrecimientoCorazon);
-          if (pr.escala <= 0 || pr.sx < -40 || pr.sx > W + 40 || pr.sy < -40 || pr.sy > H + 40) continue;
-          ctx.fillStyle = pc.color; ctx.beginPath();
-          ctx.arc(pr.sx, pr.sy, Math.min(7.5, pc.size * pr.escala * Math.sqrt(factorCrecimientoCorazon)), 0, Math.PI * 2); ctx.fill();
-        }
-        ctx.save();
-        const escalaTextoCorazon = baseCorazon.escala * factorCrecimientoCorazon;
-        ctx.font = `italic bold ${Math.max(9, Math.min(110, Math.round(28 * escalaTextoCorazon)))}px Georgia, serif`;
-        ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = '#ffffff';
-        ctx.shadowColor = 'rgba(255, 42, 109, 0.85)'; ctx.shadowBlur = 6;
-        ctx.fillText('Te amo', baseCorazon.sx, baseCorazon.sy + 4 * escalaTextoCorazon);
-        ctx.font = `600 ${Math.max(5, Math.min(42, Math.round(11 * escalaTextoCorazon)))}px Segoe UI, sans-serif`;
-        ctx.fillStyle = '#ffd6e7';
-        ctx.fillText(`${configPareja.tituloHistoria || "Nuestra Historia"} ${configPareja.emojiPareja || "💖"}`, baseCorazon.sx, baseCorazon.sy + 26 * escalaTextoCorazon);
-        ctx.restore();
-      }
-
-      const elementosOrbitando = [];
-      tarjetasProyectadas = []; frasesProyectadas = []; recuerdosProyectados = [];
-
-      for (let idx = 0; idx < frasesGalaxia3D.length; idx++) {
-        const f = frasesGalaxia3D[idx];
-        f.ang += f.velAng; f.vida += f.velVida;
-        if (f.vida >= 1) { frasesGalaxia3D[idx] = crearFraseEstelar(idx, 0); continue; }
-        const pr = proyectar(Math.cos(f.ang) * f.r, f.y, Math.sin(f.ang) * f.r);
-        const alphaCiclo = zoom > 1.2 ? Math.max(0.82, Math.sin(f.vida * Math.PI)) : Math.sin(f.vida * Math.PI);
-        elementosOrbitando.push({ tipo: 'texto', texto: f.texto, color: f.color, alphaCiclo, faseBrillo: f.faseBrillo, pr });
-        if (pr.escala > 0.12 && alphaCiclo > 0.2) frasesProyectadas.push({ texto: f.texto, sx: pr.sx, sy: pr.sy });
-      }
-
-      for (const rec of objetosDiario3D) {
-        rec.ang += rec.velAng;
-        const pr = proyectar(Math.cos(rec.ang) * rec.r, rec.y, Math.sin(rec.ang) * rec.r);
-        if (rec.polaroidCanvas) {
-          const lado = 52 * pr.escala;
-          elementosOrbitando.push({ tipo: 'recuerdoFoto', img: rec.polaroidCanvas, lado, pr });
-          if (pr.escala > 0.1) recuerdosProyectados.push({ esFoto: true, sx: pr.sx, sy: pr.sy, lado: Math.max(16, lado), texto: rec.texto, fotoBase64: rec.fotoBase64, fecha: rec.fecha });
-        } else {
-          elementosOrbitando.push({ tipo: 'recuerdoTexto', texto: rec.texto, faseBrillo: rec.faseEstrella, pr });
-          if (pr.escala > 0.1) recuerdosProyectados.push({ esFoto: false, sx: pr.sx, sy: pr.sy, anchoTexto: Math.max(24, Math.min(240, rec.texto.length * 6.5 * pr.escala)), texto: rec.texto, fotoBase64: null, fecha: rec.fecha });
-        }
-      }
-
-      for (const tar of tarjetasOrbita) {
-        const pr = proyectar(Math.cos(tar.ang) * tar.r * factorCrecimientoUniverso, tar.y * factorCrecimientoUniverso, Math.sin(tar.ang) * tar.r * factorCrecimientoUniverso);
-        const lado = 48 * pr.escala;
-        elementosOrbitando.push({ tipo: 'tarjeta', img: tar.img, pr, lado });
-        if (pr.escala > 0.14) tarjetasProyectadas.push({ sx: pr.sx, sy: pr.sy, lado, icono: tar.icono, titulo: tar.titulo });
-      }
-
-      elementosOrbitando.sort((a, b) => b.pr.z - a.pr.z);
-
-      for (const el of elementosOrbitando) {
-        if (el.pr.escala <= 0.08) continue;
-        const opacidadBase = zoom > 1.2 ? Math.max(0.7, Math.min(1, el.pr.escala * 1.15)) : Math.max(0.45, Math.min(1, el.pr.escala * 1.2));
-        ctx.save();
-        if (el.tipo === 'texto') {
-          ctx.globalAlpha = opacidadBase * el.alphaCiclo;
-          const tamFuente = Math.max(6, Math.min(44, 10.5 * el.pr.escala));
-          ctx.fillStyle = el.color;
-          ctx.beginPath(); ctx.arc(el.pr.sx, el.pr.sy - tamFuente * 0.85, Math.max(1.1, Math.min(3.5, 2.2 * el.pr.escala)) * (0.65 + 0.35 * Math.sin(tiempo * 3.2 + (el.faseBrillo || 0))), 0, Math.PI * 2); ctx.fill();
-          if (tamFuente >= 6.2) { ctx.font = `600 ${tamFuente.toFixed(1)}px Segoe UI, sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText(el.texto, Math.round(el.pr.sx), Math.round(el.pr.sy)); }
-        } else if (el.tipo === 'recuerdoTexto') {
-          ctx.globalAlpha = Math.max(0.75, opacidadBase);
-          const tamFuente = Math.max(6.5, Math.min(46, 11.2 * el.pr.escala));
-          if (tamFuente >= 6.5) {
-            ctx.font = `700 ${tamFuente.toFixed(1)}px Segoe UI, sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-            const etiquetaOrbita = `✦ ${el.texto}`;
-            const medidas = ctx.measureText(etiquetaOrbita);
-            const padX = Math.max(4, 9 * Math.min(1.8, el.pr.escala)), padY = Math.max(2.5, 5 * Math.min(1.8, el.pr.escala));
-            const boxW = medidas.width + padX * 2, boxH = tamFuente + padY * 2;
-            ctx.fillStyle = 'rgba(18, 8, 38, 0.82)'; ctx.strokeStyle = 'rgba(255, 153, 200, 0.8)'; ctx.lineWidth = 1.2;
-            ctx.beginPath(); ctx.roundRect(el.pr.sx - boxW / 2, el.pr.sy - boxH / 2, boxW, boxH, boxH / 2); ctx.fill(); ctx.stroke();
-            ctx.fillStyle = '#ffffff'; ctx.fillText(etiquetaOrbita, Math.round(el.pr.sx), Math.round(el.pr.sy));
-          }
-        } else if (el.tipo === 'recuerdoFoto') {
-          ctx.globalAlpha = Math.max(0.75, opacidadBase);
-          ctx.drawImage(el.img, el.pr.sx - el.lado / 2, el.pr.sy - (el.lado * (592 / 512)) / 2, el.lado, el.lado * (592 / 512));
-        } else if (el.tipo === 'tarjeta') {
-          ctx.globalAlpha = opacidadBase;
-          ctx.drawImage(el.img, el.pr.sx - el.lado / 2, el.pr.sy - el.lado / 2, el.lado, el.lado);
-        }
-        ctx.restore();
-      }
-
-      for (let i = estelaPuntero.length - 1; i >= 0; i--) {
-        const pt = estelaPuntero[i]; pt.vida -= 0.045;
-        if (pt.vida <= 0) { estelaPuntero.splice(i, 1); continue; }
-        ctx.save(); ctx.globalAlpha = pt.vida * 0.7; ctx.fillStyle = '#ffb3d9';
-        ctx.beginPath(); ctx.arc(pt.x, pt.y, pt.r * pt.vida, 0, Math.PI * 2); ctx.fill(); ctx.restore();
-      }
-
-      for (let i = particulasSupernova.length - 1; i >= 0; i--) {
-        const sp = particulasSupernova[i];
-        sp.x += sp.vx; sp.y += sp.vy; sp.vx *= 0.96; sp.vy *= 0.96; sp.vida -= 0.018;
-        if (sp.vida <= 0) { particulasSupernova.splice(i, 1); continue; }
-        ctx.save(); ctx.globalAlpha = sp.vida; ctx.fillStyle = sp.color;
-        if (sp.esCorazon) dibujarCorazon2D(sp.x, sp.y, sp.size * 1.8);
-        else { ctx.beginPath(); ctx.arc(sp.x, sp.y, sp.size, 0, Math.PI * 2); ctx.fill(); }
-        ctx.restore();
-      }
-
-      requestAnimationFrame(animar);
-    }
-
-    animar();
+    updateLoveTimer();
+    loadFromCloud();
+    subscribeRealtime();
   </script>
 </body>
 </html>
